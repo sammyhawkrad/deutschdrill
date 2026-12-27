@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import concepts from './data/concepts.json'
 import starterQuestions from './data/questions.json'
 import generatedQuestions from './data/verbs-with-prepositions.questions.json'
+import englishSentenceTranslations from './data/english-sentence-translations.json'
 import { translations } from './i18n'
 
 const STORAGE_KEY = 'deutschdrill.progress.v1'
@@ -119,6 +120,15 @@ const isCorrect = computed(() => {
   return Array.isArray(expected)
     ? expected.some((value) => normalize(value) === normalizedAnswer)
     : normalize(expected) === normalizedAnswer
+})
+const englishTranslation = computed(() => {
+  if (!checked.value || !isCorrect.value || !question.value) return ''
+
+  const generatedSentenceId = question.value.id.match(
+    /^(csv-vp-\d+)-context-(?:fill|choice)$/,
+  )
+  const translationKey = generatedSentenceId?.[1] ?? question.value.id
+  return englishSentenceTranslations[translationKey] ?? ''
 })
 function t(key) {
   return translations[language.value][key]
@@ -429,6 +439,10 @@ function goToDashboard() {
 
         <div v-if="checked" class="feedback" :class="isCorrect ? 'feedback-correct' : 'feedback-incorrect'" role="status">
           <strong>{{ isCorrect ? t('correct') : t('incorrect') }}</strong>
+          <span v-if="englishTranslation" class="feedback-translation">
+            <strong>{{ t('englishTranslation') }}</strong>
+            {{ englishTranslation }}
+          </span>
         </div>
 
         <p v-if="storageError" class="storage-warning" role="status">
@@ -1020,6 +1034,17 @@ button {
 .feedback-incorrect {
   color: #865047;
   background: #fff5f2;
+}
+
+.feedback-translation {
+  display: block;
+  margin-top: 4px;
+  color: #51645a;
+  font-weight: 400;
+}
+
+.feedback-translation strong {
+  font-weight: 700;
 }
 
 .storage-warning {

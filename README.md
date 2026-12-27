@@ -8,6 +8,7 @@ The dashboard catalog lives in `src/data/concepts.json`. A concept appears when 
 
 Starter questions live in `src/data/questions.json`. The verb–preposition entries from `verbsWprepositions.csv` are deduplicated and stored in `src/data/verbs-with-prepositions.questions.json`. The app combines the two files, with three questions for each of the 295 unique verb–preposition pairs, counting matching starter questions.
 
+- Complete-sentence translations are stored in `src/data/english-sentence-translations.json`. They appear in English only after a correct answer; phrase-only prompts and incorrect answers do not reveal translations.
 - `fill_blank`: `prompt` and `acceptedAnswers`
 - `multiple_choice`: `instruction`, `prompt`, `options`, and `answer`
 - `rewrite`: `instruction`, `sentence`, and `acceptedAnswers`
