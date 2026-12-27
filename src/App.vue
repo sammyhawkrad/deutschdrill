@@ -8,6 +8,7 @@ import { translations } from './i18n'
 
 const STORAGE_KEY = 'deutschdrill.progress.v1'
 const LANGUAGE_STORAGE_KEY = 'deutschdrill.language.v1'
+const MISTAKES_STORAGE_KEY = 'deutschdrill.mistakes.v1'
 const LANGUAGE_LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const questions = [...starterQuestions, ...generatedQuestions]
 const questionIds = new Set(questions.map((question) => question.id))
@@ -31,7 +32,35 @@ function loadProgress() {
   }
 }
 
+function loadMistakes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) ?? '[]')
+    if (!Array.isArray(saved)) return []
+
+    const validMistakes = new Map()
+    saved.forEach((mistake) => {
+      if (
+        mistake &&
+        questionIds.has(mistake.id) &&
+        Number.isInteger(mistake.correctStreak) &&
+        mistake.correctStreak >= 0 &&
+        mistake.correctStreak < 2
+      ) {
+        validMistakes.set(mistake.id, {
+          id: mistake.id,
+          correctStreak: mistake.correctStreak,
+        })
+      }
+    })
+    return [...validMistakes.values()]
+  } catch (error) {
+    console.error('Could not load saved mistakes.', error)
+    return []
+  }
+}
+
 const masteredQuestionIds = ref(loadProgress())
+const mistakeList = ref(loadMistakes())
 const language = ref(loadLanguage())
 const currentView = ref('dashboard')
 const activeConceptId = ref(null)
@@ -40,11 +69,16 @@ const selectedLevel = ref('all')
 const sessionQuestionLimit = ref(10)
 const questionIndex = ref(0)
 const attemptQuestions = ref([])
+const sessionPhase = ref('session')
+const sessionMistakeIds = ref([])
 const sessionComplete = ref(false)
+const mistakeDrillActive = ref(false)
+const mistakeDrillComplete = ref(false)
 const answer = ref('')
 const checked = ref(false)
 const progressStorageError = ref(false)
 const languageStorageError = ref(false)
+const mistakeStorageError = ref(false)
 
 const conceptCards = computed(() =>
   concepts
@@ -103,7 +137,21 @@ const activeQuestions = computed(() =>
 const sessionQuestionCount = computed(() =>
   Math.min(sessionQuestionLimit.value, activeQuestions.value.length),
 )
+const mistakeQuestions = computed(() =>
+  mistakeList.value
+    .map((mistake) => questions.find((item) => item.id === mistake.id))
+    .filter(Boolean),
+)
 const question = computed(() => attemptQuestions.value[questionIndex.value])
+const nextActionLabel = computed(() => {
+  const isLastQuestion = questionIndex.value + 1 === attemptQuestions.value.length
+  if (!isLastQuestion) return 'nextQuestion'
+  if (sessionPhase.value === 'mistake_drill') return 'finishMistakeRound'
+  if (sessionPhase.value === 'session' && sessionMistakeIds.value.length) {
+    return 'reviewSessionMistakes'
+  }
+  return 'finishSession'
+})
 const activeMasteredCount = computed(
   () =>
     activeQuestions.value.filter((item) => masteredQuestionIds.value.includes(item.id)).length,
@@ -113,7 +161,9 @@ const overallProgress = computed(() =>
     ? Math.round((masteredQuestionIds.value.length / questions.length) * 1000) / 10
     : 0,
 )
-const storageError = computed(() => progressStorageError.value || languageStorageError.value)
+const storageError = computed(
+  () => progressStorageError.value || languageStorageError.value || mistakeStorageError.value,
+)
 const isCorrect = computed(() => {
   if (!checked.value || !question.value) return false
   const expected =
@@ -153,7 +203,18 @@ function persistProgress() {
   }
 }
 
+function persistMistakes() {
+  try {
+    localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(mistakeList.value))
+    mistakeStorageError.value = false
+  } catch (error) {
+    console.error('Could not save the mistake list.', error)
+    mistakeStorageError.value = true
+  }
+}
+
 watch(masteredQuestionIds, persistProgress, { deep: true })
+watch(mistakeList, persistMistakes, { deep: true })
 watch(
   language,
   (value) => {
@@ -171,12 +232,54 @@ watch(
   { immediate: true },
 )
 
+function recordMistake(questionId) {
+  const existing = mistakeList.value.find((mistake) => mistake.id === questionId)
+  if (existing) {
+    mistakeList.value = mistakeList.value.map((mistake) =>
+      mistake.id === questionId ? { ...mistake, correctStreak: 0 } : mistake,
+    )
+  } else {
+    mistakeList.value = [...mistakeList.value, { id: questionId, correctStreak: 0 }]
+  }
+}
+
+function recordMistakeCorrection(questionId, correct) {
+  const existing = mistakeList.value.find((mistake) => mistake.id === questionId)
+  if (!existing) return
+
+  if (!correct) {
+    recordMistake(questionId)
+    return
+  }
+
+  const nextStreak = existing.correctStreak + 1
+  mistakeList.value =
+    nextStreak >= 2
+      ? mistakeList.value.filter((mistake) => mistake.id !== questionId)
+      : mistakeList.value.map((mistake) =>
+          mistake.id === questionId ? { ...mistake, correctStreak: nextStreak } : mistake,
+        )
+}
+
+function mistakeCorrectStreak(questionId) {
+  return mistakeList.value.find((mistake) => mistake.id === questionId)?.correctStreak ?? 0
+}
+
 function checkAnswer() {
   if (!answer.value.trim()) return
   checked.value = true
 
   if (isCorrect.value && !masteredQuestionIds.value.includes(question.value.id)) {
     masteredQuestionIds.value = [...masteredQuestionIds.value, question.value.id]
+  }
+
+  if (!isCorrect.value) {
+    recordMistake(question.value.id)
+    if (sessionPhase.value === 'session' && !sessionMistakeIds.value.includes(question.value.id)) {
+      sessionMistakeIds.value = [...sessionMistakeIds.value, question.value.id]
+    }
+  } else if (sessionPhase.value === 'mistake_drill') {
+    recordMistakeCorrection(question.value.id, true)
   }
 }
 
@@ -185,21 +288,57 @@ function selectOption(option) {
   answer.value = option
 }
 
-function beginAttempt() {
-  const shuffled = [...activeQuestions.value]
+function shuffleQuestions(items, previousFirstId) {
+  const shuffled = [...items]
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1))
     ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
   }
 
-  if (shuffled.length > 1 && shuffled[0].id === attemptQuestions.value[0]?.id) {
+  if (shuffled.length > 1 && shuffled[0].id === previousFirstId) {
     const swapIndex = 1 + Math.floor(Math.random() * (shuffled.length - 1))
     ;[shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]]
   }
 
-  attemptQuestions.value = shuffled.slice(0, sessionQuestionCount.value)
+  return shuffled
+}
+
+function beginAttempt() {
+  attemptQuestions.value = shuffleQuestions(activeQuestions.value, attemptQuestions.value[0]?.id).slice(
+    0,
+    sessionQuestionCount.value,
+  )
+  sessionPhase.value = 'session'
+  sessionMistakeIds.value = []
   questionIndex.value = 0
   sessionComplete.value = false
+  mistakeDrillActive.value = false
+  mistakeDrillComplete.value = false
+  answer.value = ''
+  checked.value = false
+}
+
+function beginSessionMistakeReview() {
+  const missedQuestions = sessionMistakeIds.value
+    .map((id) => questions.find((item) => item.id === id))
+    .filter(Boolean)
+
+  attemptQuestions.value = shuffleQuestions(missedQuestions, attemptQuestions.value[0]?.id)
+  sessionPhase.value = 'session_review'
+  questionIndex.value = 0
+  answer.value = ''
+  checked.value = false
+}
+
+function startMistakeDrill() {
+  if (!mistakeQuestions.value.length) return
+
+  attemptQuestions.value = shuffleQuestions(mistakeQuestions.value, attemptQuestions.value[0]?.id)
+  sessionPhase.value = 'mistake_drill'
+  questionIndex.value = 0
+  sessionComplete.value = false
+  mistakeDrillActive.value = true
+  mistakeDrillComplete.value = false
   answer.value = ''
   checked.value = false
 }
@@ -212,7 +351,13 @@ function nextQuestion() {
     return
   }
 
-  sessionComplete.value = true
+  if (sessionPhase.value === 'session' && sessionMistakeIds.value.length) {
+    beginSessionMistakeReview()
+  } else if (sessionPhase.value === 'mistake_drill') {
+    mistakeDrillComplete.value = true
+  } else {
+    sessionComplete.value = true
+  }
 }
 
 function setPracticeMode(mode) {
@@ -246,9 +391,24 @@ function startConcept(conceptId) {
   currentView.value = 'practice'
 }
 
+function openMistakes() {
+  currentView.value = 'mistakes'
+  mistakeDrillActive.value = false
+  mistakeDrillComplete.value = false
+}
+
+function returnToMistakeList() {
+  mistakeDrillActive.value = false
+  mistakeDrillComplete.value = false
+  answer.value = ''
+  checked.value = false
+}
+
 function goToDashboard() {
   answer.value = ''
   checked.value = false
+  mistakeDrillActive.value = false
+  mistakeDrillComplete.value = false
   currentView.value = 'dashboard'
 }
 </script>
@@ -315,6 +475,18 @@ function goToDashboard() {
         </div>
       </section>
 
+      <section class="mistake-summary" :aria-label="t('mistakeList')">
+        <div>
+          <p class="eyebrow">{{ t('mistakeList') }}</p>
+          <strong>{{ mistakeQuestions.length }}</strong>
+          <span>{{ t('questionsToReview') }}</span>
+        </div>
+        <button class="button button-secondary" @click="openMistakes">
+          {{ t('practiceMistakes') }}
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
       <section class="concept-section" aria-labelledby="concepts-title">
         <div class="section-heading">
           <div>
@@ -352,87 +524,170 @@ function goToDashboard() {
     <section v-else class="layout" aria-labelledby="page-title">
       <aside class="lesson-panel">
         <button class="back-link" @click="goToDashboard">← {{ t('backToDashboard') }}</button>
-        <p class="eyebrow">{{ t('learningPath') }}</p>
-        <h1 id="page-title">{{ activeConcept.title[language] }}</h1>
-        <p class="lesson-description">{{ activeConcept.description[language] }}</p>
+        <template v-if="currentView === 'practice'">
+          <p class="eyebrow">{{ t('learningPath') }}</p>
+          <h1 id="page-title">{{ activeConcept.title[language] }}</h1>
+          <p class="lesson-description">{{ activeConcept.description[language] }}</p>
 
-        <div class="lesson-progress">
-          <div class="progress-label">
-            <span>{{ t('progress') }}</span>
-            <strong>{{ activeMasteredCount }} / {{ activeQuestions.length }} {{ t('mastered') }}</strong>
-          </div>
-          <div
-            class="progress-track"
-            role="progressbar"
-            :aria-valuenow="activeMasteredCount"
-            :aria-valuemin="0"
-            :aria-valuemax="activeQuestions.length"
-            :aria-label="t('masteredQuestions')"
-          >
-            <span :style="{ width: `${(activeMasteredCount / activeQuestions.length) * 100}%` }" />
-          </div>
-        </div>
-
-        <section class="practice-mode-filter" :aria-label="t('practiceModes')">
-          <p class="eyebrow">{{ t('practiceModes') }}</p>
-          <div class="practice-mode-options" role="group" :aria-label="t('practiceModes')">
-            <button
-              v-for="mode in availablePracticeModes"
-              :key="mode.id"
-              class="mode-option"
-              :class="{ active: practiceMode === mode.id }"
-              :aria-pressed="practiceMode === mode.id"
-              @click="setPracticeMode(mode.id)"
+          <div class="lesson-progress">
+            <div class="progress-label">
+              <span>{{ t('progress') }}</span>
+              <strong>{{ activeMasteredCount }} / {{ activeQuestions.length }} {{ t('mastered') }}</strong>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              :aria-valuenow="activeMasteredCount"
+              :aria-valuemin="0"
+              :aria-valuemax="activeQuestions.length"
+              :aria-label="t('masteredQuestions')"
             >
-              {{ t(mode.label) }}
-            </button>
+              <span :style="{ width: `${(activeMasteredCount / activeQuestions.length) * 100}%` }" />
+            </div>
           </div>
-        </section>
 
-        <section class="practice-mode-filter" :aria-label="t('languageLevel')">
-          <p class="eyebrow">{{ t('languageLevel') }}</p>
-          <div class="practice-mode-options" role="group" :aria-label="t('languageLevel')">
-            <button
-              v-for="level in availableLanguageLevels"
-              :key="level.id"
-              class="mode-option"
-              :class="{ active: selectedLevel === level.id }"
-              :aria-pressed="selectedLevel === level.id"
-              @click="setLanguageLevel(level.id)"
+          <section class="practice-mode-filter" :aria-label="t('practiceModes')">
+            <p class="eyebrow">{{ t('practiceModes') }}</p>
+            <div class="practice-mode-options" role="group" :aria-label="t('practiceModes')">
+              <button
+                v-for="mode in availablePracticeModes"
+                :key="mode.id"
+                class="mode-option"
+                :class="{ active: practiceMode === mode.id }"
+                :aria-pressed="practiceMode === mode.id"
+                @click="setPracticeMode(mode.id)"
+              >
+                {{ t(mode.label) }}
+              </button>
+              </div>
+            </section>
+
+          <section class="practice-mode-filter" :aria-label="t('languageLevel')">
+            <p class="eyebrow">{{ t('languageLevel') }}</p>
+            <div class="practice-mode-options" role="group" :aria-label="t('languageLevel')">
+              <button
+                v-for="level in availableLanguageLevels"
+                :key="level.id"
+                class="mode-option"
+                :class="{ active: selectedLevel === level.id }"
+                :aria-pressed="selectedLevel === level.id"
+                @click="setLanguageLevel(level.id)"
+              >
+                {{ level.id === 'all' ? t(level.label) : level.label }}
+              </button>
+              </div>
+            </section>
+
+          <section class="practice-mode-filter session-length" :aria-label="t('sessionLength')">
+            <div class="session-length-heading">
+              <label class="eyebrow" for="session-question-limit">{{ t('sessionLength') }}</label>
+              <output for="session-question-limit">{{ sessionQuestionCount }}</output>
+            </div>
+            <input
+              id="session-question-limit"
+              v-model.number="sessionQuestionLimit"
+              class="session-length-slider"
+              type="range"
+              min="1"
+              :max="activeQuestions.length"
+              :aria-label="t('sessionLength')"
+              :aria-valuetext="`${sessionQuestionCount} ${t('questionsLabel')}`"
+              @change="beginAttempt"
+            />
+          </section>
+        </template>
+        <template v-else>
+          <p class="eyebrow">{{ t('mistakeCorrection') }}</p>
+          <h1 id="page-title">{{ t('mistakeList') }}</h1>
+          <p class="lesson-description">{{ t('mistakePageDescription') }}</p>
+          <div class="lesson-progress">
+            <div class="progress-label">
+              <span>{{ t('questionsToReview') }}</span>
+              <strong>{{ mistakeQuestions.length }}</strong>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              :aria-valuenow="mistakeQuestions.length"
+              :aria-valuemin="0"
+              :aria-valuemax="Math.max(mistakeQuestions.length, 1)"
+              :aria-label="t('questionsToReview')"
             >
-              {{ level.id === 'all' ? t(level.label) : level.label }}
-            </button>
+              <span :style="{ width: mistakeQuestions.length ? '100%' : '0%' }" />
+            </div>
           </div>
-        </section>
-
-        <section class="practice-mode-filter session-length" :aria-label="t('sessionLength')">
-          <div class="session-length-heading">
-            <label class="eyebrow" for="session-question-limit">{{ t('sessionLength') }}</label>
-            <output for="session-question-limit">{{ sessionQuestionCount }}</output>
-          </div>
-          <input
-            id="session-question-limit"
-            v-model.number="sessionQuestionLimit"
-            class="session-length-slider"
-            type="range"
-            min="1"
-            :max="activeQuestions.length"
-            :aria-label="t('sessionLength')"
-            :aria-valuetext="`${sessionQuestionCount} ${t('questionsLabel')}`"
-            @change="beginAttempt"
-          />
-        </section>
+          <ul v-if="mistakeQuestions.length" class="mistake-list">
+            <li v-for="mistake in mistakeQuestions" :key="mistake.id" class="mistake-item">
+              <div class="mistake-item-heading">
+                <span>{{ mistake.level }}</span>
+                <span>{{ mistakeCorrectStreak(mistake.id) }}/2 {{ t('correctStreak') }}</span>
+              </div>
+              <p>{{ mistake.type === 'rewrite' ? mistake.sentence : mistake.prompt }}</p>
+            </li>
+          </ul>
+        </template>
       </aside>
 
       <section class="practice-panel" aria-live="polite">
-        <div v-if="sessionComplete" class="session-complete">
+        <div v-if="currentView === 'mistakes' && !mistakeDrillActive" class="session-complete">
+          <template v-if="mistakeQuestions.length">
+            <h2>{{ t('practiceMistakes') }}</h2>
+            <p>
+              {{ mistakeQuestions.length }}
+              {{ t(mistakeQuestions.length === 1 ? 'oneQuestionToReview' : 'questionsToReview') }}
+            </p>
+            <button class="button button-primary" @click="startMistakeDrill">
+              {{ t('startMistakeDrill') }}
+              <span aria-hidden="true">→</span>
+            </button>
+          </template>
+          <template v-else>
+            <h2>{{ t('noMistakes') }}</h2>
+            <p>{{ t('noMistakesDescription') }}</p>
+            <button class="button button-primary" @click="goToDashboard">
+              {{ t('backToDashboard') }}
+              <span aria-hidden="true">→</span>
+            </button>
+          </template>
+        </div>
+        <div v-else-if="currentView === 'mistakes' && mistakeDrillComplete" class="session-complete">
+          <h2>{{ t('correctionRoundComplete') }}</h2>
+          <p>
+            {{ mistakeQuestions.length }}
+            {{ t(mistakeQuestions.length === 1 ? 'oneQuestionToReview' : 'questionsToReview') }}
+          </p>
+          <button
+            v-if="mistakeQuestions.length"
+            class="button button-primary"
+            @click="startMistakeDrill"
+          >
+            {{ t('continueMistakePractice') }}
+            <span aria-hidden="true">→</span>
+          </button>
+          <button v-else class="button button-primary" @click="returnToMistakeList">
+            {{ t('backToMistakes') }}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div v-else-if="currentView === 'practice' && sessionComplete" class="session-complete">
           <h2>{{ t('sessionComplete') }}</h2>
           <p>
-            {{ attemptQuestions.length }}
-            {{ t(attemptQuestions.length === 1 ? 'oneSessionQuestionDone' : 'sessionQuestionsDone') }}
+            {{ sessionQuestionCount }}
+            {{ t(sessionQuestionCount === 1 ? 'oneSessionQuestionDone' : 'sessionQuestionsDone') }}
+          </p>
+          <p v-if="sessionMistakeIds.length">
+            {{ sessionMistakeIds.length }} {{ t('mistakesReviewed') }}
           </p>
           <button class="button button-primary" @click="beginAttempt">
             {{ t('startNewSession') }}
+            <span aria-hidden="true">→</span>
+          </button>
+          <button
+            v-if="mistakeQuestions.length"
+            class="button button-secondary"
+            @click="openMistakes"
+          >
+            {{ t('practiceMistakes') }}
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -503,7 +758,7 @@ function goToDashboard() {
                 <span aria-hidden="true">→</span>
               </button>
               <button v-else class="button button-primary" @click="nextQuestion">
-                {{ questionIndex + 1 === attemptQuestions.length ? t('finishSession') : t('nextQuestion') }}
+                {{ t(nextActionLabel) }}
                 <span aria-hidden="true">→</span>
               </button>
             </div>
@@ -719,6 +974,52 @@ button {
 
 .overview-track {
   height: 7px;
+}
+
+.mistake-summary {
+  display: flex;
+  max-width: 860px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 14px;
+  padding: 18px 24px;
+  border: 1px solid #e6ebe7;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.mistake-summary > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.mistake-summary .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0 0 3px;
+}
+
+.mistake-summary strong {
+  color: #263d32;
+  font-size: 22px;
+}
+
+.mistake-summary span {
+  color: #75827b;
+  font-size: 12px;
+}
+
+.button.button-secondary {
+  border: 1px solid #dfe8e2;
+  color: #2c6e53;
+  background: #fff;
+}
+
+.button.button-secondary:hover {
+  border-color: #a9c5b3;
+  background: #f5f9f6;
 }
 
 .concept-section {
@@ -976,6 +1277,39 @@ button {
   margin: 14px 0 0;
   accent-color: #428365;
   cursor: pointer;
+}
+
+.mistake-list {
+  display: grid;
+  max-height: min(44vh, 430px);
+  gap: 9px;
+  overflow-y: auto;
+  margin: 20px 0 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+}
+
+.mistake-item {
+  padding: 11px 12px;
+  border: 1px solid #e5ebe6;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.mistake-item-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #728379;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.mistake-item p {
+  margin: 8px 0 0;
+  color: #344a3e;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .practice-panel {
@@ -1256,6 +1590,15 @@ button {
 @media (max-width: 480px) {
   .level-pill {
     display: none;
+  }
+
+  .mistake-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mistake-summary .button {
+    width: 100%;
   }
 }
 

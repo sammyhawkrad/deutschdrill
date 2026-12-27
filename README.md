@@ -15,7 +15,7 @@ Starter questions live in `src/data/questions.json`. The verb–preposition entr
 
 Questions share `id`, `concept`, `level`, and `type` fields; `shortLabel` and `explanation` are optional.
 
-The Vue practice screen renders each type and checks answers. Learners can filter by question mode and CEFR level, choose how many questions to answer per session, or use mixed mode. Questions are shuffled without repeats for each session, and a new session starts in a new order. Correctly answered question IDs and the selected interface language are saved in the browser's local storage; question content itself remains in the bundled JSON.
+The Vue practice screen renders each type and checks answers. Learners can filter by question mode and CEFR level, choose how many questions to answer per session, or use mixed mode. Questions are shuffled without repeats for each session. Missed questions are saved in a mistake list and retried once at the end of that session. The Fix Mistakes drill tracks consecutive correct answers and removes a question after two. Correctly answered question IDs, mistakes, and the selected interface language are saved in the browser's local storage; question content itself remains in the bundled JSON.
 
 ## Recommended IDE Setup
 
