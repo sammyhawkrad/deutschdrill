@@ -1,0 +1,1175 @@
+<script setup>
+import { computed, ref, watch } from 'vue'
+import concepts from './data/concepts.json'
+import starterQuestions from './data/questions.json'
+import generatedQuestions from './data/verbs-with-prepositions.questions.json'
+import { translations } from './i18n'
+
+const STORAGE_KEY = 'deutschdrill.progress.v1'
+const LANGUAGE_STORAGE_KEY = 'deutschdrill.language.v1'
+const LANGUAGE_LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+const questions = [...starterQuestions, ...generatedQuestions]
+const questionIds = new Set(questions.map((question) => question.id))
+
+function loadLanguage() {
+  try {
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'de'
+  } catch (error) {
+    console.error('Could not load the saved language preference.', error)
+    return 'de'
+  }
+}
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(saved) ? saved.filter((id) => questionIds.has(id)) : []
+  } catch (error) {
+    console.error('Could not load saved quiz progress.', error)
+    return []
+  }
+}
+
+const masteredQuestionIds = ref(loadProgress())
+const language = ref(loadLanguage())
+const currentView = ref('dashboard')
+const activeConceptId = ref(null)
+const practiceMode = ref('mixed')
+const selectedLevel = ref('all')
+const questionIndex = ref(0)
+const attemptQuestions = ref([])
+const answer = ref('')
+const checked = ref(false)
+const progressStorageError = ref(false)
+const languageStorageError = ref(false)
+
+const conceptCards = computed(() =>
+  concepts
+    .map((concept) => {
+      const conceptQuestions = questions.filter((item) => item.concept === concept.id)
+      const masteredCount = conceptQuestions.filter((item) =>
+        masteredQuestionIds.value.includes(item.id),
+      ).length
+
+      return {
+        ...concept,
+        questionCount: conceptQuestions.length,
+        masteredCount,
+        progress: conceptQuestions.length
+          ? Math.round((masteredCount / conceptQuestions.length) * 1000) / 10
+          : 0,
+      }
+    })
+    .filter((concept) => concept.questionCount > 0),
+)
+const activeConcept = computed(
+  () => concepts.find((concept) => concept.id === activeConceptId.value),
+)
+const conceptQuestions = computed(() =>
+  questions.filter((item) => item.concept === activeConceptId.value),
+)
+const levelQuestions = computed(() =>
+  conceptQuestions.value.filter(
+    (item) => selectedLevel.value === 'all' || item.level === selectedLevel.value,
+  ),
+)
+const availableLanguageLevels = computed(() => {
+  const levels = [...new Set(conceptQuestions.value.map((item) => item.level))].sort(
+    (left, right) => LANGUAGE_LEVEL_ORDER.indexOf(left) - LANGUAGE_LEVEL_ORDER.indexOf(right),
+  )
+
+  return [{ id: 'all', label: 'allLevels' }, ...levels.map((level) => ({ id: level, label: level }))]
+})
+const practiceModeOptions = [
+  { id: 'mixed', label: 'mixedMode' },
+  { id: 'fill_blank', label: 'fillBlank' },
+  { id: 'multiple_choice', label: 'multipleChoice' },
+  { id: 'rewrite', label: 'rewrite' },
+]
+const availablePracticeModes = computed(() => {
+  const availableTypes = new Set(levelQuestions.value.map((item) => item.type))
+  return practiceModeOptions.filter(
+    (mode) => mode.id === 'mixed' || availableTypes.has(mode.id),
+  )
+})
+const activeQuestions = computed(() =>
+  levelQuestions.value.filter(
+    (item) => practiceMode.value === 'mixed' || item.type === practiceMode.value,
+  ),
+)
+const question = computed(() => attemptQuestions.value[questionIndex.value])
+const activeMasteredCount = computed(
+  () =>
+    activeQuestions.value.filter((item) => masteredQuestionIds.value.includes(item.id)).length,
+)
+const overallProgress = computed(() =>
+  questions.length
+    ? Math.round((masteredQuestionIds.value.length / questions.length) * 1000) / 10
+    : 0,
+)
+const storageError = computed(() => progressStorageError.value || languageStorageError.value)
+const isCorrect = computed(() => {
+  if (!checked.value || !question.value) return false
+  const expected =
+    question.value.type === 'multiple_choice'
+      ? question.value.answer
+      : question.value.acceptedAnswers
+
+  const normalizedAnswer = normalize(answer.value)
+  return Array.isArray(expected)
+    ? expected.some((value) => normalize(value) === normalizedAnswer)
+    : normalize(expected) === normalizedAnswer
+})
+function t(key) {
+  return translations[language.value][key]
+}
+
+function normalize(value) {
+  return value.trim().normalize('NFC').replace(/\s+/g, ' ').toLocaleLowerCase('de')
+}
+
+function persistProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(masteredQuestionIds.value))
+    progressStorageError.value = false
+  } catch (error) {
+    console.error('Could not save quiz progress.', error)
+    progressStorageError.value = true
+  }
+}
+
+watch(masteredQuestionIds, persistProgress, { deep: true })
+watch(
+  language,
+  (value) => {
+    document.documentElement.lang = value
+    document.title = translations[value].documentTitle
+
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, value)
+      languageStorageError.value = false
+    } catch (error) {
+      console.error('Could not save the language preference.', error)
+      languageStorageError.value = true
+    }
+  },
+  { immediate: true },
+)
+
+function checkAnswer() {
+  if (!answer.value.trim()) return
+  checked.value = true
+
+  if (isCorrect.value && !masteredQuestionIds.value.includes(question.value.id)) {
+    masteredQuestionIds.value = [...masteredQuestionIds.value, question.value.id]
+  }
+}
+
+function selectOption(option) {
+  if (checked.value) return
+  answer.value = option
+}
+
+function beginAttempt() {
+  const shuffled = [...activeQuestions.value]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
+  }
+
+  if (shuffled.length > 1 && shuffled[0].id === attemptQuestions.value[0]?.id) {
+    const swapIndex = 1 + Math.floor(Math.random() * (shuffled.length - 1))
+    ;[shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]]
+  }
+
+  attemptQuestions.value = shuffled
+  questionIndex.value = 0
+  answer.value = ''
+  checked.value = false
+}
+
+function nextQuestion() {
+  if (questionIndex.value + 1 < attemptQuestions.value.length) {
+    questionIndex.value += 1
+    answer.value = ''
+    checked.value = false
+    return
+  }
+
+  beginAttempt()
+}
+
+function setPracticeMode(mode) {
+  practiceMode.value = mode
+  beginAttempt()
+}
+
+function setLanguageLevel(level) {
+  selectedLevel.value = level
+  if (!availablePracticeModes.value.some((mode) => mode.id === practiceMode.value)) {
+    practiceMode.value = 'mixed'
+  }
+  beginAttempt()
+}
+
+function startConcept(conceptId) {
+  activeConceptId.value = conceptId
+  practiceMode.value = 'mixed'
+  selectedLevel.value = 'all'
+  beginAttempt()
+  currentView.value = 'practice'
+}
+
+function goToDashboard() {
+  answer.value = ''
+  checked.value = false
+  currentView.value = 'dashboard'
+}
+</script>
+
+<template>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" :aria-label="t('brandHome')" @click="goToDashboard">
+        <span class="brand-mark" aria-hidden="true">d.</span>
+        <span>deutsch<span class="brand-light">drill</span></span>
+      </button>
+      <div class="topbar-actions">
+        <div class="language-switch" role="group" :aria-label="t('chooseLanguage')">
+          <button
+            class="language-button"
+            :class="{ active: language === 'en' }"
+            :aria-label="t('english')"
+            :aria-pressed="language === 'en'"
+            @click="language = 'en'"
+          >
+            EN
+          </button>
+          <button
+            class="language-button"
+            :class="{ active: language === 'de' }"
+            :aria-label="t('german')"
+            :aria-pressed="language === 'de'"
+            @click="language = 'de'"
+          >
+            DE
+          </button>
+        </div>
+        <span v-if="currentView === 'practice'" class="level-pill">
+          {{ t('grammar') }} · {{ activeConcept.level }}
+        </span>
+      </div>
+    </header>
+
+    <section v-if="currentView === 'dashboard'" class="dashboard" aria-labelledby="dashboard-title">
+      <header class="dashboard-intro">
+        <p class="eyebrow">{{ t('dashboardEyebrow') }}</p>
+        <h1 id="dashboard-title">{{ t('dashboardTitle') }}</h1>
+        <p class="dashboard-description">{{ t('dashboardDescription') }}</p>
+      </header>
+
+      <section class="overview-card" :aria-label="t('overallProgress')">
+        <div class="overview-copy">
+          <p class="eyebrow">{{ t('overallProgress') }}</p>
+          <strong class="overview-count">{{ masteredQuestionIds.length }} <span>/ {{ questions.length }}</span></strong>
+          <span class="overview-detail">{{ t('completedQuestions') }}</span>
+        </div>
+        <div class="overview-meter">
+          <span class="overview-percent">{{ overallProgress }}%</span>
+          <div
+            class="progress-track overview-track"
+            role="progressbar"
+            :aria-valuenow="masteredQuestionIds.length"
+            :aria-valuemin="0"
+            :aria-valuemax="questions.length"
+            :aria-label="t('overallProgress')"
+          >
+            <span :style="{ width: `${overallProgress}%` }" />
+          </div>
+        </div>
+      </section>
+
+      <section class="concept-section" aria-labelledby="concepts-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="concepts-title">{{ t('conceptsTitle') }}</h2>
+            <p>{{ t('conceptsDescription') }}</p>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <button
+            v-for="concept in conceptCards"
+            :key="concept.id"
+            class="concept-card"
+            :aria-label="`${t('startConcept')} ${concept.title[language]}`"
+            @click="startConcept(concept.id)"
+          >
+            <span class="concept-card-head">
+              <span class="concept-icon" aria-hidden="true">Aa</span>
+              <span class="concept-level">{{ concept.level }} · {{ concept.questionCount }} {{ t('questionsLabel') }}</span>
+            </span>
+            <strong class="concept-title">{{ concept.title[language] }}</strong>
+            <span class="concept-description">{{ concept.description[language] }}</span>
+            <span class="concept-progress-label">
+              <span>{{ concept.masteredCount }} / {{ concept.questionCount }} {{ t('mastered') }}</span>
+              <span class="concept-action-label">{{ t('startConcept') }} <span aria-hidden="true">→</span></span>
+            </span>
+            <span class="progress-track concept-track" aria-hidden="true">
+              <span :style="{ width: `${concept.progress}%` }" />
+            </span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section v-else class="layout" aria-labelledby="page-title">
+      <aside class="lesson-panel">
+        <button class="back-link" @click="goToDashboard">← {{ t('backToDashboard') }}</button>
+        <p class="eyebrow">{{ t('learningPath') }}</p>
+        <h1 id="page-title">{{ activeConcept.title[language] }}</h1>
+        <p class="lesson-description">{{ activeConcept.description[language] }}</p>
+
+        <div class="lesson-progress">
+          <div class="progress-label">
+            <span>{{ t('progress') }}</span>
+            <strong>{{ activeMasteredCount }} / {{ activeQuestions.length }} {{ t('mastered') }}</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            :aria-valuenow="activeMasteredCount"
+            :aria-valuemin="0"
+            :aria-valuemax="activeQuestions.length"
+            :aria-label="t('masteredQuestions')"
+          >
+            <span :style="{ width: `${(activeMasteredCount / activeQuestions.length) * 100}%` }" />
+          </div>
+        </div>
+
+        <section class="practice-mode-filter" :aria-label="t('practiceModes')">
+          <p class="eyebrow">{{ t('practiceModes') }}</p>
+          <div class="practice-mode-options" role="group" :aria-label="t('practiceModes')">
+            <button
+              v-for="mode in availablePracticeModes"
+              :key="mode.id"
+              class="mode-option"
+              :class="{ active: practiceMode === mode.id }"
+              :aria-pressed="practiceMode === mode.id"
+              @click="setPracticeMode(mode.id)"
+            >
+              {{ t(mode.label) }}
+            </button>
+          </div>
+        </section>
+
+        <section class="practice-mode-filter" :aria-label="t('languageLevel')">
+          <p class="eyebrow">{{ t('languageLevel') }}</p>
+          <div class="practice-mode-options" role="group" :aria-label="t('languageLevel')">
+            <button
+              v-for="level in availableLanguageLevels"
+              :key="level.id"
+              class="mode-option"
+              :class="{ active: selectedLevel === level.id }"
+              :aria-pressed="selectedLevel === level.id"
+              @click="setLanguageLevel(level.id)"
+            >
+              {{ level.id === 'all' ? t(level.label) : level.label }}
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="practice-panel" aria-live="polite">
+        <div class="practice-heading">
+          <span class="question-count">{{ t('questionCount') }} {{ String(questionIndex + 1).padStart(2, '0') }}</span>
+          <span class="type-label">
+            {{
+              question.type === 'fill_blank'
+                ? t('fillBlank')
+                : question.type === 'multiple_choice'
+                  ? t('multipleChoice')
+                  : t('rewrite')
+            }}
+          </span>
+        </div>
+
+        <h2 class="question-prompt">{{ question.instruction || 'Ergänze die passende Präposition.' }}</h2>
+        <p v-if="question.type === 'rewrite'" class="sentence-card">{{ question.sentence }}</p>
+        <p v-else class="sentence-card">{{ question.prompt }}</p>
+
+        <div
+          v-if="question.type === 'multiple_choice'"
+          class="options"
+          role="group"
+          :aria-label="t('chooseAnswer')"
+        >
+          <button
+            v-for="option in question.options"
+            :key="option"
+            class="option"
+            :class="{ selected: answer === option }"
+            :disabled="checked"
+            @click="selectOption(option)"
+          >
+            <span class="option-radio" aria-hidden="true"></span>
+            {{ option }}
+          </button>
+        </div>
+        <label v-else class="answer-field">
+          <span>{{ question.type === 'rewrite' ? t('yourSentence') : t('yourAnswer') }}</span>
+          <input
+            v-model="answer"
+            :disabled="checked"
+            :placeholder="question.type === 'rewrite' ? t('rewritePlaceholder') : t('prepositionPlaceholder')"
+            :aria-label="question.type === 'rewrite' ? t('rewriteInputLabel') : t('prepositionInputLabel')"
+            @keydown.enter="checkAnswer"
+          />
+        </label>
+
+        <div v-if="checked" class="feedback" :class="isCorrect ? 'feedback-correct' : 'feedback-incorrect'" role="status">
+          <strong>{{ isCorrect ? t('correct') : t('incorrect') }}</strong>
+        </div>
+
+        <p v-if="storageError" class="storage-warning" role="status">
+          {{ t('storageWarning') }}
+        </p>
+
+        <footer class="question-actions">
+          <span class="question-position">{{ questionIndex + 1 }} {{ t('of') }} {{ activeQuestions.length }}</span>
+          <div class="action-buttons">
+            <button v-if="!checked" class="button button-primary" :disabled="!answer.trim()" @click="checkAnswer">
+              {{ t('checkAnswer') }}
+              <span aria-hidden="true">→</span>
+            </button>
+            <button v-else class="button button-primary" @click="nextQuestion">
+              {{ t('nextQuestion') }}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+    </section>
+  </main>
+</template>
+
+<style>
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #202b2a;
+  background: #f5f7f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 56px;
+}
+
+.topbar {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6ebe7;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  color: #20302b;
+  background: transparent;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: #286d54;
+  font-size: 17px;
+}
+
+.brand-light {
+  color: #63917c;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #dfe8e2;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.language-button {
+  min-width: 34px;
+  height: 27px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 999px;
+  color: #71847a;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.language-button.active {
+  color: #fff;
+  background: #286d54;
+}
+
+.level-pill,
+.type-label {
+  border: 1px solid #dfe8e2;
+  border-radius: 999px;
+  color: #557064;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.level-pill {
+  padding: 9px 13px;
+}
+
+.dashboard {
+  padding: 64px 0 0;
+}
+
+.dashboard-intro {
+  max-width: 700px;
+}
+
+.dashboard-intro h1 {
+  margin: 15px 0 12px;
+  font-family: inherit;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.12;
+}
+
+.dashboard-description {
+  max-width: 570px;
+  margin: 0;
+  color: #75827b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.overview-card {
+  display: flex;
+  max-width: 860px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 34px;
+  padding: 24px 28px;
+  border: 1px solid #e6ebe7;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(34 54 43 / 3%);
+}
+
+.overview-copy {
+  display: grid;
+  gap: 5px;
+}
+
+.overview-copy .eyebrow {
+  margin: 0 0 4px;
+}
+
+.overview-count {
+  color: #263d32;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.overview-count span {
+  color: #8a9990;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.overview-detail {
+  color: #75827b;
+  font-size: 12px;
+}
+
+.overview-meter {
+  display: grid;
+  width: min(42%, 340px);
+  gap: 10px;
+}
+
+.overview-percent {
+  justify-self: end;
+  color: #3c7258;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.overview-track {
+  height: 7px;
+}
+
+.concept-section {
+  margin-top: 44px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.section-heading p {
+  margin: 7px 0 0;
+  color: #7a8980;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.concept-grid {
+  display: grid;
+  max-width: 860px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+  margin-top: 19px;
+}
+
+.concept-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 22px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  color: #263a30;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 9px 26px rgb(34 54 43 / 3%);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.concept-card:hover {
+  transform: translateY(-2px);
+  border-color: #b7cfc0;
+  box-shadow: 0 14px 30px rgb(34 54 43 / 7%);
+}
+
+.concept-card:focus-visible,
+.back-link:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid rgb(66 131 101 / 30%);
+  outline-offset: 3px;
+}
+
+.concept-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.concept-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border-radius: 12px;
+  color: #286d54;
+  background: #edf4ef;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.concept-level {
+  color: #75877c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.concept-title {
+  margin-top: 18px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 1.35;
+}
+
+.concept-description {
+  min-height: 42px;
+  margin-top: 7px;
+  color: #75827b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.concept-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  color: #68786f;
+  font-size: 10px;
+}
+
+.concept-action-label {
+  color: #337454;
+  font-weight: 700;
+}
+
+.concept-track {
+  height: 5px;
+  margin-top: 9px;
+}
+
+.back-link {
+  margin: 0 0 25px;
+  padding: 0;
+  border: 0;
+  color: #557064;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 64px;
+  padding: 70px 0 0;
+}
+
+.lesson-panel {
+  padding-top: 10px;
+}
+
+.eyebrow,
+.question-count {
+  color: #71847a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.lesson-panel h1 {
+  margin: 16px 0 14px;
+  font-family: inherit;
+  font-size: clamp(29px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -1.7px;
+  line-height: 1.16;
+}
+
+.lesson-description {
+  max-width: 280px;
+  margin: 0;
+  color: #75827b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.lesson-progress {
+  margin: 38px 0 24px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #66776e;
+  font-size: 11px;
+}
+
+.progress-label strong {
+  color: #344c40;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e4eae5;
+}
+
+.progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #428365;
+  transition: width 180ms ease;
+}
+
+.practice-mode-filter {
+  margin-top: 25px;
+}
+
+.practice-mode-filter .eyebrow {
+  margin: 0 0 11px;
+}
+
+.practice-mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.mode-option {
+  min-height: 40px;
+  padding: 8px 9px;
+  border: 1px solid #e1e8e2;
+  border-radius: 8px;
+  color: #65756c;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.mode-option:hover {
+  border-color: #a9c5b3;
+}
+
+.mode-option.active {
+  border-color: #b7d0bf;
+  color: #285d46;
+  background: #edf4ef;
+}
+
+.practice-panel {
+  min-width: 0;
+  padding: 32px 36px 26px;
+  border: 1px solid #e6ebe7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgb(34 54 43 / 4%);
+}
+
+.practice-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.type-label {
+  padding: 7px 10px;
+  font-size: 9px;
+  letter-spacing: 0.9px;
+}
+
+.question-prompt {
+  margin: 38px 0 17px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(19px, 2.5vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.35;
+}
+
+.sentence-card {
+  margin: 0;
+  padding: 22px 20px;
+  border: 1px solid #e8eee9;
+  border-radius: 10px;
+  background: #f8faf8;
+  color: #33463b;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.options {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.option {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #e3e9e4;
+  border-radius: 9px;
+  color: #3b4b42;
+  background: #fff;
+  text-align: left;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.option:hover:not(:disabled),
+.option.selected {
+  border-color: #75a68c;
+  background: #f2f8f4;
+}
+
+.option-radio {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #c3cec6;
+  border-radius: 50%;
+}
+
+.option.selected .option-radio {
+  border: 4px solid #438365;
+}
+
+.answer-field {
+  display: grid;
+  gap: 9px;
+  margin-top: 19px;
+  color: #617168;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.answer-field input {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 14px;
+  border: 1px solid #dfe7e1;
+  border-radius: 9px;
+  outline: none;
+  color: #263a30;
+  background: white;
+  font-size: 14px;
+}
+
+.answer-field input:focus {
+  border-color: #6a9c7e;
+  box-shadow: 0 0 0 3px rgb(90 145 111 / 12%);
+}
+
+.answer-field input::placeholder {
+  color: #a4afa8;
+}
+
+.feedback {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.feedback-correct {
+  color: #306a4c;
+  background: #eff8f1;
+}
+
+.feedback-incorrect {
+  color: #865047;
+  background: #fff5f2;
+}
+
+.storage-warning {
+  margin: 12px 0 0;
+  color: #875442;
+  font-size: 12px;
+}
+
+.question-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0ed;
+}
+
+.question-position {
+  color: #849188;
+  font-size: 11px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 9px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.button-primary {
+  color: white;
+  background: #286d54;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #205a45;
+}
+
+.button-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 32px, 580px);
+    padding-bottom: 28px;
+  }
+
+  .topbar {
+    height: 70px;
+  }
+
+  .layout {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 30px;
+  }
+
+  .dashboard {
+    padding-top: 34px;
+  }
+
+  .overview-card {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .concept-section {
+    margin-top: 34px;
+  }
+
+  .lesson-panel {
+    min-width: 0;
+    padding-top: 0;
+  }
+
+  .lesson-panel h1 {
+    margin-top: 10px;
+    font-size: 29px;
+  }
+
+  .lesson-description {
+    max-width: 420px;
+  }
+
+  .lesson-progress {
+    margin: 20px 0 12px;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .practice-panel {
+    padding: 23px 20px 19px;
+  }
+
+  .question-prompt {
+    margin-top: 27px;
+  }
+}
+
+@media (max-width: 480px) {
+  .level-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .app-shell {
+    width: calc(100% - 24px);
+  }
+
+  .level-pill {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .practice-panel {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .sentence-card {
+    padding: 17px 14px;
+    font-size: 15px;
+  }
+
+  .question-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .action-buttons,
+  .action-buttons .button {
+    width: 100%;
+  }
+}
+</style>

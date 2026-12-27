@@ -1,0 +1,67 @@
+[
+  {
+    "id": "verbs-prepositions-warten-001",
+    "concept": "verbs-with-prepositions",
+    "level": "A2",
+    "type": "fill_blank",
+    "shortLabel": "warten auf",
+    "prompt": "Ich warte ___ den Bus.",
+    "acceptedAnswers": ["auf"],
+    "explanation": "warten auf steht mit dem Akkusativ."
+  },
+  {
+    "id": "verbs-prepositions-interessieren-001",
+    "concept": "verbs-with-prepositions",
+    "level": "A2",
+    "type": "multiple_choice",
+    "shortLabel": "sich interessieren",
+    "instruction": "Wähle die passende Präposition.",
+    "prompt": "Sie interessiert sich ___ moderne Kunst.",
+    "options": ["an", "für", "mit", "über"],
+    "answer": "für",
+    "explanation": "sich interessieren für steht mit dem Akkusativ."
+  },
+  {
+    "id": "verbs-prepositions-teilnehmen-001",
+    "concept": "verbs-with-prepositions",
+    "level": "A2",
+    "type": "fill_blank",
+    "shortLabel": "teilnehmen an",
+    "prompt": "Wir nehmen ___ einer Führung teil.",
+    "acceptedAnswers": ["an"],
+    "explanation": "teilnehmen an steht mit dem Dativ."
+  },
+  {
+    "id": "verbs-prepositions-traeumen-001",
+    "concept": "verbs-with-prepositions",
+    "level": "A2",
+    "type": "multiple_choice",
+    "shortLabel": "träumen von",
+    "instruction": "Wähle die passende Präposition.",
+    "prompt": "Er träumt ___ einem Haus am Meer.",
+    "options": ["auf", "für", "von", "zu"],
+    "answer": "von",
+    "explanation": "träumen von steht mit dem Dativ."
+  },
+  {
+    "id": "verbs-prepositions-freuen-001",
+    "concept": "verbs-with-prepositions",
+    "level": "A2",
+    "type": "fill_blank",
+    "shortLabel": "sich freuen auf",
+    "prompt": "Ich freue mich ___ den Urlaub.",
+    "acceptedAnswers": ["auf"],
+    "explanation": "sich freuen auf beschreibt eine Erwartung und steht mit dem Akkusativ."
+  },
+  {
+    "id": "verbs-prepositions-interessieren-rewrite-001",
+    "concept": "verbs-with-prepositions",
+    "level": "B1",
+    "type": "rewrite",
+    "shortLabel": "Wofür-Frage",
+    "instruction": "Formuliere eine Frage nach „moderne Kunst“ mit „wofür“.",
+    "sentence": "Sie interessiert sich für moderne Kunst.",
+    "acceptedAnswers": ["Wofür interessiert sie sich?"],
+    "explanation": "Bei Sachen wird die Präposition für zur Frageform wofür."
+  }
+]

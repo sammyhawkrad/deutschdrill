@@ -1,0 +1,617 @@
+﻿Level,Verb,Beispiel
+A1,an|kommen bei,Bist du bereits bei Marie angekommen?
+A1,antworten auf,Hast du schon auf meine Email geantwortet?
+A1,arbeiten als,Ich arbeite als Lehrer.
+A1,arbeiten an,Ich arbeite an einem wichtigen Projekt.
+A1,arbeiten bei,Ich arbeite bei Siemens.
+A1,denken an,Ich denke jeden Tag an dich.
+A1,fahren mit,Sie fährt mit dem Auto zur Arbeit.
+A1,sprechen über,Die Politiker sprechen über die Schuldenkrise.
+A1,sprechen von,Meine Mutter spricht oft von ihren Großeltern.
+A1,sprechen mit,Ich spreche gerade mit meiner Mutter.
+A1,warten auf,Maria hat auf dich gewartet.
+A2,an|fangen mit,Hast du mit den Hausaufgaben schon angefangen?
+A2,an|melden bei (s.),"Hast du dich schon bei einem Deutschkurs
+angemeldet?"
+A2,ändern an,Du kannst an dem Ergebnis jetzt nichts mehr ändern.
+A2,anrufen bei,Hast du schon bei Oma angerufen?
+A2,ärgern über (s.),Tom ärgert sich über seinen Bruder.
+A2,auf|hören mit,Hörst du bitte mit dem Rauchen auf?
+A2,auf|passen auf,Pass bitte auf deinen kleinen Bruder auf!
+A2,aus|geben für,Wieviel hast du für das Handy ausgegeben?
+A2,bedanken bei (s.),Hast du dich schon bei Oma für das Geschenk
+A2,beginnen mit,Beginnst du bitte mit deinen Hausaufgaben?
+A2,beschweren bei (s.),Ich werde mich bei Ihrem Chef über Ihr Verhalten
+A2,bestehen aus,Mein Passwort besteht aus 12 Zeichen.
+A2,diskutieren über,Wir diskutieren über die Bundestagswahl 2017.
+A2,duften nach,Es duftet hier nach frisch gebackenem Brot.
+A2,ein|laden + A + zu,Hat Marcus dich zu seiner Party eingeladen?
+A2,entscheiden für (s.),Er hat sich für Variante A und gegen Variante B
+A2,erinnern an (s.),Erinnerst du dich noch an deine Schulzeit?
+A2,geht + (D)+ um (es),Es geht mir nicht ums Geld!
+A2,fließen durch,Die Elbe fließt durch Dresden.
+A2,fragen nach,Kannst du bitte nach dem Weg fragen?
+A2,freuen auf (s.),Heiko freut sich auf die Geburtstagsparty.
+A2,freuen über (s.),Er freut sich über die bestandene Prüfung
+A2,fürchten vor (s.),Anna fürchtet sich vor Kakerlaken.
+A2,gewöhnen an (s.),Hast du dich an das neue Umfeld gewöhnt?
+A2,gratulieren + D + zu,Ich gratuliere dir zum Geburtstag.
+A2,helfen + D + bei,Hilfst du mir bei den Hausaufgaben?
+A2,hören auf,Hör bitte auf deine Mutter!
+A2,interessieren für (s.),Er interessiert sich sehr für Mathematik.
+A2,kämpfen für,Die Kleinbauern kämpfen für fairere Preise.
+A2,kämpfen gegen,Die Kleinbauern kämpfen gegen die Großkonzerne.
+A2,kämpfen mit,Sie kämpfen nur mit Fäusten.
+A2,kämpfen um,Sie kämpft gegen ihn um olympisches Gold.
+A2,konzentrieren auf (s.),Ich muss mich jetzt auf meine Arbeit konzentrieren!
+A2,lachen über,Er lacht über meinen Witz.
+A2,nach|denken über,Ich denke gerade über deinen Vorschlag nach.
+A2,reden über,Reden wir morgen über das Thema?
+A2,reden von,"Er redet von Marketing, hat aber eigtl. keine Ahnung."
+A2,riechen nach,Hier riecht es nach Kaffee.
+A2,rufen nach,Mama ruft nach dir! Geh mal zu ihr!
+A2,schreiben + A + mit,"Die Prüfung musst du mit einem blauen Stift
+schreiben."
+A2,schreiben an,Ich schreibe jedes Jahr Postkarten an alle Omas.
+A2,schreiben über,Ich schreibe ein Buch über den 2. Weltkrieg.
+A2,schützen + A + vor,Ein gutes Mückenspray schützt dich vor
+A2,sterben an,In armen Ländern sterben viele Menschen an Aids.
+A2,stinken nach,Auf der Toilette stinkt es nach Urin.
+A2,streiten um (s.),"Wir streiten uns um die beste Lösung für das
+Problem."
+A2,suchen nach,Ich suche schon die ganze Zeit nach dir!
+A2,teil|nehmen an,Ich werde an einem Kongress teilnehmen!
+A2,teilen + A + in,Sie teilt den Kuchen in 12 gleiche Stücke.
+A2,teilen + A + mit,Er teilt seinen Regenschirm mit ihr.
+A2,telefonieren mit,Ich telefoniere jeden Tag mit meiner Mutter.
+A2,träumen von,Ich träume von einer Welt ohne Krieg.
+A2,trennen von (s.),Er hat sich von seiner Frau getrennt.
+A2,um|rechnen + A +in,"Mein Großvater rechnet die Preise auch heute noch
+in D-Mark um."
+A2,verabschieden von (s.),Hast du dich schon von Oma verabschiedet?
+A2,vergleichen + A + mit,"Hast du die Preise im Laden mit den Preisen im
+Internet verglichen?"
+A2,verlieben in (s.),Ich habe mich in Kristine verliebt.
+A2,verstecken + A + vor,Sie hat die Geschenke vor dir versteckt.
+A2,vorbei|fahren an,Ich bin heute am Olympiastadion vorbeigefahren.
+A2,vorbei|gehen an,"Auf dem Weg zur Arbeit gehe ich jeden Tag am
+Rathaus vorbei."
+A2,vorbei|kommen bei,Wann kommst du bei mir vorbei?
+A2,vorbereiten auf (s.),Bereitet euch bitte gut auf die Prüfung vor.
+A2,warnen vor,"Das Schild warnt vor Gefahren durch Wildtiere auf
+der Straße."
+A2,zusammen|stoßen mit,"Der Radfahrer ist mit einem Auto
+zusammengestoßen."
+B1,ab|hängen von,Das hängt von vielen Faktoren ab.
+B1,achten auf,Du solltest mehr auf deine Gesundheit achten!
+B1,an|kommen auf,Es kommt auf deine Schnelligkeit an.
+B1,an|passen an (s.),"Nach dem Umzug musste ich mich an die neue
+Umgebung anpassen."
+B1,an|stehen für,Eric hat 4 Stunden für Konzertkarten angestanden.
+B1,auf|fordern + A + zu,Er forderte ihn zum Rücktritt auf.
+B1,auf|regen über (s.),Lisa regt sich über ihren Nachbarn auf.
+B1,aus|kennen in (s.),Kennst du dich in Dresden gut aus?
+B1,aus|wirken auf (s.),Deine Faulheit wirkt sich auf deine Noten aus.
+B1,beeilen mit (s.),Beeilst du dich mit dem Essen?
+B1,beeilen bei (s.),Beeilst du dich beim Essen?
+B1,befreien aus (s.),Juan konnte sich aus der Gefangenschaft befreien.
+B1,benutzen für,Benutzt du diese Geräte für deine Übungen?
+B1,berichten über,Sie berichtet über den Hurrikan.
+B1,berichten von,Sie berichtet von Menschenrechtsverletzungen.
+B1,beschäftigen mit (s.),Er beschäftigt sich mit dem Thema seit 3 Jahren.
+B1,bestehen auf,Marvin besteht auf die Einhaltung des Vertrages.
+C2,bestehen auf,Die Verpflichtungen bestehen auf der Grundlage
+B1,beziehen auf (s.),Ich beziehe mich auf ihre Anzeige auf ihrer Website.
+B1,bitten + A + um,Kann ich dich um einen Gefallen bitten?
+B1,danken + D + für,Ich danke dir für deine Hilfsbereitschaft.
+B1,dividieren + A + durch,Du kannst keine Zahl durch Null dividieren.
+B1,ein|arbeiten in (s.),"Hast du dich schon in das neue Projekt
+eingearbeitet?"
+B1,ein|teilen + A + in,Ich habe die Klasse in drei Gruppen eingeteilt.
+B1,ein|tragen in (s.),Hast du dich schon in die Liste eingetragen?
+B1,ekeln vor (s.),Lina ekelt sich vor Spinnen.
+B1,entschuldigen bei (s.),Hast du dich schon bei Oma für dein Verhalten
+B1,erkennen + A + an,Ich habe dich an deinem blauen Hut erkannt.
+B1,erkundigen bei (s.),Er erkundigt sich beim Hersteller.
+B1,erkundigen nach (s.),Hat sich jemand nach mir erkundigt?
+B1,ernähren von (s.),Er ernährt sich fast nur von Fleisch.
+B1,ersetzen + A + durch,"Jo ist arbeitslos. Er wurde durch einen Roboter
+ersetzt."
+B1,erzählen + D + von,Hast du ihr schon von deinem Unfall erzählt?
+B1,geht um (es),"Es geht hier um wichtigere Dinge als deine
+Klamotten."
+B1,fliehen vor,Sie flieht vor dem Hurrikan.
+B1,gehören zu,Spanisch gehört zu den lateinischen Sprachen.
+B1,glauben an,Glaubst du noch an das Gute im Menschen?
+B1,greifen nach,Das Kind greift nach der Hand der Mutter.
+B1,grenzen an,Deutschland grenzt im Süden an Österreich.
+B1,haften für,Eltern haften für ihre Kinder.
+B1,halten an (s.),Ich halte mich immer an alle Regeln!
+B1,heraus|fordern + A + zu,Er fordert ihn zu einem Duell heraus.
+B1,heraus|halten aus (s.),Ich halte mich lieber aus dem Streit heraus.
+B1,hin|weisen + A + auf,Ich möchte dich auf einen Fehler hinweisen.
+B1,hoffen auf,Wir hoffen alle auf bessere Zeiten.
+B1,hören von,Hast du schon von dem Zugunglück gehört?
+B1,informieren über (s.),"Ich informiere mich regelmäßig über die
+Geschehnisse in der Welt."
+B1,irren in (s.),Ich habe mich in der Zeit geirrt.
+B1,jammern über,Josi jammert jeden Tag über das Wetter.
+B1,kümmern um (s.),Kannst du dich bitte um deine Schwester kümmern?
+B1,leben von,Er lebt von Sozialhilfe.
+B1,leiden an,Er leidet an einer schweren Krankheit.
+B1,leiden unter,Er leidet unter dem Mobbing seiner Mitschüler.
+B1,passen zu,Das T-Shirt passt überhaupt nicht zu seiner Hose.
+B1,protestieren für,Wir protestieren für mehr Gerechtigkeit.
+B1,protestieren gegen,Wir protestieren gegen das neue Kohlekraftwerk.
+B1,rächen an (s.),Warum willst du dich an ihm rächen?
+B1,reagieren auf,"Ich habe auf seine unpassenden Kommentare nicht
+reagiert."
+B1,sagen zu,Was sagst du zu den Protesten beim G20-Gipfel?
+B1,schämen für (s.),Ich schäme mich für dein Verhalten.
+B1,schimpfen mit,"Er schimpft mit seiner Tochter, weil sie schlechte
+Noten bekommen hat."
+B1,schmecken nach,Das schmeckt nach vergammeltem Fleisch!
+B1,sein für,Ich bin für eine Erhöhung der Tabaksteuer.
+B1,sein gegen,Ich bin gegen eine Erhöhung der Tabaksteuer.
+B1,spielen um,Ich spiele nicht um Geld.
+B1,stehen für,Das Bio-Label steht für eine artgerechte Tierhaltung.
+B1,stimmen für,Der Politiker hat für das Gesetz gestimmt.
+B1,stimmen gegen,Der Politiker hat gegen das Gesetz gestimmt.
+B1,stören + A + bei,Störe mich bitte nicht bei der Arbeit.
+B1,teilen durch,Du kannst keine Zahl durch Null teilen.
+B1,überreden + A + zu,Er hat mich zu diesem Urlaub überredet.
+B1,übersetzen + A + in,"Übersetzt du den Satz bitte in die deutsche
+Sprache?"
+B1,überzeugen + A +von,Konntest du ihn von deiner Vorstellung überzeugen?
+B1,um|drehen nach (s.),Drehst du dich nach allen Frauen um?
+B1,unterhalten mit (s.),Alex unterhält sich mit seinem Chef über das neue
+B1,verlassen auf (s.),Ich verlasse mich auf dich!
+B1,verstehen mit (s.),Bea versteht sich nicht mit ihrer Schwiegermutter.
+B1,verstoßen gegen,"Er hat gegen das Gesetz verstoßen und muss ins
+Gefängnis."
+B1,vertragen mit (s.),Ich vertrage mich wieder mit meinem Bruder.
+B1,verwandeln + A + in,Die Hexe verwandelt ihn in ein Monster.
+B1,verzichten auf,Er verzichtet schon seit 3 Wochen auf Alkohol.
+B1,vorbei|kommen an,"Mit dem Laster bin ich nur ganz knapp an dem
+anderen Auto vorbeigekommen."
+B1,wehren gegen (s.),Du musst dich gegen diese Idioten wehren.
+B1,wenden an (s.),Hast du dich schon an das Finanzamt gewendet?
+B1,werden aus,Aus deinem Sohn ist ein kleiner Mann geworden.
+B1,wissen über,Was weißt du über sie?
+B1,wissen von,Weißt du etwas von dem Banküberfall?
+B1,wundern über (s.),Ich wundere mich über dein Verhalten.
+B1,zweifeln an,Zweifelst du etwa an meiner Loyalität?
+B1,zwingen + A + zu,Die Krise zwingt die Politiker zu einem Kurswechsel.
+B2,ab|finden mit (s.),"Du solltest dich nicht mit der aktuellen Lage
+abfinden."
+B2,ab|führen + A + an,Jeder muss Steuern an den Staat abführen.
+B2,appellieren an,Ich appelliere an deinen Verstand! Lass das sein!
+B2,auf|wachen aus,Er ist gerade aus der Narkose aufgewacht.
+B2,aus|gehen von,Die Polizei geht von einem Unfall aus.
+B2,aus|kommen mit,Er kommt mit seinem Geld nicht aus.
+B2,aus|sprechen für (s.),Viele Menschen haben sich gegen die Todesstrafe
+B2,bangen um,"Bei schlechtem Wetter bangen die Bauern um ihre
+Ernte."
+B2,basieren auf,Der Film basiert auf einer wahren Geschichte.
+B2,befassen mit (s.),Er befasst sich mit dem Thema seit 3 Jahren.
+B2,befreien + A + von,Er versucht sich von seinen Schulden zu befreien.
+B2,begeistern für (s.),Anton begeistert sich sehr für die deutsche Sprache.
+B2,begrenzen auf,"In der Stadt ist die Geschwindigkeit auf 50km/h
+begrenzt."
+B2,beharren auf,Er beharrt stur auf seiner Meinung.
+B2,beißen in,Der Hund beißt in den Knochen.
+B2,bekennen zu (s.),Der Terroristen haben sich zum Anschlag bekannt.
+B2,beklagen bei (s.),Mein Bruder beklagt sich gerade bei unserer Mutter
+B2,bemühen um (s.),Er bemüht sich um einen neuen Job.
+B2,beneiden + A + um,Viele Leute beneiden mich um meinen Erfolg.
+B2,beschränken auf (s.),"Würdest du dich bitte auf eine Schachtel Zigaretten
+am Tag beschränken?"
+B2,bestehen in,"Der Unterschied besteht in der Qualität des
+Materials."
+B2,beteiligen an (s.),"Warum willst du dich am Gruppenprojekt nicht
+beteiligen?"
+B2,bezeichnen als (s.),Er bezeichnet sich selbst als Architekten.
+B2,bringen + A + um,Du bringst mich noch um den Verstand.
+B2,bürgen für,Anni bürgt für den Bankkredit ihres Bruders.
+B2,distanzieren von (s.),"Der Fußballclub distanziert sich von den
+Gewaltaktionen seiner Anhänger."
+B2,eignen für (s.),"Das Auto eignet sich nicht für diese schlechte
+Straße."
+B2,ein|gehen auf,Er versucht immer auf ihre Wünsche einzugehen.
+B2,ein|setzen für (s.),Ich setze mich für die Rechte der Frauen ein.
+B2,ein|treten in,"Der Meteorit ist gerade in die Atmosphäre
+eingetreten."
+B2,engagieren für (s.),Sie engagiert sich für die Rechte von Frauen.
+B2,engagieren gegen (s.),Sie engagiert sich gegen die Unterdrückung von Frauen.
+B2,entscheiden über,"Das BAMF will in der nächsten Woche über meinen
+Asylantrag entscheiden."
+B2,entwickeln zu (s.),"Das Start-Up hat sich zu einem Weltkonzern
+entwickelt."
+B2,erkranken an,Manuel ist an einer schweren Grippe erkrankt.
+B2,fehlt an (es),Es fehlt hier vor allem an Medikamenten.
+B2,liegt an (es),Es liegt nicht an dir!
+B2,mangelt an (es),In Venezuela mangelt es an Grundnahrungsmitteln.
+B2,folgen auf,Auf einen Boom folgt immer eine Krise.
+B2,forschen an,Im Labor forschen wir an Krebszellen.
+B2,führen zu,"Technische Probleme haben zum Ausfall des
+ganzen Systems geführt."
+B2,gelten für,"Die Änderung gilt für alle Verträge, die vor 2005"
+B2,gerade|stehen für,Du musst für deine Fehler selber geradestehen.
+B2,geraten an,In seiner Jugend ist er an die falschen Leute geraten.
+B2,geraten in,Warum gerätst du immer in Schwierigkeiten?
+B2,halten + A + für,Ich habe dich erst für deinen Bruder gehalten.
+B2,halten von,Was hältst du von der Bundeskanzlerin?
+B2,handelt von,"Die Stunde handelt von zusammengesetzten
+Adjektiven."
+B2,hängen an,Ich hänge sehr an dieser Vase. Meine Mutter hat sie
+B2,heraus|kommen bei,Bei den Verhandlungen ist nichts herausgekommen.
+B2,herrschen über,Napoleon herrschte kurze Zeit über fast ganz Europa.
+B2,hüten vor (s.),Man sollte sich vor Abofallen im Internet hüten.
+B2,kandidieren für,Angela Merkel kandidiert für das Amt des
+B2,klagen über,Der Sportler klagt über Schmerzen im rechten Knie.
+B2,klagen wegen,Lufthansa klagt wegen Staatshilfen für Airberlin.
+B2,liefern + A + an,Ich liefere die Ware direkt an den Kunden.
+B2,machen zu,Seine Erfindung machte ihn zu einem reichen Mann.
+B2,nach|schlagen +A+ in,Hast du das Wort im Duden nachgeschlagen?
+B2,nagen an,"Der Biber nagt am Baum, bis er umfällt."
+B2,nippen an,"Er nippt am Kaffee, weil er noch heiß ist."
+B2,pfeifen auf,Ich pfeife auf deine Meinung!
+B2,raten + D + zu,Mein Arzt rät mir zu einer Stunde Sport pro Tag.
+B2,rechnen mit,"Wir haben nicht mit dem Erfolg des Buchs
+gerechnet."
+B2,richten nach (s.),"Die Preise richten sich nach Angebot und
+Nachfrage."
+B2,scheitern an,"Der Ausbau des Flughafens scheitert an der
+Finanzierung."
+B2,schwärmen für,Er schwärmt für seine Kollegin.
+B2,sehnen nach (s.),Viele Menschen sehnen sich nach mehr Sicherheit.
+B2,sorgen um (s.),Ich sorge mich um meine Mutter.
+B2,stammen aus,"Meine Informationen stammen aus einer seriösen
+Quelle."
+B2,streben nach,"Ich strebe nicht nach mehr Geld im Leben, sondern
+nach mehr Zufriedenheit und Ruhe."
+B2,täuschen in (s.),Ich habe mich in dir getäuscht.
+B2,trauern um,Wir trauern um die Opfer des Flugzeugabsturzes.
+B2,verfügen über,Die Marine verfügt über drei große Flugzeugträger.
+B2,verhandeln mit,Hast du mit ihm schon über dein neues Gehalt
+B2,verlangen von,Dein Vater verlangt mehr Respekt von dir.
+B2,verlieren an,Der Euro hat in den letzten Jahren an Wert verloren.
+B2,verpflichten zu (s.),"Er hat sich bei der Bundeswehr zu einem Einsatz in
+Afghanistan verpflichtet."
+B2,versichern gegen,"Ich habe mein Haus gegen Sturmschäden
+versichert."
+B2,versöhnen mit (s.),Hast du dich mit deinem Bruder versöhnt?
+B2,versorgen + A + mit,"Er versorgt mich immer mit den neusten
+Informationen aus dem Bundeskanzleramt."
+B2,verstehen unter,Was verstehst du unter sozialer Gerechtigkeit?
+B2,verstehen von,Verstehst du etwas von deutscher Grammatik?
+B2,vertiefen in (s.),"Sie kann es kaum erwarten, sich wieder in das Buch
+zu vertiefen."
+B2,verurteilen + A + zu,Der Richter verurteilt ihn zu 10 Jahren Haft.
+B2,zählen auf,Wir zählen auf dich!
+B2,zittern vor,Sie zittert vor Kälte und muss dringend ins Warme.
+B2,zu|gehen auf,"Ich habe Probleme, auf fremde Menschen
+zuzugehen."
+B2,zurück|führen + A + auf,"Ich möchte die Firma wieder auf einen erfolgreichen
+Weg zurückführen."
+B2,zurück|kommen auf,Ich komme später gern auf Ihr Angebot zurück.
+C1,ab|sehen von,Das Gericht sieht von einer Geldstrafe ab.
+C1,an|spielen auf,Spielst du auf deine Verletzung an?
+C1,an|spornen + A + zu,Er möchte seine Tochter zum Lernen anspornen.
+C1,aus|arten in,Leider ist die Party in ein Besäufnis ausgeartet.
+C1,berufen auf (s.),Er beruft sich auf deine Aussage vom 10.07.2017
+C1,beruhen auf,"Die Geschichte beruht auf einer wahren
+Begebenheit."
+C1,bringen + A + zu,"Pass auf! Du bringst das Wasser noch zum
+Überkochen."
+C1,debattieren über,Wir debattieren oft über wichtige Themen.
+C1,drücken vor (s.),Willst du dich vor der Arbeit drücken?
+C1,ein|lassen auf (s.),"Wieso hast du dich auf dieses Geschäft
+eingelassen?"
+C1,ein|stellen auf (s.),Wir müssen uns auf schwierige Zeiten einstellen.
+C1,entschließen für (s.),Er hat sich für ein Studium und gegen eine
+C1,ergeben aus (s.),Der Wert ergibt sich aus meinen Berechnungen.
+C1,erklären + A + für + Adj.,Der Gutachter erklärt ihn für unzurechnungsfähig.
+C1,erklären + A + zu + No.,Sie erklärt ihn zur unerwünschten Person.
+C1,ernennen + A + zu,Der Präsident ernennt seinen Bruder zum Minister.
+C1,handelt sich um (es),"Bei dem Licht am Himmel handelt es sich
+wahrscheinlich nicht um ein UFO."
+C1,gewinnen an,"Der Bitcoin hat bisher schon extrem an Wert
+gewonnen."
+C1,nötigen + A + zu,"Der Einbrecher nötigte die Geisel zum Öffnen des
+Safes."
+C1,resultieren aus,Die Kündigung resultiert aus deiner Unpünktlichkeit.
+C1,schließen aus + dass -Satz,"Ich schließe aus deinem Gesichtsausdruck, dass du
+schlecht gelaunt bist."
+C1,sorgen für,Sie sorgt auch für die Kinder ihrer Schwester.
+C1,sterben vor,Ich sterbe gleich vor Hunger!
+C1,unterscheiden von (s.),"Variante A unterscheidet sich nur in den Details von
+Variante B."
+C1,verbergen + A + vor,Er will den Seitensprung vor seiner Frau verbergen.
+C1,verbürgen für (s.),Ich verbürge mich für meinen Bruder.
+C1,verhelfen + D + zu,Du hast mir zum Sieg verholfen!
+C1,verraten + A + an,Du hast mich an den Feind verraten!
+C1,versichern bei,Ich bin bei der Allianz versichert.
+C1,verstricken in (s.),Der Verdächtige verstrickt sich in Widersprüche.
+C1,wählen zu (+ Passiv),Sie wurde zur Klassensprecherin gewählt.
+C2,beben vor,Er bebt vor Zorn und ist äußerst aggressiv.
+C2,berechtigen zu,"Der Behindertenausweis berechtigt zum Parken auf
+dem Behindertenparkplatz."
+C2,dienen zu,"Die Informationstafel dient zur besseren Information
+der Wanderer."
+C2,geraten auf,Lui ist auf die schiefe Bahn geraten.
+C2,greifen zu,Immer mehr Menschen greifen beim Einkauf zu Bio-Produkten.
+C2,richten + A + an,"Richten Sie die Bewerbung bitte direkt an den
+Firmenchef."
+C2,urteilen nach,Er urteilt nach eigenem Ermessen.
+C2,zeugen von,Ihr Verhalten zeugt von einem Vaterkomplex.
+B2,ab|führen + A + an,Jeder muss Steuern an den Staat abführen.
+B1,ab|hängen von,Das hängt von vielen Faktoren ab.
+C1,ab|sehen von,Das Gericht sieht von einer Geldstrafe ab.
+B1,achten auf,Du solltest mehr auf deine Gesundheit achten!
+A2,an|fangen mit,Hast du mit den Hausaufgaben schon angefangen?
+B1,an|kommen auf,Es kommt auf deine Schnelligkeit an.
+A1,an|kommen bei,Bist du bereits bei Marie angekommen?
+A2,an|melden bei (s.),Hast du dich schon bei einem Deutschkurs
+C1,an|spielen auf,Spielst du auf deine Verletzung an?
+C1,an|spornen + A + zu,Er möchte seine Tochter zum Lernen anspornen.
+B1,an|stehen für,Eric hat 4 Stunden für Konzertkarten angestanden.
+A2,ändern an,Du kannst an dem Ergebnis jetzt nichts mehr ändern.
+A2,anrufen bei,Hast du schon bei Oma angerufen?
+A1,antworten auf,Hast du schon auf meine Email geantwortet?
+B2,appellieren an,Ich appelliere an deinen Verstand! Lass das sein!
+A1,arbeiten als,Ich arbeite als Lehrer.
+A1,arbeiten an,Ich arbeite an einem wichtigen Projekt.
+A1,arbeiten bei,Ich arbeite bei Siemens.
+A2,ärgern über (s.),Tom ärgert sich über seinen Bruder.
+B1,auf|fordern + A + zu,Er forderte ihn zum Rücktritt auf.
+A2,auf|hören mit,Hörst du bitte mit dem Rauchen auf?
+A2,auf|passen auf,Pass bitte auf deinen kleinen Bruder auf!
+B1,auf|regen über (s.),Lisa regt sich über ihren Nachbarn auf.
+B2,auf|wachen aus,Er ist gerade aus der Narkose aufgewacht.
+C1,aus|arten in,Leider ist die Party in ein Besäufnis ausgeartet.
+A2,aus|geben für,Wieviel hast du für das Handy ausgegeben?
+B2,aus|gehen von,Die Polizei geht von einem Unfall aus.
+B1,aus|kennen in (s.),Kennst du dich in Dresden gut aus?
+B2,aus|kommen mit,Er kommt mit seinem Geld nicht aus.
+B2,aus|sprechen für (s.),Viele Menschen haben sich gegen die Todesstrafe
+B1,aus|wirken auf,Deine Faulheit wirkt sich auf deine Noten aus.
+B2,bangen um,Bei schlechtem Wetter bangen die Bauern um ihre
+B2,basieren auf,Der Film basiert auf einer wahren Geschichte.
+C2,beben vor,Er bebt vor Zorn und ist äußerst aggressiv.
+A2,bedanken bei (s.),Hast du dich schon bei Oma für das Geschenk
+B1,beeilen mit (s.),Beeilst du dich mit dem Essen?
+B1,beeilen bei (s.),Beeilst du dich beim Essen?
+B2,befassen mit (s.),Er befasst sich mit dem Thema seit 3 Jahren.
+B2,befreien + A + von,Er versucht sich von seinen Schulden zu befreien.
+B1,befreien aus (s.),Juan konnte sich aus der Gefangenschaft befreien.
+B2,begeistern für (s.),Anton begeistert sich sehr für die deutsche Sprache.
+A2,beginnen mit,Beginnst du bitte mit deinen Hausaufgaben?
+B2,begrenzen auf,In der Stadt ist die Geschwindigkeit auf 50km/h
+B2,beharren auf,Er beharrt stur auf seiner Meinung.
+B2,beißen in,Der Hund beißt in den Knochen.
+B2,beitragen zu,"Steffi, kannst du auch etwas zum Unterricht"
+B2,bekennen zu (s.),Der Terroristen haben sich zum Anschlag bekannt.
+B2,beklagen bei (s.),Mein Bruder beklagt sich gerade bei unserer Mutter
+B2,bemühen um (s.),Er bemüht sich um einen neuen Job.
+B2,beneiden + A + um,Viele Leute beneiden mich um meinen Erfolg.
+B1,benutzen für,Benutzt du diese Geräte für deine Übungen?
+C2,berechtigen zu,Der Behindertenausweis berechtigt zum Parken auf
+B1,berichten über,Sie berichtet über den Hurrikan.
+B1,berichten von,Sie berichtet von Menschenrechtsverletzungen.
+C1,berufen auf (s.),Er beruft sich auf deine Aussage vom 10.07.2017
+C1,beruhen auf,Die Geschichte beruht auf einer wahren
+B1,beschäftigen mit (s.),Er beschäftigt sich mit dem Thema seit 3 Jahren.
+B2,beschränken auf (s.),Würdest du dich bitte auf eine Schachtel Zigaretten
+B1,bestehen auf,Marvin besteht auf die Einhaltung des Vertrages.
+C2,bestehen auf,Die Verpflichtungen bestehen auf der Grundlage
+A2,bestehen aus,Mein Passwort besteht aus 12 Zeichen.
+B2,bestehen in,Der Unterschied besteht in der Qualität des
+B2,bezeichnen als (s.),Er bezeichnet sich selbst als Architekten.
+B1,beziehen auf (s.),Ich beziehe mich auf ihre Anzeige auf ihrer Website.
+B1,bitten + A + um,Kann ich dich um einen Gefallen bitten?
+B2,bringen + A + um,Du bringst mich noch um den Verstand.
+C1,bringen + A + zu,Pass auf! Du bringst das Wasser noch zum
+B2,bürgen für,Anni bürgt für den Bankkredit ihres Bruders.
+B1,danken + D + für,Ich danke dir für deine Hilfsbereitschaft.
+C1,debattieren über,Wir debattieren oft über wichtige Themen.
+A1,denken an,Ich denke jeden Tag an dich.
+C2,dienen zu,Die Informationstafel dient zur besseren Information
+C2,distanzieren von (s.),Der Fußballclub distanziert sich von den
+B1,dividieren + A + durch,Du kannst keine Zahl durch Null dividieren.
+C1,drücken vor (s.),Willst du dich vor der Arbeit drücken?
+A2,duften nach,Es duftet hier nach frisch gebackenem Brot.
+B2,eignen für (s.),Das Auto eignet sich nicht für diese schlechte
+B2,ein|gehen auf,Er versucht immer auf ihre Wünsche einzugehen.
+A2,ein|laden + A + zu,Hat Marcus dich zu seiner Party eingeladen?
+C1,ein|lassen auf (s.),Wieso hast du dich auf dieses Geschäft
+B2,ein|setzen für (s.),Ich setze mich für die Rechte der Frauen ein.
+C1,ein|stellen auf (s.),Wir müssen uns auf schwierige Zeiten einstellen.
+B1,ein|teilen + A + in,Ich habe die Klasse in drei Gruppen eingeteilt.
+B1,ein|tragen in (s.),Hast du dich schon in die Liste eingetragen?
+B2,ein|treten in,Der Meteorit ist gerade in die Atmosphäre
+B1,ekeln vor (s.),Lina ekelt sich vor Spinnen.
+B2,engagieren für (s.),Sie engagiert sich für die Rechte von Frauen.
+B2,engagieren gegen (s.),Sie engagiert sich gegen die Unterdrückung von Frauen.
+A2,entscheiden für (s.),Er hat sich für Variante A und gegen Variante B
+C1,ergeben aus (s.),Der Wert ergibt sich aus meinen Berechnungen.
+B1,erholen von (s.),Kristine erholt sich von ihrem stressigen Job.
+A2,erinnern an (s.),Erinnerst du dich noch an deine Schulzeit?
+B1,erkennen + A + an,Ich habe dich an deinem blauen Hut erkannt.
+C1,erklären + A + für + Adj.,Der Gutachter erklärt ihn für unzurechnungsfähig.
+C1,erklären + A + zu + No.,Sie erklärt ihn zur unerwünschten Person.
+B2,erkranken an,Manuel ist an einer schweren Grippe erkrankt.
+B1,erkundigen bei (s.),Er erkundigt sich beim Hersteller.
+B1,erkundigen nach (s.),Hat sich jemand nach mir erkundigt?
+B1,ernähren von (s.),Er ernährt sich fast nur von Fleisch.
+C1,ernennen + A + zu,Der Präsident ernennt seinen Bruder zum Minister.
+B1,ersetzen + A + durch,Jo ist arbeitslos. Er wurde durch einen Roboter
+B1,erzählen + D + von,Hast du ihr schon von deinem Unfall erzählt?
+B2,erziehen + A + zu,Eltern sollten ihre Kinder zu großer Selbstständigkeit
+A1,fahren mit,Sie fährt mit dem Auto zur Arbeit.
+B2,fehlt an (es),Es fehlt hier vor allem an Medikamenten.
+B1,fliehen vor,Sie flieht vor dem Hurrikan.
+A2,fließen durch,Die Elbe fließt durch Dresden.
+B2,folgen auf,Auf einen Boom folgt immer eine Krise.
+B2,forschen an,Im Labor forschen wir an Krebszellen.
+A2,fragen nach,Kannst du bitte nach dem Weg fragen?
+A2,freuen auf (s.),Heiko freut sich auf die Geburtstagsparty.
+A2,freuen über (s.),Er freut sich über die bestandene Prüfung
+B2,führen zu,Technische Probleme haben zum Ausfall des
+A2,fürchten vor (s.),Anna fürchtet sich vor Kakerlaken.
+B1,gehören zu,Spanisch gehört zu den lateinischen Sprachen.
+A2,geht + (D)+ um (es),Es geht mir nicht ums Geld!
+B1,geht um (es),Es geht hier um wichtigere Dinge als deine
+B2,gerade|stehen für,Du musst für deine Fehler selber geradestehen.
+B2,geraten an,In seiner Jugend ist er an die falschen Leute geraten.
+B2,geraten in,Warum gerätst du immer in Schwierigkeiten?
+C2,geraten auf,Lui ist auf die schiefe Bahn geraten.
+C1,gewinnen an,Der Bitcoin hat bisher schon extrem an Wert
+A2,gewöhnen an (s.),Hast du dich an das neue Umfeld gewöhnt?
+B1,glauben an,Glaubst du noch an das Gute im Menschen?
+A2,gratulieren + D + zu,Ich gratuliere dir zum Geburtstag.
+B1,greifen nach,Das Kind greift nach der Hand der Mutter.
+B1,grenzen an,Deutschland grenzt im Süden an Österreich.
+B1,haften für,Eltern haften für ihre Kinder.
+B2,halten + A + für,Ich habe dich erst für deinen Bruder gehalten.
+B1,halten an (s.),Ich halte mich immer an alle Regeln!
+B2,halten von,Was hältst du von der Bundeskanzlerin?
+C1,handelt sich um (es),Bei dem Licht am Himmel handelt es sich
+A2,helfen + D + bei,Hilfst du mir bei den Hausaufgaben?
+B1,heraus|fordern + A + zu,Er fordert ihn zu einem Duell heraus.
+B1,heraus|halten aus (s.),Ich halte mich lieber aus dem Streit heraus.
+B2,heraus|kommen bei,Bei den Verhandlungen ist nichts herausgekommen.
+B2,herrschen über,Napoleon herrschte kurze Zeit über fast ganz Europa.
+B1,hin|weisen + A + auf,Ich möchte dich auf einen Fehler hinweisen.
+B1,hoffen auf,Wir hoffen alle auf bessere Zeiten.
+A2,hören auf,Hör bitte auf deine Mutter!
+B1,hören von,Hast du schon von dem Zugunglück gehört?
+B2,hüten vor (s.),Man sollte sich vor Abofallen im Internet hüten.
+B1,informieren über (s.),Ich informiere mich regelmäßig über die
+A2,interessieren für (s.),Er interessiert sich sehr für Mathematik.
+B1,irren in (s.),Ich habe mich in der Zeit geirrt.
+B1,jammern über,Josi jammert jeden Tag über das Wetter.
+A2,kämpfen für,Die Kleinbauern kämpfen für fairere Preise.
+A2,kämpfen gegen,Die Kleinbauern kämpfen gegen die Großkonzerne.
+A2,kämpfen mit,Sie kämpfen nur mit Fäusten.
+A2,kämpfen um,Sie kämpft gegen ihn um olympisches Gold.
+B2,kandidieren für,Angela Merkel kandidiert für das Amt des
+B2,klagen über,Der Sportler klagt über Schmerzen im rechten Knie.
+B2,klagen wegen,Lufthansa klagt wegen Staatshilfen für Airberlin.
+A2,konzentrieren auf (s.),Ich muss mich jetzt auf meine Arbeit konzentrieren!
+B1,kümmern um (s.),Kannst du dich bitte um deine Schwester kümmern?
+A2,lachen über,Er lacht über meinen Witz.
+B1,leben von,Er lebt von Sozialhilfe.
+B1,leiden an,Er leidet an einer schweren Krankheit.
+B1,leiden unter,Er leidet unter dem Mobbing seiner Mitschüler.
+B2,liefern + A + an,Ich liefere die Ware direkt an den Kunden.
+B2,liegt an (es),Es liegt nicht an dir!
+B2,machen zu,Seine Erfindung machte ihn zu einem reichen Mann.
+B2,mangelt an (es),In Venezuela mangelt es an Grundnahrungsmitteln.
+A2,nach|denken über,Ich denke gerade über deinen Vorschlag nach.
+B2,nach|schlagen +A+ in,Hast du das Wort im Duden nachgeschlagen?
+B2,nagen an,"Der Biber nagt am Baum, bis er umfällt."
+B2,nippen an,"Er nippt am Kaffee, weil er noch heiß ist."
+C1,nötigen + A + zu,Der Einbrecher nötigte die Geisel zum Öffnen des
+B1,passen zu,Das T-Shirt passt überhaupt nicht zu seiner Hose.
+B2,pfeifen auf,Ich pfeife auf deine Meinung!
+B1,protestieren für,Wir protestieren für mehr Gerechtigkeit.
+B1,protestieren gegen,Wir protestieren gegen das neue Kohlekraftwerk.
+B1,rächen an (s.),Warum willst du dich an ihm rächen?
+A2,reden über,Reden wir morgen über das Thema?
+A2,reden von,"Er redet von Marketing, hat aber eigtl. keine Ahnung. Ahnung."
+C1,resultieren aus,Die Kündigung resultiert aus deiner Unpünktlichkeit.
+C2,richten + A + an,Richten Sie die Bewerbung bitte direkt an den Firmenchef.
+A2,riechen nach,Hier riecht es nach Kaffee.
+A2,rufen nach,Mama ruft nach dir! Geh mal zu ihr!
+B1,sagen zu,Was sagst du zu den Protesten beim G20-Gipfel?
+B1,schämen für (s.),Ich schäme mich für dein Verhalten.
+B2,scheitern an,Der Ausbau des Flughafens scheitert an der Finanzierung.
+C1,schließen aus + dass - Satz,"Ich schließe aus deinem Gesichtsausdruck, dass du schlecht gelaunt bist."
+B1,schmecken nach,Das schmeckt nach vergammeltem Fleisch!
+A2,schreiben + A + mit,Die Prüfung musst du mit einem blauen Stift schreiben.
+A2,schreiben an,Ich schreibe jedes Jahr Postkarten an alle Omas.
+A2,schreiben über,Ich schreibe ein Buch über den 2. Weltkrieg.
+A2,schützen + A + vor,Ein gutes Mückenspray schützt dich vor Mückenstichen und Malaria.
+B2,schwärmen für,Er schwärmt für seine Kollegin.
+B2,sehnen nach (s.),Viele Menschen sehnen sich nach mehr Sicherheit.
+B1,sein für,Ich bin für eine Erhöhung der Tabaksteuer.
+B1,sein gegen,Ich bin gegen eine Erhöhung der Tabaksteuer.
+C1,sorgen für,Sie sorgt auch für die Kinder ihrer Schwester.
+B2,sorgen um (s.),Ich sorge mich um meine Mutter.
+B1,spielen um,Ich spiele nicht um Geld.
+A1,sprechen über,Die Politiker sprechen über die Schuldenkrise.
+A1,sprechen von,Meine Mutter spricht oft von ihren Großeltern.
+A1,sprechen mit,Ich spreche gerade mit meiner Mutter.
+B2,stammen aus,Meine Informationen stammen aus einer seriösen Quelle.
+B1,stehen für,Das Bio-Label steht für eine artgerechte Tierhaltung.
+A2,sterben an,In armen Ländern sterben viele Menschen an Aids.
+C1,sterben vor,Ich sterbe gleich vor Hunger!
+B1,stimmen für,Der Politiker hat für das Gesetz gestimmt.
+B1,stimmen gegen,Der Politiker hat gegen das Gesetz gestimmt.
+A2,stinken nach,Auf der Toilette stinkt es nach Urin.
+B1,stören + A + bei,Störe mich bitte nicht bei der Arbeit.
+A2,suchen nach,Ich suche schon die ganze Zeit nach dir!
+B2,täuschen in (s.),Ich habe mich in dir getäuscht.
+A2,teil|nehmen an,Ich werde an einem Kongress teilnehmen!
+A2,teilen + A + in,Sie teilt den Kuchen in 12 gleiche Stücke.
+A2,teilen + A + mit,Er teilt seinen Regenschirm mit ihr.
+B1,teilen durch,Du kannst keine Zahl durch Null teilen.
+A2,telefonieren mit,Ich telefoniere jeden Tag mit meiner Mutter.
+B2,trauern um,Wir trauern um die Opfer des Flugzeugabsturzes.
+A2,träumen von,Ich träume von einer Welt ohne Krieg.
+A2,trennen von (s.),Er hat sich von seiner Frau getrennt.
+B1,überreden + A + zu,Er hat mich zu diesem Urlaub überredet.
+B1,übersetzen + A + in,Übersetzt du den Satz bitte in die deutsche Sprache.
+B1,überzeugen + A +von,Konntest du ihn von deiner Vorstellung überzeugen?
+B1,um|drehen nach (s.),Drehst du dich nach allen Frauen um?
+C2,urteilen nach,Er urteilt nach eigenem Ermessen.
+B1,verabreden mit (s.),Er hat sich heute mit Anna zum Mittagessen
+A2,verabschieden von (s.),Hast du dich schon von Oma verabschiedet?
+C1,verbergen + A + vor,Er will den Seitensprung vor seiner Frau verbergen.
+C1,verbürgen für (s.),Ich verbürge mich für meinen Bruder.
+B2,verfügen über,Die Marine verfügt über drei große Flugzeugträger.
+A2,vergleichen + A + mit,Hast du die Preise im Laden mit den Preisen im Internet verglichen?
+C1,verhelfen + D + zu,Du hast mir zum Sieg verholfen!
+B2,verlangen von,Dein Vater verlangt mehr Respekt von dir.
+B1,verlassen auf (s.),Ich verlasse mich auf dich!
+A2,verlieben in (s.),Ich habe mich in Kristine verliebt.
+B2,verlieren an,Der Euro hat in den letzten Jahren an Wert verloren.
+B2,verpflichten zu (s.),Er hat sich bei der Bundeswehr zu einem Einsatz in Afghanistan verpflichtet.
+C1,verraten + A + an,Du hast mich an den Feind verraten!
+C1,versichern bei,Ich bin bei der Allianz versichert.
+C1,versichern gegen,Ich habe mein Haus gegen Sturmschäden versichert.
+B2,versöhnen mit (s.),Hast du dich mit deinem Bruder versöhnt?
+B2,versorgen + A + mit,Er versorgt mich immer mit den neusten Informationen aus dem Bundeskanzleramt.
+A2,verstecken + A + vor,Sie hat die Geschenke vor dir versteckt.
+B1,verstehen mit (s.),Bea versteht sich nicht mit ihrer Schwiegermutter.
+B2,verstehen unter,Was verstehst du unter sozialer Gerechtigkeit?
+B2,verstehen von,Verstehst du etwas von deutscher Grammatik?
+B1,verstoßen gegen,Er hat gegen das Gesetz verstoßen und muss ins Gefängnis.
+C1,verstricken in (s.),Der Verdächtige verstrickt sich in Widersprüche.
+B2,vertiefen in (s.),"Sie kann es kaum erwarten, sich wieder in das Buch zu vertiefen."
+B1,vertragen mit (s.),Ich vertrage mich wieder mit meinem Bruder.
+B2,verurteilen + A + zu,Der Richter verurteilt ihn zu 10 Jahren Haft.
+B1,verwandeln + A + in,Die Hexe verwandelt ihn in ein Monster.
+B1,verzichten auf,Er verzichtet schon seit 3 Wochen auf Alkohol.
+A2,vorbei|fahren an,Ich bin heute am Olympiastadion vorbeigefahren.
+A2,vorbei|gehen an,Auf dem Weg zur Arbeit gehe ich jeden Tag am Rathaus vorbei.
+A2,vorbei|kommen bei,Wann kommst du bei mir vorbei?
+A2,vorbereiten auf (s.),Bereitet euch bitte gut auf die Prüfung vor.
+C1,wählen zu (+ Passiv),Sie wurde zur Klassensprecherin gewählt.
+A2,warnen vor,Das Schild warnt vor Gefahren durch Wildtiere auf der Straße.
+A1,warten auf,Maria hat auf dich gewartet.
+B1,wehren gegen (s.),Du musst dich gegen diese Idioten wehren.
+B1,wenden an (s.),Hast du dich schon an das Finanzamt gewendet?
+B1,werden aus,Aus deinem Sohn ist ein kleiner Mann geworden.
+B1,wissen über,Was weißt du über sie?
+B1,wissen von,Weißt du etwas von dem Banküberfall?
+B1,wundern über (s.),Ich wundere mich über dein Verhalten.
+B2,zählen auf,Wir zählen auf dich!
+C2,zeugen von,Ihr Verhalten zeugt von einem Vaterkomplex.
+B2,zittern vor,Sie zittert vor Kälte und muss dringend ins Warme.
+B2,zu|gehen auf,"Ich habe Probleme, auf fremde Menschen zuzugehen."
+B2,zurück|kommen auf,Ich komme später gern auf Ihr Angebot zurück.
+A2,zusammen|stoßen mit,Der Radfahrer ist mit einem Auto zusammengestoßen.
+B1,zweifeln an,Zweifelst du etwa an meiner Loyalität?
+B1,zwingen + A + zu,Die Krise zwingt die Politiker zu einem Kurswechsel.
