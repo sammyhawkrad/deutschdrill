@@ -37,8 +37,10 @@ const currentView = ref('dashboard')
 const activeConceptId = ref(null)
 const practiceMode = ref('mixed')
 const selectedLevel = ref('all')
+const sessionQuestionLimit = ref(10)
 const questionIndex = ref(0)
 const attemptQuestions = ref([])
+const sessionComplete = ref(false)
 const answer = ref('')
 const checked = ref(false)
 const progressStorageError = ref(false)
@@ -97,6 +99,9 @@ const activeQuestions = computed(() =>
   levelQuestions.value.filter(
     (item) => practiceMode.value === 'mixed' || item.type === practiceMode.value,
   ),
+)
+const sessionQuestionCount = computed(() =>
+  Math.min(sessionQuestionLimit.value, activeQuestions.value.length),
 )
 const question = computed(() => attemptQuestions.value[questionIndex.value])
 const activeMasteredCount = computed(
@@ -192,8 +197,9 @@ function beginAttempt() {
     ;[shuffled[0], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[0]]
   }
 
-  attemptQuestions.value = shuffled
+  attemptQuestions.value = shuffled.slice(0, sessionQuestionCount.value)
   questionIndex.value = 0
+  sessionComplete.value = false
   answer.value = ''
   checked.value = false
 }
@@ -206,11 +212,12 @@ function nextQuestion() {
     return
   }
 
-  beginAttempt()
+  sessionComplete.value = true
 }
 
 function setPracticeMode(mode) {
   practiceMode.value = mode
+  clampSessionQuestionLimit()
   beginAttempt()
 }
 
@@ -219,13 +226,22 @@ function setLanguageLevel(level) {
   if (!availablePracticeModes.value.some((mode) => mode.id === practiceMode.value)) {
     practiceMode.value = 'mixed'
   }
+  clampSessionQuestionLimit()
   beginAttempt()
+}
+
+function clampSessionQuestionLimit() {
+  sessionQuestionLimit.value = Math.min(
+    sessionQuestionLimit.value,
+    Math.max(activeQuestions.value.length, 1),
+  )
 }
 
 function startConcept(conceptId) {
   activeConceptId.value = conceptId
   practiceMode.value = 'mixed'
   selectedLevel.value = 'all'
+  clampSessionQuestionLimit()
   beginAttempt()
   currentView.value = 'practice'
 }
@@ -388,80 +404,111 @@ function goToDashboard() {
             </button>
           </div>
         </section>
+
+        <section class="practice-mode-filter session-length" :aria-label="t('sessionLength')">
+          <div class="session-length-heading">
+            <label class="eyebrow" for="session-question-limit">{{ t('sessionLength') }}</label>
+            <output for="session-question-limit">{{ sessionQuestionCount }}</output>
+          </div>
+          <input
+            id="session-question-limit"
+            v-model.number="sessionQuestionLimit"
+            class="session-length-slider"
+            type="range"
+            min="1"
+            :max="activeQuestions.length"
+            :aria-label="t('sessionLength')"
+            :aria-valuetext="`${sessionQuestionCount} ${t('questionsLabel')}`"
+            @change="beginAttempt"
+          />
+        </section>
       </aside>
 
       <section class="practice-panel" aria-live="polite">
-        <div class="practice-heading">
-          <span class="question-count">{{ t('questionCount') }} {{ String(questionIndex + 1).padStart(2, '0') }}</span>
-          <span class="type-label">
-            {{
-              question.type === 'fill_blank'
-                ? t('fillBlank')
-                : question.type === 'multiple_choice'
-                  ? t('multipleChoice')
-                  : t('rewrite')
-            }}
-          </span>
-        </div>
-
-        <h2 class="question-prompt">{{ question.instruction || 'Ergänze die passende Präposition.' }}</h2>
-        <p v-if="question.type === 'rewrite'" class="sentence-card">{{ question.sentence }}</p>
-        <p v-else class="sentence-card">{{ question.prompt }}</p>
-
-        <div
-          v-if="question.type === 'multiple_choice'"
-          class="options"
-          role="group"
-          :aria-label="t('chooseAnswer')"
-        >
-          <button
-            v-for="option in question.options"
-            :key="option"
-            class="option"
-            :class="{ selected: answer === option }"
-            :disabled="checked"
-            @click="selectOption(option)"
-          >
-            <span class="option-radio" aria-hidden="true"></span>
-            {{ option }}
+        <div v-if="sessionComplete" class="session-complete">
+          <h2>{{ t('sessionComplete') }}</h2>
+          <p>
+            {{ attemptQuestions.length }}
+            {{ t(attemptQuestions.length === 1 ? 'oneSessionQuestionDone' : 'sessionQuestionsDone') }}
+          </p>
+          <button class="button button-primary" @click="beginAttempt">
+            {{ t('startNewSession') }}
+            <span aria-hidden="true">→</span>
           </button>
         </div>
-        <label v-else class="answer-field">
-          <span>{{ question.type === 'rewrite' ? t('yourSentence') : t('yourAnswer') }}</span>
-          <input
-            v-model="answer"
-            :disabled="checked"
-            :placeholder="question.type === 'rewrite' ? t('rewritePlaceholder') : t('prepositionPlaceholder')"
-            :aria-label="question.type === 'rewrite' ? t('rewriteInputLabel') : t('prepositionInputLabel')"
-            @keydown.enter="checkAnswer"
-          />
-        </label>
+        <template v-else>
+          <div class="practice-heading">
+            <span class="question-count">{{ t('questionCount') }} {{ String(questionIndex + 1).padStart(2, '0') }}</span>
+            <span class="type-label">
+              {{
+                question.type === 'fill_blank'
+                  ? t('fillBlank')
+                  : question.type === 'multiple_choice'
+                    ? t('multipleChoice')
+                    : t('rewrite')
+              }}
+            </span>
+          </div>
 
-        <div v-if="checked" class="feedback" :class="isCorrect ? 'feedback-correct' : 'feedback-incorrect'" role="status">
-          <strong>{{ isCorrect ? t('correct') : t('incorrect') }}</strong>
-          <span v-if="englishTranslation" class="feedback-translation">
-            <strong>{{ t('englishTranslation') }}</strong>
-            {{ englishTranslation }}
-          </span>
-        </div>
+          <h2 class="question-prompt">{{ question.instruction || 'Ergänze die passende Präposition.' }}</h2>
+          <p v-if="question.type === 'rewrite'" class="sentence-card">{{ question.sentence }}</p>
+          <p v-else class="sentence-card">{{ question.prompt }}</p>
 
-        <p v-if="storageError" class="storage-warning" role="status">
-          {{ t('storageWarning') }}
-        </p>
-
-        <footer class="question-actions">
-          <span class="question-position">{{ questionIndex + 1 }} {{ t('of') }} {{ activeQuestions.length }}</span>
-          <div class="action-buttons">
-            <button v-if="!checked" class="button button-primary" :disabled="!answer.trim()" @click="checkAnswer">
-              {{ t('checkAnswer') }}
-              <span aria-hidden="true">→</span>
-            </button>
-            <button v-else class="button button-primary" @click="nextQuestion">
-              {{ t('nextQuestion') }}
-              <span aria-hidden="true">→</span>
+          <div
+            v-if="question.type === 'multiple_choice'"
+            class="options"
+            role="group"
+            :aria-label="t('chooseAnswer')"
+          >
+            <button
+              v-for="option in question.options"
+              :key="option"
+              class="option"
+              :class="{ selected: answer === option }"
+              :disabled="checked"
+              @click="selectOption(option)"
+            >
+              <span class="option-radio" aria-hidden="true"></span>
+              {{ option }}
             </button>
           </div>
-        </footer>
+          <label v-else class="answer-field">
+            <span>{{ question.type === 'rewrite' ? t('yourSentence') : t('yourAnswer') }}</span>
+            <input
+              v-model="answer"
+              :disabled="checked"
+              :placeholder="question.type === 'rewrite' ? t('rewritePlaceholder') : t('prepositionPlaceholder')"
+              :aria-label="question.type === 'rewrite' ? t('rewriteInputLabel') : t('prepositionInputLabel')"
+              @keydown.enter="checkAnswer"
+            />
+          </label>
+
+          <div v-if="checked" class="feedback" :class="isCorrect ? 'feedback-correct' : 'feedback-incorrect'" role="status">
+            <strong>{{ isCorrect ? t('correct') : t('incorrect') }}</strong>
+            <span v-if="englishTranslation" class="feedback-translation">
+              <strong>{{ t('englishTranslation') }}</strong>
+              {{ englishTranslation }}
+            </span>
+          </div>
+
+          <p v-if="storageError" class="storage-warning" role="status">
+            {{ t('storageWarning') }}
+          </p>
+
+          <footer class="question-actions">
+            <span class="question-position">{{ questionIndex + 1 }} {{ t('of') }} {{ attemptQuestions.length }}</span>
+            <div class="action-buttons">
+              <button v-if="!checked" class="button button-primary" :disabled="!answer.trim()" @click="checkAnswer">
+                {{ t('checkAnswer') }}
+                <span aria-hidden="true">→</span>
+              </button>
+              <button v-else class="button button-primary" @click="nextQuestion">
+                {{ questionIndex + 1 === attemptQuestions.length ? t('finishSession') : t('nextQuestion') }}
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </footer>
+        </template>
       </section>
     </section>
   </main>
@@ -907,6 +954,30 @@ button {
   background: #edf4ef;
 }
 
+.session-length-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.session-length-heading .eyebrow {
+  margin: 0;
+}
+
+.session-length-heading output {
+  color: #285d46;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.session-length-slider {
+  width: 100%;
+  margin: 14px 0 0;
+  accent-color: #428365;
+  cursor: pointer;
+}
+
 .practice-panel {
   min-width: 0;
   padding: 32px 36px 26px;
@@ -914,6 +985,27 @@ button {
   border-radius: 15px;
   background: #fff;
   box-shadow: 0 12px 34px rgb(34 54 43 / 4%);
+}
+
+.session-complete {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.session-complete h2 {
+  margin: 0;
+  color: #263d32;
+  font-size: clamp(23px, 3vw, 30px);
+  letter-spacing: -0.8px;
+}
+
+.session-complete p {
+  margin: 10px 0 24px;
+  color: #75827b;
+  font-size: 14px;
 }
 
 .practice-heading {
