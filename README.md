@@ -4,7 +4,7 @@ DeutschDrill is a mobile-friendly, installable Progressive Web App built with Vu
 
 The service worker is enabled in production builds. Deployed installations require HTTPS; localhost is treated as a secure context for development.
 
-The GitHub Actions workflow deploys the site to GitHub Pages when changes are pushed to `main` or when manually triggered. It uses the Pages-provided base path, so project sites and user/organization sites build with the correct asset and service-worker URLs. Ensure GitHub Pages is enabled with GitHub Actions as its publishing source in the repository settings.
+The GitHub Actions workflow deploys the site to `https://deutschdrill.hawkrad.dev/` when changes are pushed to `main` or when manually triggered. It builds with a root base path and includes the custom-domain `CNAME` file. Ensure GitHub Pages is configured to publish with GitHub Actions and uses the custom domain in the repository settings.
 
 ## Adding concepts and questions
 
