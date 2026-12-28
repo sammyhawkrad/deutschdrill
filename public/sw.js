@@ -1,16 +1,19 @@
-const CACHE_NAME = 'deutschdrill-shell-v1'
+const CACHE_NAME = 'deutschdrill-shell-v2'
+const APP_BASE_URL = new URL('./', self.location.href)
+const APP_BASE_PATH = APP_BASE_URL.pathname
+const appPath = (path) => new URL(path, APP_BASE_URL).pathname
 const STATIC_URLS = [
-  '/favicon.ico',
-  '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-512-maskable.png',
-]
+  'favicon.ico',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-512-maskable.png',
+].map((path) => new URL(path, APP_BASE_URL).href)
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
-      const shellResponse = await fetch('/')
+      const shellResponse = await fetch(APP_BASE_URL)
       if (!shellResponse.ok) {
         throw new Error(`Could not precache the app shell: ${shellResponse.status}`)
       }
@@ -18,10 +21,12 @@ self.addEventListener('install', (event) => {
       const html = await shellResponse.clone().text()
       const assetUrls = [...html.matchAll(/(?:src|href)=["']([^"']+)["']/g)]
         .map((match) => match[1])
-        .filter((url) => url.startsWith('/') && !url.startsWith('//'))
+        .map((url) => new URL(url, APP_BASE_URL))
+        .filter((url) => url.origin === APP_BASE_URL.origin && url.pathname.startsWith(APP_BASE_PATH))
+        .map((url) => url.href)
       const cache = await caches.open(CACHE_NAME)
-      await cache.put('/', shellResponse.clone())
-      await cache.put('/index.html', shellResponse.clone())
+      await cache.put(APP_BASE_URL.href, shellResponse.clone())
+      await cache.put(appPath('index.html'), shellResponse.clone())
       await cache.addAll([...new Set([...STATIC_URLS, ...assetUrls])])
       await self.skipWaiting()
     })(),
@@ -53,12 +58,12 @@ self.addEventListener('fetch', (event) => {
           const response = await fetch(request)
           if (response.ok) {
             const cache = await caches.open(CACHE_NAME)
-            await cache.put('/', response.clone())
-            await cache.put('/index.html', response.clone())
+            await cache.put(APP_BASE_URL.href, response.clone())
+            await cache.put(appPath('index.html'), response.clone())
           }
           return response
         } catch (error) {
-          const cachedPage = await caches.match('/index.html', { ignoreVary: true })
+          const cachedPage = await caches.match(appPath('index.html'), { ignoreVary: true })
           if (cachedPage) return cachedPage
           throw error
         }

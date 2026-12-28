@@ -4,6 +4,8 @@ DeutschDrill is a mobile-friendly, installable Progressive Web App built with Vu
 
 The service worker is enabled in production builds. Deployed installations require HTTPS; localhost is treated as a secure context for development.
 
+The GitHub Actions workflow deploys the site to GitHub Pages when changes are pushed to `main` or when manually triggered. It uses the Pages-provided base path, so project sites and user/organization sites build with the correct asset and service-worker URLs. Ensure GitHub Pages is enabled with GitHub Actions as its publishing source in the repository settings.
+
 ## Adding concepts and questions
 
 The dashboard catalog lives in `src/data/concepts.json`. A concept appears when it has at least one matching question in the combined question data; use the same concept `id` in both the catalog and question entries. Concept titles and descriptions have English and German UI translations.
