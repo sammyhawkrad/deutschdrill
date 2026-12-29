@@ -101,6 +101,7 @@ const progressStorageError = ref(false)
 const languageStorageError = ref(false)
 const themeStorageError = ref(false)
 const mistakeStorageError = ref(false)
+const filtersVisible = ref(true)
 const updateAvailable = ref(false)
 let serviceWorkerRegistration
 let updateRequested = false
@@ -517,6 +518,7 @@ function startConcept(conceptId) {
   activeConceptId.value = conceptId
   practiceMode.value = 'mixed'
   selectedLevel.value = 'all'
+  filtersVisible.value = true
   clampSessionQuestionLimit()
   beginAttempt()
   currentView.value = 'practice'
@@ -682,55 +684,71 @@ function goToDashboard() {
             </div>
           </div>
 
-          <section class="practice-mode-filter" :aria-label="t('practiceModes')">
-            <p class="eyebrow">{{ t('practiceModes') }}</p>
-            <div class="practice-mode-options" role="group" :aria-label="t('practiceModes')">
-              <button
-                v-for="mode in availablePracticeModes"
-                :key="mode.id"
-                class="mode-option"
-                :class="{ active: practiceMode === mode.id }"
-                :aria-pressed="practiceMode === mode.id"
-                @click="setPracticeMode(mode.id)"
-              >
-                {{ t(mode.label) }}
-              </button>
+          <button
+            class="button button-secondary filters-toggle"
+            :aria-expanded="filtersVisible"
+            aria-controls="practice-filters"
+            @click="filtersVisible = !filtersVisible"
+          >
+            {{ t(filtersVisible ? 'hideFilters' : 'showFilters') }}
+            <span aria-hidden="true">{{ filtersVisible ? '−' : '+' }}</span>
+          </button>
+
+          <div
+            id="practice-filters"
+            class="practice-filters"
+            :class="{ 'filters-hidden': !filtersVisible }"
+          >
+            <section class="practice-mode-filter" :aria-label="t('practiceModes')">
+              <p class="eyebrow">{{ t('practiceModes') }}</p>
+              <div class="practice-mode-options" role="group" :aria-label="t('practiceModes')">
+                <button
+                  v-for="mode in availablePracticeModes"
+                  :key="mode.id"
+                  class="mode-option"
+                  :class="{ active: practiceMode === mode.id }"
+                  :aria-pressed="practiceMode === mode.id"
+                  @click="setPracticeMode(mode.id)"
+                >
+                  {{ t(mode.label) }}
+                </button>
               </div>
             </section>
 
-          <section class="practice-mode-filter" :aria-label="t('languageLevel')">
-            <p class="eyebrow">{{ t('languageLevel') }}</p>
-            <div class="practice-mode-options" role="group" :aria-label="t('languageLevel')">
-              <button
-                v-for="level in availableLanguageLevels"
-                :key="level.id"
-                class="mode-option"
-                :class="{ active: selectedLevel === level.id }"
-                :aria-pressed="selectedLevel === level.id"
-                @click="setLanguageLevel(level.id)"
-              >
-                {{ level.id === 'all' ? t(level.label) : level.label }}
-              </button>
+            <section class="practice-mode-filter" :aria-label="t('languageLevel')">
+              <p class="eyebrow">{{ t('languageLevel') }}</p>
+              <div class="practice-mode-options" role="group" :aria-label="t('languageLevel')">
+                <button
+                  v-for="level in availableLanguageLevels"
+                  :key="level.id"
+                  class="mode-option"
+                  :class="{ active: selectedLevel === level.id }"
+                  :aria-pressed="selectedLevel === level.id"
+                  @click="setLanguageLevel(level.id)"
+                >
+                  {{ level.id === 'all' ? t(level.label) : level.label }}
+                </button>
               </div>
             </section>
 
-          <section class="practice-mode-filter session-length" :aria-label="t('sessionLength')">
-            <div class="session-length-heading">
-              <label class="eyebrow" for="session-question-limit">{{ t('sessionLength') }}</label>
-              <output for="session-question-limit">{{ sessionQuestionCount }}</output>
-            </div>
-            <input
-              id="session-question-limit"
-              v-model.number="sessionQuestionLimit"
-              class="session-length-slider"
-              type="range"
-              min="1"
-              :max="activeQuestions.length"
-              :aria-label="t('sessionLength')"
-              :aria-valuetext="`${sessionQuestionCount} ${t('questionsLabel')}`"
-              @change="beginAttempt"
-            />
-          </section>
+            <section class="practice-mode-filter session-length" :aria-label="t('sessionLength')">
+              <div class="session-length-heading">
+                <label class="eyebrow" for="session-question-limit">{{ t('sessionLength') }}</label>
+                <output for="session-question-limit">{{ sessionQuestionCount }}</output>
+              </div>
+              <input
+                id="session-question-limit"
+                v-model.number="sessionQuestionLimit"
+                class="session-length-slider"
+                type="range"
+                min="1"
+                :max="activeQuestions.length"
+                :aria-label="t('sessionLength')"
+                :aria-valuetext="`${sessionQuestionCount} ${t('questionsLabel')}`"
+                @change="beginAttempt"
+              />
+            </section>
+          </div>
         </template>
         <template v-else>
           <p class="eyebrow">{{ t('mistakeCorrection') }}</p>
@@ -1442,6 +1460,10 @@ button {
   cursor: pointer;
 }
 
+.button.filters-toggle {
+  display: none;
+}
+
 .mistake-list {
   display: grid;
   max-height: min(44vh, 430px);
@@ -1772,6 +1794,17 @@ button {
 
   .lesson-progress {
     margin: 20px 0 12px;
+  }
+
+  .button.filters-toggle {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    margin: 18px 0 0;
+  }
+
+  .practice-filters.filters-hidden {
+    display: none;
   }
 
   .topbar-actions {
