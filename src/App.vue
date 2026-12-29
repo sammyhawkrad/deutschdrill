@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import concepts from './data/concepts.json'
 import starterQuestions from './data/questions.json'
 import generatedQuestions from './data/verbs-with-prepositions.questions.json'
@@ -8,6 +8,7 @@ import { translations } from './i18n'
 
 const STORAGE_KEY = 'deutschdrill.progress.v1'
 const LANGUAGE_STORAGE_KEY = 'deutschdrill.language.v1'
+const THEME_STORAGE_KEY = 'deutschdrill.theme.v1'
 const MISTAKES_STORAGE_KEY = 'deutschdrill.mistakes.v1'
 const LANGUAGE_LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
 const questions = [...starterQuestions, ...generatedQuestions]
@@ -19,6 +20,16 @@ function loadLanguage() {
   } catch (error) {
     console.error('Could not load the saved language preference.', error)
     return 'de'
+  }
+}
+
+function loadThemePreference() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY)
+    return ['system', 'light', 'dark'].includes(saved) ? saved : 'system'
+  } catch (error) {
+    console.error('Could not load the saved theme preference.', error)
+    return 'system'
   }
 }
 
@@ -62,6 +73,16 @@ function loadMistakes() {
 const masteredQuestionIds = ref(loadProgress())
 const mistakeList = ref(loadMistakes())
 const language = ref(loadLanguage())
+const themePreference = ref(loadThemePreference())
+const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+const systemPrefersDark = ref(colorSchemeQuery.matches)
+const resolvedTheme = computed(() =>
+  themePreference.value === 'system'
+    ? systemPrefersDark.value
+      ? 'dark'
+      : 'light'
+    : themePreference.value,
+)
 const currentView = ref('dashboard')
 const activeConceptId = ref(null)
 const practiceMode = ref('mixed')
@@ -78,6 +99,7 @@ const answer = ref('')
 const checked = ref(false)
 const progressStorageError = ref(false)
 const languageStorageError = ref(false)
+const themeStorageError = ref(false)
 const mistakeStorageError = ref(false)
 
 const conceptCards = computed(() =>
@@ -162,7 +184,11 @@ const overallProgress = computed(() =>
     : 0,
 )
 const storageError = computed(
-  () => progressStorageError.value || languageStorageError.value || mistakeStorageError.value,
+  () =>
+    progressStorageError.value ||
+    languageStorageError.value ||
+    themeStorageError.value ||
+    mistakeStorageError.value,
 )
 const isCorrect = computed(() => {
   if (!checked.value || !question.value) return false
@@ -215,6 +241,40 @@ function persistMistakes() {
 
 watch(masteredQuestionIds, persistProgress, { deep: true })
 watch(mistakeList, persistMistakes, { deep: true })
+function updateSystemColorScheme(event) {
+  systemPrefersDark.value = event.matches
+}
+
+onMounted(() => {
+  colorSchemeQuery.addEventListener('change', updateSystemColorScheme)
+})
+
+onBeforeUnmount(() => {
+  colorSchemeQuery.removeEventListener('change', updateSystemColorScheme)
+})
+
+watch(
+  [themePreference, systemPrefersDark],
+  () => {
+    document.documentElement.dataset.theme = resolvedTheme.value
+    document.documentElement.style.colorScheme = resolvedTheme.value
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', resolvedTheme.value === 'dark' ? '#151c18' : '#f5f7f5')
+  },
+  { immediate: true },
+)
+
+watch(themePreference, (value) => {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, value)
+    themeStorageError.value = false
+  } catch (error) {
+    console.error('Could not save the theme preference.', error)
+    themeStorageError.value = true
+  }
+})
+
 watch(
   language,
   (value) => {
@@ -441,6 +501,11 @@ function goToDashboard() {
             DE
           </button>
         </div>
+        <select class="theme-select" v-model="themePreference" :aria-label="t('themeSetting')">
+          <option value="system">{{ t('themeSystem') }}</option>
+          <option value="light">{{ t('themeLight') }}</option>
+          <option value="dark">{{ t('themeDark') }}</option>
+        </select>
         <span v-if="currentView === 'practice'" class="level-pill">
           {{ t('grammar') }} · {{ activeConcept.level }}
         </span>
@@ -809,10 +874,14 @@ button {
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: #f5f7f5;
   border-bottom: 1px solid #e6ebe7;
 }
 
@@ -850,6 +919,17 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.theme-select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dfe8e2;
+  border-radius: 999px;
+  color: #557064;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .language-switch {
@@ -1607,6 +1687,29 @@ button {
     width: calc(100% - 24px);
   }
 
+  .brand {
+    gap: 7px;
+    font-size: 17px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+
+  .language-button {
+    min-width: 30px;
+  }
+
+  .theme-select {
+    width: 72px;
+    padding: 0 5px;
+  }
+
   .level-pill {
     padding: 8px 9px;
     font-size: 9px;
@@ -1631,5 +1734,169 @@ button {
   .action-buttons .button {
     width: 100%;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #e1e9e3;
+  background: #151c18;
+}
+
+:root[data-theme='dark'] .topbar {
+  border-color: #35433a;
+  background: #151c18;
+}
+
+:root[data-theme='dark'] .brand {
+  color: #e1e9e3;
+}
+
+:root[data-theme='dark'] .brand-light,
+:root[data-theme='dark'] .concept-action-label,
+:root[data-theme='dark'] .overview-percent {
+  color: #9ac9ac;
+}
+
+:root[data-theme='dark'] .language-switch,
+:root[data-theme='dark'] .theme-select,
+:root[data-theme='dark'] .overview-card,
+:root[data-theme='dark'] .mistake-summary,
+:root[data-theme='dark'] .concept-card,
+:root[data-theme='dark'] .practice-panel,
+:root[data-theme='dark'] .mistake-item,
+:root[data-theme='dark'] .option,
+:root[data-theme='dark'] .answer-field input,
+:root[data-theme='dark'] .button.button-secondary {
+  border-color: #39483f;
+  background: #1e2923;
+}
+
+:root[data-theme='dark'] .theme-select,
+:root[data-theme='dark'] .language-button,
+:root[data-theme='dark'] .level-pill,
+:root[data-theme='dark'] .type-label,
+:root[data-theme='dark'] .back-link,
+:root[data-theme='dark'] .button.button-secondary {
+  color: #a9c8b3;
+}
+
+:root[data-theme='dark'] .language-button.active {
+  color: #fff;
+}
+
+:root[data-theme='dark'] .level-pill,
+:root[data-theme='dark'] .type-label {
+  border-color: #39483f;
+}
+
+:root[data-theme='dark'] .dashboard-description,
+:root[data-theme='dark'] .overview-detail,
+:root[data-theme='dark'] .mistake-summary span,
+:root[data-theme='dark'] .section-heading p,
+:root[data-theme='dark'] .concept-level,
+:root[data-theme='dark'] .concept-description,
+:root[data-theme='dark'] .concept-progress-label,
+:root[data-theme='dark'] .eyebrow,
+:root[data-theme='dark'] .question-count,
+:root[data-theme='dark'] .lesson-description,
+:root[data-theme='dark'] .progress-label,
+:root[data-theme='dark'] .mistake-item-heading,
+:root[data-theme='dark'] .session-complete p,
+:root[data-theme='dark'] .answer-field,
+:root[data-theme='dark'] .question-position,
+:root[data-theme='dark'] .overview-count span {
+  color: #9aa99f;
+}
+
+:root[data-theme='dark'] .overview-count,
+:root[data-theme='dark'] .mistake-summary strong,
+:root[data-theme='dark'] .progress-label strong,
+:root[data-theme='dark'] .session-complete h2,
+:root[data-theme='dark'] .concept-card,
+:root[data-theme='dark'] .mistake-item p,
+:root[data-theme='dark'] .option,
+:root[data-theme='dark'] .answer-field input,
+:root[data-theme='dark'] .question-prompt {
+  color: #e1e9e3;
+}
+
+:root[data-theme='dark'] .button.button-secondary:hover {
+  border-color: #587262;
+  background: #25352b;
+}
+
+:root[data-theme='dark'] .concept-card:hover {
+  border-color: #587262;
+}
+
+:root[data-theme='dark'] .concept-icon,
+:root[data-theme='dark'] .mode-option.active {
+  color: #a9d2b6;
+  background: #293d30;
+}
+
+:root[data-theme='dark'] .progress-track {
+  background: #35433a;
+}
+
+:root[data-theme='dark'] .mode-option {
+  border-color: #39483f;
+  color: #a7b5ac;
+  background: #1e2923;
+}
+
+:root[data-theme='dark'] .mode-option:hover {
+  border-color: #587262;
+}
+
+:root[data-theme='dark'] .mode-option.active {
+  border-color: #587262;
+  color: #b6d8c0;
+}
+
+:root[data-theme='dark'] .session-length-heading output {
+  color: #a9d2b6;
+}
+
+:root[data-theme='dark'] .sentence-card {
+  border-color: #39483f;
+  color: #d7e2da;
+  background: #222d26;
+}
+
+:root[data-theme='dark'] .option:hover:not(:disabled),
+:root[data-theme='dark'] .option.selected {
+  border-color: #668f74;
+  background: #293d30;
+}
+
+:root[data-theme='dark'] .option-radio {
+  border-color: #829389;
+}
+
+:root[data-theme='dark'] .answer-field input::placeholder {
+  color: #84948a;
+}
+
+:root[data-theme='dark'] .feedback-correct {
+  color: #a9d4b5;
+  background: #20372a;
+}
+
+:root[data-theme='dark'] .feedback-incorrect {
+  color: #e2aaa0;
+  background: #3a2825;
+}
+
+:root[data-theme='dark'] .feedback-translation {
+  color: #bac9bf;
+}
+
+:root[data-theme='dark'] .storage-warning {
+  color: #e5b29a;
+}
+
+:root[data-theme='dark'] .question-actions {
+  border-color: #35433a;
 }
 </style>
