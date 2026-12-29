@@ -1,4 +1,4 @@
-const CACHE_NAME = 'deutschdrill-shell-v3'
+const CACHE_NAME = 'deutschdrill-shell-v4'
 const APP_BASE_URL = new URL('./', self.location.href)
 const APP_BASE_PATH = APP_BASE_URL.pathname
 const appPath = (path) => new URL(path, APP_BASE_URL).pathname
@@ -28,9 +28,14 @@ self.addEventListener('install', (event) => {
       await cache.put(APP_BASE_URL.href, shellResponse.clone())
       await cache.put(appPath('index.html'), shellResponse.clone())
       await cache.addAll([...new Set([...STATIC_URLS, ...assetUrls])])
-      await self.skipWaiting()
     })(),
   )
+})
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    event.waitUntil(self.skipWaiting())
+  }
 })
 
 self.addEventListener('activate', (event) => {

@@ -101,6 +101,14 @@ const progressStorageError = ref(false)
 const languageStorageError = ref(false)
 const themeStorageError = ref(false)
 const mistakeStorageError = ref(false)
+const updateAvailable = ref(false)
+let serviceWorkerRegistration
+let updateRequested = false
+let updateReloading = false
+let updateFoundListener
+let controllerChangeListener
+let installingWorker
+let installingStateChangeListener
 
 const conceptCards = computed(() =>
   concepts
@@ -247,11 +255,74 @@ function updateSystemColorScheme(event) {
 
 onMounted(() => {
   colorSchemeQuery.addEventListener('change', updateSystemColorScheme)
+
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    controllerChangeListener = () => {
+      if (updateRequested && !updateReloading) {
+        updateReloading = true
+        window.location.reload()
+      }
+    }
+    navigator.serviceWorker.addEventListener('controllerchange', controllerChangeListener)
+
+    navigator.serviceWorker.ready.then((registration) => {
+      serviceWorkerRegistration = registration
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        updateAvailable.value = true
+      }
+
+      updateFoundListener = () => {
+        if (installingWorker && installingStateChangeListener) {
+          installingWorker.removeEventListener('statechange', installingStateChangeListener)
+        }
+        installingWorker = registration.installing
+        if (!installingWorker) return
+
+        installingStateChangeListener = () => {
+          if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            updateAvailable.value = true
+          }
+        }
+        installingWorker.addEventListener('statechange', installingStateChangeListener)
+        installingStateChangeListener()
+      }
+      registration.addEventListener('updatefound', updateFoundListener)
+      updateFoundListener()
+
+      registration.update().catch((error) => {
+        console.error('Could not check for app updates.', error)
+      })
+    })
+  }
 })
 
 onBeforeUnmount(() => {
   colorSchemeQuery.removeEventListener('change', updateSystemColorScheme)
+  if (serviceWorkerRegistration && updateFoundListener) {
+    serviceWorkerRegistration.removeEventListener('updatefound', updateFoundListener)
+  }
+  if (installingWorker && installingStateChangeListener) {
+    installingWorker.removeEventListener('statechange', installingStateChangeListener)
+  }
+  if (controllerChangeListener && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.removeEventListener('controllerchange', controllerChangeListener)
+  }
 })
+
+function updateApp() {
+  const waitingWorker = serviceWorkerRegistration?.waiting
+  if (!waitingWorker) {
+    updateAvailable.value = false
+    return
+  }
+
+  updateRequested = true
+  waitingWorker.postMessage({ type: 'SKIP_WAITING' })
+}
+
+function dismissUpdatePrompt() {
+  updateAvailable.value = false
+}
 
 watch(
   [themePreference, systemPrefersDark],
@@ -831,6 +902,18 @@ function goToDashboard() {
         </template>
       </section>
     </section>
+    <aside v-if="updateAvailable" class="update-notice" role="status" aria-live="polite">
+      <div class="update-copy">
+        <strong>{{ t('updateTitle') }}</strong>
+        <p>{{ t('updateDescription') }}</p>
+      </div>
+      <div class="update-actions">
+        <button class="button button-primary" @click="updateApp">{{ t('updateNow') }}</button>
+        <button class="button button-secondary" @click="dismissUpdatePrompt">
+          {{ t('updateLater') }}
+        </button>
+      </div>
+    </aside>
   </main>
 </template>
 
@@ -1606,6 +1689,43 @@ button {
   opacity: 0.45;
 }
 
+.update-notice {
+  position: fixed;
+  z-index: 20;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  width: min(760px, calc(100% - 48px));
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  border: 1px solid #dfe8e2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(34 54 43 / 18%);
+}
+
+.update-copy strong {
+  color: #263d32;
+  font-size: 14px;
+}
+
+.update-copy p {
+  margin: 5px 0 0;
+  color: #75827b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.update-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
 @media (max-width: 760px) {
   .app-shell {
     width: min(100% - 32px, 580px);
@@ -1665,6 +1785,13 @@ button {
   .question-prompt {
     margin-top: 27px;
   }
+
+  .update-notice {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+  }
 }
 
 @media (max-width: 480px) {
@@ -1679,6 +1806,21 @@ button {
 
   .mistake-summary .button {
     width: 100%;
+  }
+
+  .update-notice {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .update-actions {
+    width: 100%;
+  }
+
+  .update-actions .button {
+    flex: 1;
+    padding: 0 10px;
   }
 }
 
@@ -1898,5 +2040,18 @@ button {
 
 :root[data-theme='dark'] .question-actions {
   border-color: #35433a;
+}
+
+:root[data-theme='dark'] .update-notice {
+  border-color: #39483f;
+  background: #1e2923;
+}
+
+:root[data-theme='dark'] .update-copy strong {
+  color: #e1e9e3;
+}
+
+:root[data-theme='dark'] .update-copy p {
+  color: #9aa99f;
 }
 </style>
