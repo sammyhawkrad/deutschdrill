@@ -28,7 +28,7 @@ coverage
 
 .eslintcache
 
-.csv
+*.csv
 
 # Cypress
 /cypress/videos/

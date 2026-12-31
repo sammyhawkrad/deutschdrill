@@ -1,0 +1,5117 @@
+[
+  {
+    "row": 1,
+    "preposition": "ab",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich bin ab nächstem Montag im Urlaub.",
+        "prompt": "Ich bin ___ nächstem Montag im Urlaub.",
+        "answer": "ab",
+        "options": [
+          "laut",
+          "von",
+          "außer",
+          "ab"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Ab nächstem Dienstag arbeite ich wieder im Büro.",
+        "prompt": "___ nächstem Dienstag arbeite ich wieder im Büro.",
+        "answer": "Ab",
+        "options": [
+          "entgegen",
+          "von … aus",
+          "entsprechend",
+          "Ab"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 2,
+    "preposition": "bis",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Tschüs, bis nächsten Donnerstag!",
+        "prompt": "Tschüs, ___ nächsten Donnerstag!",
+        "answer": "bis",
+        "options": [
+          "hinter",
+          "um",
+          "unter",
+          "bis"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir bleiben bis kommenden Freitag in Kontakt.",
+        "prompt": "Wir bleiben ___ kommenden Freitag in Kontakt.",
+        "answer": "bis",
+        "options": [
+          "zwischen",
+          "entlang",
+          "in Hinsicht auf",
+          "bis"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 3,
+    "preposition": "außerhalb",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ihr Anruf kann nicht entgegengenommen werden, da Sie außerhalb unserer Geschäftszeiten anrufen.",
+        "prompt": "Ihr Anruf kann nicht entgegengenommen werden, da Sie ___ unserer Geschäftszeiten anrufen.",
+        "answer": "außerhalb",
+        "options": [
+          "angesichts",
+          "außerhalb",
+          "fern",
+          "abzüglich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Außerhalb der Sprechzeiten erreichen Sie uns per E-Mail.",
+        "prompt": "___ der Sprechzeiten erreichen Sie uns per E-Mail.",
+        "answer": "Außerhalb",
+        "options": [
+          "dank",
+          "Außerhalb",
+          "aufseiten",
+          "zuzüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 4,
+    "preposition": "für",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich habe im Restaurant einen Tisch für nächsten Freitag reserviert.",
+        "prompt": "Ich habe im Restaurant einen Tisch ___ nächsten Freitag reserviert.",
+        "answer": "für",
+        "options": [
+          "durch",
+          "unter",
+          "vor",
+          "für"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Ich buche einen Tisch für kommenden Samstag.",
+        "prompt": "Ich buche einen Tisch ___ kommenden Samstag.",
+        "answer": "für",
+        "options": [
+          "ohne",
+          "zwischen",
+          "in Hinsicht auf",
+          "für"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 5,
+    "preposition": "gegen",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir sind gegen Mitternacht wieder zuhause.",
+        "prompt": "Wir sind ___ Mitternacht wieder zuhause.",
+        "answer": "gegen",
+        "options": [
+          "in",
+          "über",
+          "wider",
+          "gegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Zug kommt gegen Mitternacht am Bahnhof an.",
+        "prompt": "Der Zug kommt ___ Mitternacht am Bahnhof an.",
+        "answer": "gegen",
+        "options": [
+          "hinter",
+          "neben",
+          "an",
+          "gegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 6,
+    "preposition": "in",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir sehen uns in einer Woche.",
+        "prompt": "Wir sehen uns ___ einer Woche.",
+        "answer": "in",
+        "options": [
+          "mitsamt",
+          "von … an",
+          "in",
+          "an"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "In zwei Wochen beginnen die Sommerferien.",
+        "prompt": "___ zwei Wochen beginnen die Sommerferien.",
+        "answer": "In",
+        "options": [
+          "zwischen",
+          "mitsamt",
+          "In",
+          "mit"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 7,
+    "preposition": "innerhalb",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Paket wird Ihnen innerhalb der nächsten Stunde zugestellt.",
+        "prompt": "Das Paket wird Ihnen ___ der nächsten Stunde zugestellt.",
+        "answer": "innerhalb",
+        "options": [
+          "innerhalb",
+          "beiderseits",
+          "entlang",
+          "südlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Innerhalb einer Stunde bekommen Sie eine Antwort.",
+        "prompt": "___ einer Stunde bekommen Sie eine Antwort.",
+        "answer": "Innerhalb",
+        "options": [
+          "Innerhalb",
+          "bezüglich",
+          "zulasten",
+          "hinsichtlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 8,
+    "preposition": "mit",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Unterricht beginnt mit dem Klingeln.",
+        "prompt": "Der Unterricht beginnt ___ dem Klingeln.",
+        "answer": "mit",
+        "options": [
+          "neben",
+          "bis zu",
+          "mit",
+          "ab"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mit dem ersten Klingeln beginnt die Pause.",
+        "prompt": "___ dem ersten Klingeln beginnt die Pause.",
+        "answer": "Mit",
+        "options": [
+          "von … an",
+          "unter",
+          "Mit",
+          "laut"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 9,
+    "preposition": "nach",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich gehe nach der Arbeit zum Konzert.",
+        "prompt": "Ich gehe ___ der Arbeit zum Konzert.",
+        "answer": "nach",
+        "options": [
+          "nach",
+          "entgegen",
+          "samt",
+          "auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Nach dem Training essen wir zusammen.",
+        "prompt": "___ dem Training essen wir zusammen.",
+        "answer": "Nach",
+        "options": [
+          "Nach",
+          "mitsamt",
+          "zuliebe",
+          "getreu"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 10,
+    "preposition": "bei",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Beim nächsten Glockenschlag ist es 12 Uhr.",
+        "prompt": "___ nächsten Glockenschlag ist es 12 Uhr.",
+        "answer": "Beim",
+        "options": [
+          "ab",
+          "zuwider",
+          "vor",
+          "Beim"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Beim nächsten Signal halten die Autos an.",
+        "prompt": "___ nächsten Signal halten die Autos an.",
+        "answer": "Beim",
+        "options": [
+          "von",
+          "ab",
+          "zuwider",
+          "Beim"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 11,
+    "preposition": "über",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir sind über die Feiertage nicht zuhause.",
+        "prompt": "Wir sind ___ die Feiertage nicht zuhause.",
+        "answer": "über",
+        "options": [
+          "über",
+          "bis auf",
+          "neben",
+          "in Bezug auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Über das lange Wochenende bleiben wir in Berlin.",
+        "prompt": "___ das lange Wochenende bleiben wir in Berlin.",
+        "answer": "Über",
+        "options": [
+          "Über",
+          "neben",
+          "vor",
+          "an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 12,
+    "preposition": "um",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir treffen uns um acht im Restaurant.",
+        "prompt": "Wir treffen uns ___ acht im Restaurant.",
+        "answer": "um",
+        "options": [
+          "bis auf",
+          "in",
+          "bis",
+          "um"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Um halb acht fährt der Bus ab.",
+        "prompt": "___ halb acht fährt der Bus ab.",
+        "answer": "Um",
+        "options": [
+          "unter",
+          "an",
+          "in Bezug auf",
+          "Um"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 13,
+    "preposition": "um … herum",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Um den Jahreswechsel herum habe ich meistens frei.",
+        "prompt": "___ den Jahreswechsel herum habe ich meistens frei.",
+        "answer": "Um",
+        "options": [
+          "Um",
+          "bis",
+          "entlang",
+          "neben"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Um die Mittagszeit herum ist der Park besonders voll.",
+        "prompt": "___ die Mittagszeit herum ist der Park besonders voll.",
+        "answer": "Um",
+        "options": [
+          "Um",
+          "vor",
+          "an",
+          "wider"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 14,
+    "preposition": "unter",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unter der Woche bin ich sehr beschäftigt, aber am Wochenende habe ich Zeit.",
+        "prompt": "___ der Woche bin ich sehr beschäftigt, aber am Wochenende habe ich Zeit.",
+        "answer": "Unter",
+        "options": [
+          "entsprechend",
+          "Unter",
+          "zwischen",
+          "nahe"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unter der Woche fahre ich mit dem Rad.",
+        "prompt": "___ der Woche fahre ich mit dem Rad.",
+        "answer": "Unter",
+        "options": [
+          "an",
+          "Unter",
+          "laut",
+          "von"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 15,
+    "preposition": "von",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Zeitschrift ist vom letzten Monat.",
+        "prompt": "Die Zeitschrift ist ___ letzten Monat.",
+        "answer": "vom",
+        "options": [
+          "bis zu",
+          "bei",
+          "vom",
+          "gemäß"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Bericht stammt vom vergangenen Monat.",
+        "prompt": "Der Bericht stammt ___ vergangenen Monat.",
+        "answer": "vom",
+        "options": [
+          "gemäß",
+          "hinter",
+          "vom",
+          "mit"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 16,
+    "preposition": "seit",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich bin seit einer Woche erkältet.",
+        "prompt": "Ich bin ___ einer Woche erkältet.",
+        "answer": "seit",
+        "options": [
+          "mit",
+          "von … an",
+          "seit",
+          "laut"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Seit einem Monat lernt Anna Deutsch.",
+        "prompt": "___ einem Monat lernt Anna Deutsch.",
+        "answer": "Seit",
+        "options": [
+          "gegenüber",
+          "außer",
+          "Seit",
+          "von … aus"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 17,
+    "preposition": "vor",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wollen wir vor dem Konzert etwas essen gehen?",
+        "prompt": "Wollen wir ___ dem Konzert etwas essen gehen?",
+        "answer": "vor",
+        "options": [
+          "vor",
+          "über",
+          "zufolge",
+          "getreu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Vor dem Essen waschen sich alle die Hände.",
+        "prompt": "___ dem Essen waschen sich alle die Hände.",
+        "answer": "Vor",
+        "options": [
+          "Vor",
+          "in",
+          "laut",
+          "samt"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 18,
+    "preposition": "zwischen",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Was macht ihr zwischen den Feiertagen?",
+        "prompt": "Was macht ihr ___ den Feiertagen?",
+        "answer": "zwischen",
+        "options": [
+          "von … aus",
+          "zwischen",
+          "nahe",
+          "laut"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zwischen den Kursen trinken wir Kaffee.",
+        "prompt": "___ den Kursen trinken wir Kaffee.",
+        "answer": "Zwischen",
+        "options": [
+          "nach",
+          "Zwischen",
+          "gemäß",
+          "gegenüber"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 19,
+    "preposition": "von … an",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich bin von kommendem Montag an im Urlaub.",
+        "prompt": "Ich bin ___ kommendem Montag an im Urlaub.",
+        "answer": "von",
+        "options": [
+          "von",
+          "ab",
+          "samt",
+          "bei"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Von nächster Woche an arbeite ich wieder im Büro.",
+        "prompt": "___ nächster Woche an arbeite ich wieder im Büro.",
+        "answer": "Von",
+        "options": [
+          "Von",
+          "mit",
+          "über",
+          "gegenüber"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 20,
+    "preposition": "zu",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Ergebnisse der Untersuchung werden zu gegebener Zeit bekannt gegeben.",
+        "prompt": "Die Ergebnisse der Untersuchung werden ___ gegebener Zeit bekannt gegeben.",
+        "answer": "zu",
+        "options": [
+          "bis zu",
+          "zu",
+          "über",
+          "samt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zu später Stunde wurde es still.",
+        "prompt": "___ später Stunde wurde es still.",
+        "answer": "Zu",
+        "options": [
+          "seit",
+          "Zu",
+          "von",
+          "auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 21,
+    "preposition": "zeit",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Mein Großvater hatte zeit seines Lebens dichtes schwarzes Haar.",
+        "prompt": "Mein Großvater hatte ___ seines Lebens dichtes schwarzes Haar.",
+        "answer": "zeit",
+        "options": [
+          "mithilfe",
+          "zeit",
+          "unterhalb",
+          "kraft"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zeit seines Studiums wohnte er in München.",
+        "prompt": "___ seines Studiums wohnte er in München.",
+        "answer": "Zeit",
+        "options": [
+          "ungeachtet",
+          "Zeit",
+          "mithilfe",
+          "unterhalb"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 22,
+    "preposition": "binnen",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Tickets für das Konzert waren binnen weniger Stunden ausverkauft.",
+        "prompt": "Die Tickets für das Konzert waren ___ weniger Stunden ausverkauft.",
+        "answer": "binnen",
+        "options": [
+          "oberhalb",
+          "ungeachtet",
+          "zuzüglich",
+          "binnen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Binnen weniger Tage war das Problem gelöst.",
+        "prompt": "___ weniger Tage war das Problem gelöst.",
+        "answer": "Binnen",
+        "options": [
+          "um … willen",
+          "entlang",
+          "zwecks",
+          "Binnen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 23,
+    "preposition": "während",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Verreist ihr während der Ferien?",
+        "prompt": "Verreist ihr ___ der Ferien?",
+        "answer": "während",
+        "options": [
+          "zulasten",
+          "während",
+          "östlich",
+          "beiderseits"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Während der Reise las sie einen Roman.",
+        "prompt": "___ der Reise las sie einen Roman.",
+        "answer": "Während",
+        "options": [
+          "aufseiten",
+          "Während",
+          "exklusive",
+          "vonseiten"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 24,
+    "preposition": "an",
+    "prepositionType": "temporal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wollen wir am Wochenende etwas zusammen unternehmen?",
+        "prompt": "Wollen wir ___ Wochenende etwas zusammen unternehmen?",
+        "answer": "am",
+        "options": [
+          "am",
+          "von … aus",
+          "über",
+          "neben"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Am Sonntag besuchen wir meine Eltern.",
+        "prompt": "___ Sonntag besuchen wir meine Eltern.",
+        "answer": "Am",
+        "options": [
+          "Am",
+          "von … an",
+          "gemäß",
+          "vor"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 25,
+    "preposition": "wider",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Haus wurde wider ihren Willen versteigert.",
+        "prompt": "Das Haus wurde ___ ihren Willen versteigert.",
+        "answer": "wider",
+        "options": [
+          "durch",
+          "wider",
+          "bis auf",
+          "auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wider ihren Rat kündigte er den Vertrag.",
+        "prompt": "___ ihren Rat kündigte er den Vertrag.",
+        "answer": "Wider",
+        "options": [
+          "um … herum",
+          "Wider",
+          "gegen",
+          "entlang"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 26,
+    "preposition": "von",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Thema ist für mich von großem Interesse.",
+        "prompt": "Das Thema ist für mich ___ großem Interesse.",
+        "answer": "von",
+        "options": [
+          "von",
+          "entsprechend",
+          "auf",
+          "zuwider"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die neue Ausstellung ist von großem Interesse für viele Besucher.",
+        "prompt": "Die neue Ausstellung ist ___ großem Interesse für viele Besucher.",
+        "answer": "von",
+        "options": [
+          "von",
+          "mit",
+          "ab",
+          "gegenüber"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 27,
+    "preposition": "bis auf",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Konzert war bis auf den letzten Platz ausverkauft.",
+        "prompt": "Das Konzert war ___ den letzten Platz ausverkauft.",
+        "answer": "bis auf",
+        "options": [
+          "wider",
+          "in",
+          "bis auf",
+          "ohne"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Bus war bis auf den letzten Platz besetzt.",
+        "prompt": "Der Bus war ___ den letzten Platz besetzt.",
+        "answer": "bis auf",
+        "options": [
+          "wider",
+          "in Hinsicht auf",
+          "bis auf",
+          "neben"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 28,
+    "preposition": "bis zu",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich stimme dir bis zu einem bestimmten Grad zu, aber einiges sehe ich anders.",
+        "prompt": "Ich stimme dir ___ einem bestimmten Grad zu, aber einiges sehe ich anders.",
+        "answer": "bis zu",
+        "options": [
+          "an",
+          "zuliebe",
+          "bis zu",
+          "in"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bis zu einem gewissen Grad kann ich dir zustimmen.",
+        "prompt": "___ einem gewissen Grad kann ich dir zustimmen.",
+        "answer": "Bis zu",
+        "options": [
+          "zu",
+          "zufolge",
+          "Bis zu",
+          "zwischen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 29,
+    "preposition": "durch",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Dach wurde durch den Sturm beschädigt.",
+        "prompt": "Das Dach wurde ___ den Sturm beschädigt.",
+        "answer": "durch",
+        "options": [
+          "vor",
+          "durch",
+          "über",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Durch den starken Regen wurde die Straße beschädigt.",
+        "prompt": "___ den starken Regen wurde die Straße beschädigt.",
+        "answer": "Durch",
+        "options": [
+          "für",
+          "Durch",
+          "auf",
+          "hinter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 30,
+    "preposition": "einschließlich",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Einschließlich des Frühstücks zahlten wir 80 Euro pro Nacht für das Zimmer.",
+        "prompt": "___ des Frühstücks zahlten wir 80 Euro pro Nacht für das Zimmer.",
+        "answer": "Einschließlich",
+        "options": [
+          "Einschließlich",
+          "wegen",
+          "zulasten",
+          "südlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Reisepreis beträgt 500 Euro einschließlich des Frühstücks.",
+        "prompt": "Der Reisepreis beträgt 500 Euro ___ des Frühstücks.",
+        "answer": "einschließlich",
+        "options": [
+          "einschließlich",
+          "links",
+          "südlich",
+          "zulasten"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 31,
+    "preposition": "entgegen",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Entgegen unserer Erwartung war der Campingplatz sehr sauber und gemütlich.",
+        "prompt": "___ unserer Erwartung war der Campingplatz sehr sauber und gemütlich.",
+        "answer": "Entgegen",
+        "options": [
+          "Entgegen",
+          "hinter",
+          "getreu",
+          "von … an"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Entgegen meiner Vermutung war die Aufgabe leicht.",
+        "prompt": "___ meiner Vermutung war die Aufgabe leicht.",
+        "answer": "Entgegen",
+        "options": [
+          "Entgegen",
+          "zu",
+          "über",
+          "bis zu"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 32,
+    "preposition": "exklusive",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Zimmer kostet 100 Euro pro Nacht, exklusive der Kosten für die Minibar.",
+        "prompt": "Das Zimmer kostet 100 Euro pro Nacht, ___ der Kosten für die Minibar.",
+        "answer": "exklusive",
+        "options": [
+          "fern",
+          "exklusive",
+          "statt",
+          "rechts"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Das Apartment kostet 80 Euro pro Nacht, exklusive der Nebenkosten.",
+        "prompt": "Das Apartment kostet 80 Euro pro Nacht, ___ der Nebenkosten.",
+        "answer": "exklusive",
+        "options": [
+          "aufseiten",
+          "exklusive",
+          "während",
+          "um … willen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 33,
+    "preposition": "zuzüglich",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Warmmiete ergibt sich aus der Kaltmiete zuzüglich der Nebenkosten.",
+        "prompt": "Die Warmmiete ergibt sich aus der Kaltmiete ___ der Nebenkosten.",
+        "answer": "zuzüglich",
+        "options": [
+          "halber",
+          "kraft",
+          "zeit",
+          "zuzüglich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zuzüglich der Versandkosten kostet das Paket 20 Euro.",
+        "prompt": "___ der Versandkosten kostet das Paket 20 Euro.",
+        "answer": "Zuzüglich",
+        "options": [
+          "seitens",
+          "statt",
+          "dank",
+          "Zuzüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 34,
+    "preposition": "zuwider",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Vereinbarung zuwider wollte er den Vertrag auflösen.",
+        "prompt": "Der Vereinbarung ___ wollte er den Vertrag auflösen.",
+        "answer": "zuwider",
+        "options": [
+          "an",
+          "auf",
+          "zuwider",
+          "bei"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Seinem ausdrücklichen Wunsch zuwider wurde der Termin abgesagt.",
+        "prompt": "Seinem ausdrücklichen Wunsch ___ wurde der Termin abgesagt.",
+        "answer": "zuwider",
+        "options": [
+          "von … an",
+          "gegenüber",
+          "zuwider",
+          "in"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 35,
+    "preposition": "für",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Geschenk ist für dich.",
+        "prompt": "Das Geschenk ist ___ dich.",
+        "answer": "für",
+        "options": [
+          "für",
+          "ohne",
+          "unter",
+          "in Hinsicht auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Diese Blumen sind für dich.",
+        "prompt": "Diese Blumen sind ___ dich.",
+        "answer": "für",
+        "options": [
+          "für",
+          "unter",
+          "entlang",
+          "bis auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 36,
+    "preposition": "zuungunsten",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Gericht hat zuungunsten des Klägers entschieden.",
+        "prompt": "Das Gericht hat ___ des Klägers entschieden.",
+        "answer": "zuungunsten",
+        "options": [
+          "nördlich",
+          "unterhalb",
+          "anlässlich",
+          "zuungunsten"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Das Gericht entschied zuungunsten des Beklagten.",
+        "prompt": "Das Gericht entschied ___ des Beklagten.",
+        "answer": "zuungunsten",
+        "options": [
+          "trotz",
+          "zulasten",
+          "seitlich",
+          "zuungunsten"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 37,
+    "preposition": "gegen",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Gegen alle Erwartungen gewannen die Außenseiter.",
+        "prompt": "___ alle Erwartungen gewannen die Außenseiter.",
+        "answer": "Gegen",
+        "options": [
+          "durch",
+          "Gegen",
+          "in Bezug auf",
+          "für"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Gegen die Vorschrift verstoßen darf niemand.",
+        "prompt": "___ die Vorschrift verstoßen darf niemand.",
+        "answer": "Gegen",
+        "options": [
+          "bis auf",
+          "Gegen",
+          "um",
+          "an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 38,
+    "preposition": "gegenüber",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Sie erwähnte gegenüber der Presse, dass sie ihre Karriere beenden wollte.",
+        "prompt": "Sie erwähnte ___ der Presse, dass sie ihre Karriere beenden wollte.",
+        "answer": "gegenüber",
+        "options": [
+          "laut",
+          "hinter",
+          "gegenüber",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Gegenüber den Gästen zeigte sich der Gastgeber sehr freundlich.",
+        "prompt": "___ den Gästen zeigte sich der Gastgeber sehr freundlich.",
+        "answer": "Gegenüber",
+        "options": [
+          "außer",
+          "laut",
+          "Gegenüber",
+          "unter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 39,
+    "preposition": "in",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Sie können diesen Pullover auch in einer anderen Farbe anprobieren.",
+        "prompt": "Sie können diesen Pullover auch ___ einer anderen Farbe anprobieren.",
+        "answer": "in",
+        "options": [
+          "außer",
+          "ab",
+          "in",
+          "samt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Das Hemd ist auch in einer anderen Größe erhältlich.",
+        "prompt": "Das Hemd ist auch ___ einer anderen Größe erhältlich.",
+        "answer": "in",
+        "options": [
+          "entsprechend",
+          "seit",
+          "in",
+          "von … an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 40,
+    "preposition": "inklusive",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Alle Preise sind inklusive der gesetzlichen Mehrwertsteuer.",
+        "prompt": "Alle Preise sind ___ der gesetzlichen Mehrwertsteuer.",
+        "answer": "inklusive",
+        "options": [
+          "inklusive",
+          "außerhalb",
+          "anhand",
+          "statt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Inklusive der Bedienungsanleitung wiegt das Gerät zwei Kilogramm.",
+        "prompt": "___ der Bedienungsanleitung wiegt das Gerät zwei Kilogramm.",
+        "answer": "Inklusive",
+        "options": [
+          "Inklusive",
+          "oberhalb",
+          "mithilfe",
+          "jenseits"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 41,
+    "preposition": "zulasten",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Werden Reparaturkosten zulasten des Vermieters berechnet?",
+        "prompt": "Werden Reparaturkosten ___ des Vermieters berechnet?",
+        "answer": "zulasten",
+        "options": [
+          "zulasten",
+          "unweit",
+          "seitlich",
+          "längs"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Reparatur erfolgt zulasten des Verkäufers.",
+        "prompt": "Die Reparatur erfolgt ___ des Verkäufers.",
+        "answer": "zulasten",
+        "options": [
+          "zulasten",
+          "nördlich",
+          "jenseits",
+          "zuzüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 42,
+    "preposition": "unter",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unter großen Schmerzen fuhr sie ins Krankenhaus.",
+        "prompt": "___ großen Schmerzen fuhr sie ins Krankenhaus.",
+        "answer": "Unter",
+        "options": [
+          "hinter",
+          "zu",
+          "Unter",
+          "bis zu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unter großem Zeitdruck beendete das Team die Arbeit.",
+        "prompt": "___ großem Zeitdruck beendete das Team die Arbeit.",
+        "answer": "Unter",
+        "options": [
+          "nahe",
+          "getreu",
+          "Unter",
+          "zuwider"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 43,
+    "preposition": "zugunsten",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Im Zweifelsfall soll man zugunsten des Angeklagten entscheiden.",
+        "prompt": "Im Zweifelsfall soll man ___ des Angeklagten entscheiden.",
+        "answer": "zugunsten",
+        "options": [
+          "zugunsten",
+          "südlich",
+          "zuzüglich",
+          "innerhalb"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Richterin entschied zugunsten des Angeklagten.",
+        "prompt": "Die Richterin entschied ___ des Angeklagten.",
+        "answer": "zugunsten",
+        "options": [
+          "zugunsten",
+          "abzüglich",
+          "ausschließlich",
+          "inklusive"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 44,
+    "preposition": "mithilfe",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Mithilfe unserer Freunde schafften wir den Umzug an einem Tag.",
+        "prompt": "___ unserer Freunde schafften wir den Umzug an einem Tag.",
+        "answer": "Mithilfe",
+        "options": [
+          "binnen",
+          "nördlich",
+          "inklusive",
+          "Mithilfe"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mithilfe eines Wörterbuchs übersetzte sie den Text.",
+        "prompt": "___ eines Wörterbuchs übersetzte sie den Text.",
+        "answer": "Mithilfe",
+        "options": [
+          "betreffs",
+          "südlich",
+          "binnen",
+          "Mithilfe"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 45,
+    "preposition": "mitsamt",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir fahren mitsamt der ganzen Familie in den Urlaub.",
+        "prompt": "Wir fahren ___ der ganzen Familie in den Urlaub.",
+        "answer": "mitsamt",
+        "options": [
+          "bei",
+          "in",
+          "mitsamt",
+          "getreu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mitsamt dem Gepäck stieg die Familie in den Zug.",
+        "prompt": "___ dem Gepäck stieg die Familie in den Zug.",
+        "answer": "Mitsamt",
+        "options": [
+          "getreu",
+          "zwischen",
+          "Mitsamt",
+          "aus"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 46,
+    "preposition": "mittels",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Mittels eines Mikroskops konnten wir die feinen Zellstrukturen erkennen.",
+        "prompt": "___ eines Mikroskops konnten wir die feinen Zellstrukturen erkennen.",
+        "answer": "Mittels",
+        "options": [
+          "halber",
+          "Mittels",
+          "aufgrund",
+          "unbeschadet"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mittels einer Lupe untersuchte der Arzt die Probe.",
+        "prompt": "___ einer Lupe untersuchte der Arzt die Probe.",
+        "answer": "Mittels",
+        "options": [
+          "kraft",
+          "Mittels",
+          "oberhalb",
+          "unbeschadet"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 47,
+    "preposition": "ohne",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ihr müsst leider ohne mich zur Party gehen.",
+        "prompt": "Ihr müsst leider ___ mich zur Party gehen.",
+        "answer": "ohne",
+        "options": [
+          "gegen",
+          "ohne",
+          "vor",
+          "in"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Ohne einen gültigen Fahrschein darfst du nicht mitfahren.",
+        "prompt": "___ einen gültigen Fahrschein darfst du nicht mitfahren.",
+        "answer": "Ohne",
+        "options": [
+          "neben",
+          "Ohne",
+          "in Bezug auf",
+          "über"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 48,
+    "preposition": "samt",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Samt der Nebenkosten zahlen wir 600 Euro Miete im Monat.",
+        "prompt": "___ der Nebenkosten zahlen wir 600 Euro Miete im Monat.",
+        "answer": "Samt",
+        "options": [
+          "an",
+          "Samt",
+          "bis zu",
+          "neben"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Samt dem Inhalt wurde der Karton geliefert.",
+        "prompt": "___ dem Inhalt wurde der Karton geliefert.",
+        "answer": "Samt",
+        "options": [
+          "auf",
+          "Samt",
+          "an",
+          "vor"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 49,
+    "preposition": "zu",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich habe das Auto zu einem guten Preis bekommen.",
+        "prompt": "Ich habe das Auto ___ einem guten Preis bekommen.",
+        "answer": "zu",
+        "options": [
+          "zu",
+          "mitsamt",
+          "seit",
+          "entgegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zu einem günstigen Preis fand sie eine Wohnung.",
+        "prompt": "___ einem günstigen Preis fand sie eine Wohnung.",
+        "answer": "Zu",
+        "options": [
+          "Zu",
+          "nahe",
+          "unter",
+          "entsprechend"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 50,
+    "preposition": "statt",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Statt des bestellten Tees servierte man ihr einen Kaffee.",
+        "prompt": "___ des bestellten Tees servierte man ihr einen Kaffee.",
+        "answer": "Statt",
+        "options": [
+          "exklusive",
+          "Statt",
+          "anhand",
+          "seitlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Statt des Kaffees bestellte er einen Tee.",
+        "prompt": "___ des Kaffees bestellte er einen Tee.",
+        "answer": "Statt",
+        "options": [
+          "unweit",
+          "Statt",
+          "dank",
+          "bezüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 51,
+    "preposition": "unter",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Vertrag wurde nur unter Vorbehalt unterschrieben, einige Details müssen noch geändert werden.",
+        "prompt": "Der Vertrag wurde nur ___ Vorbehalt unterschrieben, einige Details müssen noch geändert werden.",
+        "answer": "unter",
+        "options": [
+          "samt",
+          "von … an",
+          "unter",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unter bestimmten Bedingungen kann der Vertrag verlängert werden.",
+        "prompt": "___ bestimmten Bedingungen kann der Vertrag verlängert werden.",
+        "answer": "Unter",
+        "options": [
+          "mit",
+          "bei",
+          "Unter",
+          "von"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 52,
+    "preposition": "um",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Eintritt kostet um die 10 Euro.",
+        "prompt": "Der Eintritt kostet ___ die 10 Euro.",
+        "answer": "um",
+        "options": [
+          "über",
+          "auf",
+          "entlang",
+          "um"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Renovierung kostet um die 5.000 Euro.",
+        "prompt": "Die Renovierung kostet ___ die 5.000 Euro.",
+        "answer": "um",
+        "options": [
+          "über",
+          "ohne",
+          "für",
+          "um"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 53,
+    "preposition": "zuliebe",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Seiner Frau zuliebe ist er in die Großstadt gezogen.",
+        "prompt": "Seiner Frau ___ ist er in die Großstadt gezogen.",
+        "answer": "zuliebe",
+        "options": [
+          "von",
+          "zuliebe",
+          "zuwider",
+          "gegenüber"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Seiner Tochter zuliebe blieb er zu Hause.",
+        "prompt": "Seiner Tochter ___ blieb er zu Hause.",
+        "answer": "zuliebe",
+        "options": [
+          "auf",
+          "zuliebe",
+          "aus",
+          "an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 54,
+    "preposition": "zwischen",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Du darfst das Geheimnis niemandem verraten – es bleibt zwischen dir und mir.",
+        "prompt": "Du darfst das Geheimnis niemandem verraten – es bleibt ___ dir und mir.",
+        "answer": "zwischen",
+        "options": [
+          "neben",
+          "zwischen",
+          "aus",
+          "seit"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zwischen den beiden Freunden blieb das Geheimnis.",
+        "prompt": "___ den beiden Freunden blieb das Geheimnis.",
+        "answer": "Zwischen",
+        "options": [
+          "gemäß",
+          "Zwischen",
+          "zuliebe",
+          "außer"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 55,
+    "preposition": "mit",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir sind mit dem Auto gekommen.",
+        "prompt": "Wir sind ___ dem Auto gekommen.",
+        "answer": "mit",
+        "options": [
+          "gemäß",
+          "zufolge",
+          "hinter",
+          "mit"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mit dem Fahrrad fahren wir zur Schule.",
+        "prompt": "___ dem Fahrrad fahren wir zur Schule.",
+        "answer": "Mit",
+        "options": [
+          "seit",
+          "bis zu",
+          "zwischen",
+          "Mit"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 56,
+    "preposition": "an",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Sie ist an die 30 Jahre alt.",
+        "prompt": "Sie ist ___ die 30 Jahre alt.",
+        "answer": "an",
+        "options": [
+          "neben",
+          "an",
+          "unter",
+          "vor"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Sie ist an die 25 Jahre alt.",
+        "prompt": "Sie ist ___ die 25 Jahre alt.",
+        "answer": "an",
+        "options": [
+          "in",
+          "an",
+          "in Bezug auf",
+          "neben"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 57,
+    "preposition": "anhand",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Täter konnte anhand der Spuren am Tatort überführt werden.",
+        "prompt": "Der Täter konnte ___ der Spuren am Tatort überführt werden.",
+        "answer": "anhand",
+        "options": [
+          "zugunsten",
+          "statt",
+          "innerhalb",
+          "anhand"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Anhand der Unterlagen überprüfte er die Angaben.",
+        "prompt": "___ der Unterlagen überprüfte er die Angaben.",
+        "answer": "Anhand",
+        "options": [
+          "anlässlich",
+          "wegen",
+          "zuungunsten",
+          "Anhand"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 58,
+    "preposition": "bei",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unser Großvater ist bei bester Gesundheit.",
+        "prompt": "Unser Großvater ist ___ bester Gesundheit.",
+        "answer": "bei",
+        "options": [
+          "seit",
+          "bei",
+          "hinter",
+          "zuliebe"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bei bester Laune tanzten alle bis spät in die Nacht.",
+        "prompt": "___ bester Laune tanzten alle bis spät in die Nacht.",
+        "answer": "Bei",
+        "options": [
+          "von … aus",
+          "Bei",
+          "laut",
+          "über"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 59,
+    "preposition": "aus",
+    "prepositionType": "modal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Bluse ist aus Seide.",
+        "prompt": "Die Bluse ist ___ Seide.",
+        "answer": "aus",
+        "options": [
+          "hinter",
+          "ab",
+          "aus",
+          "laut"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Tisch ist aus massivem Holz gefertigt.",
+        "prompt": "Der Tisch ist ___ massivem Holz gefertigt.",
+        "answer": "aus",
+        "options": [
+          "zu",
+          "zuliebe",
+          "aus",
+          "unter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 60,
+    "preposition": "ausschließlich",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Veranstalter zahlt die Unterkunft ausschließlich der Verpflegung.",
+        "prompt": "Der Veranstalter zahlt die Unterkunft ___ der Verpflegung.",
+        "answer": "ausschließlich",
+        "options": [
+          "westlich",
+          "anlässlich",
+          "fern",
+          "ausschließlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Buchung kostet 80 Euro, ausschließlich des Frühstücks.",
+        "prompt": "Die Buchung kostet 80 Euro, ___ des Frühstücks.",
+        "answer": "ausschließlich",
+        "options": [
+          "vonseiten",
+          "statt",
+          "fern",
+          "ausschließlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 61,
+    "preposition": "abzüglich",
+    "prepositionType": "modal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Nettobetrag ergibt sich aus der Gesamtsumme abzüglich der Steuern.",
+        "prompt": "Der Nettobetrag ergibt sich aus der Gesamtsumme ___ der Steuern.",
+        "answer": "abzüglich",
+        "options": [
+          "abzüglich",
+          "binnen",
+          "statt",
+          "ungeachtet"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Abzüglich der Gebühren bleiben 90 Euro übrig.",
+        "prompt": "___ der Gebühren bleiben 90 Euro übrig.",
+        "answer": "Abzüglich",
+        "options": [
+          "Abzüglich",
+          "zugunsten",
+          "abseits",
+          "anlässlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 62,
+    "preposition": "auf",
+    "prepositionType": "modal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Kannst du das auch auf eine freundliche Art sagen?",
+        "prompt": "Kannst du das auch ___ eine freundliche Art sagen?",
+        "answer": "auf",
+        "options": [
+          "auf",
+          "wider",
+          "neben",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Auf freundliche Weise erklärte die Lehrerin die Aufgabe.",
+        "prompt": "___ freundliche Weise erklärte die Lehrerin die Aufgabe.",
+        "answer": "Auf",
+        "options": [
+          "Auf",
+          "über",
+          "für",
+          "um"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 63,
+    "preposition": "hinter",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Er steht hinter dem Stuhl.",
+        "prompt": "Er steht ___ dem Stuhl.",
+        "answer": "hinter",
+        "options": [
+          "hinter",
+          "seit",
+          "aus",
+          "von … aus"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Das Fahrrad steht hinter dem Schuppen.",
+        "prompt": "Das Fahrrad steht ___ dem Schuppen.",
+        "answer": "hinter",
+        "options": [
+          "hinter",
+          "neben",
+          "auf",
+          "von … an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 64,
+    "preposition": "an",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Gäste sitzen am Tisch.",
+        "prompt": "Die Gäste sitzen ___ Tisch.",
+        "answer": "am",
+        "options": [
+          "am",
+          "ab",
+          "laut",
+          "aus"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Am Fenster sitzen zwei Kinder.",
+        "prompt": "___ Fenster sitzen zwei Kinder.",
+        "answer": "Am",
+        "options": [
+          "Am",
+          "entsprechend",
+          "zuliebe",
+          "zufolge"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 65,
+    "preposition": "von … aus",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Von meiner Wohnung aus sind es nur 2 Minuten bis zum Bahnhof.",
+        "prompt": "___ meiner Wohnung aus sind es nur 2 Minuten bis zum Bahnhof.",
+        "answer": "Von",
+        "options": [
+          "unter",
+          "hinter",
+          "entgegen",
+          "Von"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Von unserem Haus aus sieht man den Fluss.",
+        "prompt": "___ unserem Haus aus sieht man den Fluss.",
+        "answer": "Von",
+        "options": [
+          "auf",
+          "an",
+          "in",
+          "Von"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 66,
+    "preposition": "links",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Links des Rheins gibt es malerische Weinberge.",
+        "prompt": "___ des Rheins gibt es malerische Weinberge.",
+        "answer": "Links",
+        "options": [
+          "ausschließlich",
+          "um … willen",
+          "Links",
+          "während"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Links des Eingangs steht ein kleiner Tisch.",
+        "prompt": "___ des Eingangs steht ein kleiner Tisch.",
+        "answer": "Links",
+        "options": [
+          "diesseits",
+          "östlich",
+          "Links",
+          "westlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 67,
+    "preposition": "längs",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Längs der Straße verläuft ein Radweg.",
+        "prompt": "___ der Straße verläuft ein Radweg.",
+        "answer": "Längs",
+        "options": [
+          "Längs",
+          "seitlich",
+          "zuzüglich",
+          "ungeachtet"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Längs des Kanals verläuft ein schöner Radweg.",
+        "prompt": "___ des Kanals verläuft ein schöner Radweg.",
+        "answer": "Längs",
+        "options": [
+          "Längs",
+          "aufseiten",
+          "diesseits",
+          "inklusive"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 68,
+    "preposition": "jenseits",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Grenze zu Österreich liegt jenseits des Gipfels.",
+        "prompt": "Grenze zu Österreich liegt ___ des Gipfels.",
+        "answer": "jenseits",
+        "options": [
+          "jenseits",
+          "exklusive",
+          "unweit",
+          "seitens"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Jenseits des Waldes liegt ein kleines Dorf.",
+        "prompt": "___ des Waldes liegt ein kleines Dorf.",
+        "answer": "Jenseits",
+        "options": [
+          "Jenseits",
+          "unterhalb",
+          "zwecks",
+          "infolge"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 69,
+    "preposition": "weitab",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Sie wohnen weitab der nächsten Stadt.",
+        "prompt": "Sie wohnen ___ der nächsten Stadt.",
+        "answer": "weitab",
+        "options": [
+          "nördlich",
+          "binnen",
+          "mangels",
+          "weitab"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Weitab der Küste ist das Wasser besonders ruhig.",
+        "prompt": "___ der Küste ist das Wasser besonders ruhig.",
+        "answer": "Weitab",
+        "options": [
+          "kraft",
+          "zuzüglich",
+          "links",
+          "Weitab"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 70,
+    "preposition": "innerhalb",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Innerhalb der Stadt gibt es viele Parks und Seen.",
+        "prompt": "___ der Stadt gibt es viele Parks und Seen.",
+        "answer": "Innerhalb",
+        "options": [
+          "westlich",
+          "mittels",
+          "Innerhalb",
+          "mangels"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Innerhalb des Gebäudes darf nicht fotografiert werden.",
+        "prompt": "___ des Gebäudes darf nicht fotografiert werden.",
+        "answer": "Innerhalb",
+        "options": [
+          "trotz",
+          "mangels",
+          "Innerhalb",
+          "exklusive"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 71,
+    "preposition": "um … herum",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Am Abend sitzen alle ums Feuer herum und erzählen sich Geschichten.",
+        "prompt": "Am Abend sitzen alle ___ Feuer herum und erzählen sich Geschichten.",
+        "answer": "ums",
+        "options": [
+          "hinter",
+          "vor",
+          "gegen",
+          "ums"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Kinder liefen um den Brunnen herum.",
+        "prompt": "Die Kinder liefen ___ den Brunnen herum.",
+        "answer": "um",
+        "options": [
+          "hinter",
+          "ohne",
+          "durch",
+          "um"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 72,
+    "preposition": "westlich",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Frankreich liegt westlich von Deutschland.",
+        "prompt": "Frankreich liegt ___ von Deutschland.",
+        "answer": "westlich",
+        "options": [
+          "hinsichtlich",
+          "oberhalb",
+          "westlich",
+          "mangels"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Westlich des Dorfes beginnt ein großes Waldgebiet.",
+        "prompt": "___ des Dorfes beginnt ein großes Waldgebiet.",
+        "answer": "Westlich",
+        "options": [
+          "innerhalb",
+          "abzüglich",
+          "Westlich",
+          "zulasten"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 73,
+    "preposition": "vor",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Vor dem Haus blühen Blumen.",
+        "prompt": "___ dem Haus blühen Blumen.",
+        "answer": "Vor",
+        "options": [
+          "auf",
+          "hinter",
+          "Vor",
+          "laut"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Vor dem Bahnhof wartet ein Taxi.",
+        "prompt": "___ dem Bahnhof wartet ein Taxi.",
+        "answer": "Vor",
+        "options": [
+          "gegenüber",
+          "von … an",
+          "Vor",
+          "gemäß"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 74,
+    "preposition": "in",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Seid ihr noch in der Schule oder schon auf dem Heimweg?",
+        "prompt": "Seid ihr noch ___ der Schule oder schon auf dem Heimweg?",
+        "answer": "in",
+        "options": [
+          "laut",
+          "samt",
+          "in",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Kinder sind noch in der Schule.",
+        "prompt": "Die Kinder sind noch ___ der Schule.",
+        "answer": "in",
+        "options": [
+          "hinter",
+          "nahe",
+          "in",
+          "aus"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 75,
+    "preposition": "in",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Gehen wir heute Abend ins Kino?",
+        "prompt": "Gehen wir heute Abend ___ Kino?",
+        "answer": "ins",
+        "options": [
+          "ins",
+          "bis",
+          "an",
+          "um … herum"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Am Abend gehen wir ins Theater.",
+        "prompt": "Am Abend gehen wir ___ Theater.",
+        "answer": "ins",
+        "options": [
+          "ins",
+          "um … herum",
+          "ohne",
+          "vor"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 76,
+    "preposition": "hinter",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Er stellt sich hinter den Stuhl.",
+        "prompt": "Er stellt sich ___ den Stuhl.",
+        "answer": "hinter",
+        "options": [
+          "an",
+          "hinter",
+          "um … herum",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Stell den Stuhl hinter den Schreibtisch.",
+        "prompt": "Stell den Stuhl ___ den Schreibtisch.",
+        "answer": "hinter",
+        "options": [
+          "neben",
+          "hinter",
+          "für",
+          "ohne"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 77,
+    "preposition": "aus",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir kommen gerade aus dem Supermarkt.",
+        "prompt": "Wir kommen gerade ___ dem Supermarkt.",
+        "answer": "aus",
+        "options": [
+          "zu",
+          "über",
+          "aus",
+          "zuliebe"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Sie kommt gerade aus dem Büro.",
+        "prompt": "Sie kommt gerade ___ dem Büro.",
+        "answer": "aus",
+        "options": [
+          "von … aus",
+          "von",
+          "aus",
+          "entgegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 78,
+    "preposition": "östlich",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Polen liegt östlich der Oder.",
+        "prompt": "Polen liegt ___ der Oder.",
+        "answer": "östlich",
+        "options": [
+          "kraft",
+          "ungeachtet",
+          "östlich",
+          "anlässlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Östlich der Stadt liegt ein großer See.",
+        "prompt": "___ der Stadt liegt ein großer See.",
+        "answer": "Östlich",
+        "options": [
+          "während",
+          "einschließlich",
+          "Östlich",
+          "angesichts"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 79,
+    "preposition": "von",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich komme 17 Uhr von der Arbeit nach Hause.",
+        "prompt": "Ich komme 17 Uhr ___ der Arbeit nach Hause.",
+        "answer": "von",
+        "options": [
+          "auf",
+          "zufolge",
+          "entsprechend",
+          "von"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Um 17 Uhr komme ich von der Arbeit nach Hause.",
+        "prompt": "Um 17 Uhr komme ich ___ der Arbeit nach Hause.",
+        "answer": "von",
+        "options": [
+          "mit",
+          "gegenüber",
+          "bis zu",
+          "von"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 80,
+    "preposition": "nach",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der deutsche Buchstabe ß (Eszett) steht im Alphabet nach dem s.",
+        "prompt": "Der deutsche Buchstabe ß (Eszett) steht im Alphabet ___ dem s.",
+        "answer": "nach",
+        "options": [
+          "neben",
+          "an",
+          "nach",
+          "laut"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Nach dem Buchstaben A kommt im Alphabet B.",
+        "prompt": "___ dem Buchstaben A kommt im Alphabet B.",
+        "answer": "Nach",
+        "options": [
+          "entgegen",
+          "neben",
+          "Nach",
+          "bis zu"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 81,
+    "preposition": "auf",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Vogel sitzt auf dem Dach.",
+        "prompt": "Der Vogel sitzt ___ dem Dach.",
+        "answer": "auf",
+        "options": [
+          "mitsamt",
+          "entsprechend",
+          "aus",
+          "auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Auf dem Balkon wachsen Tomaten.",
+        "prompt": "___ dem Balkon wachsen Tomaten.",
+        "answer": "Auf",
+        "options": [
+          "mit",
+          "von",
+          "mitsamt",
+          "Auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 82,
+    "preposition": "über",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Über der Straße ist eine Brücke.",
+        "prompt": "___ der Straße ist eine Brücke.",
+        "answer": "Über",
+        "options": [
+          "nach",
+          "neben",
+          "Über",
+          "getreu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Über dem Fluss kreisen zwei Vögel.",
+        "prompt": "___ dem Fluss kreisen zwei Vögel.",
+        "answer": "Über",
+        "options": [
+          "von",
+          "zufolge",
+          "Über",
+          "samt"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 83,
+    "preposition": "über",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir müssen über die Straße gehen.",
+        "prompt": "Wir müssen ___ die Straße gehen.",
+        "answer": "über",
+        "options": [
+          "neben",
+          "in Hinsicht auf",
+          "bis auf",
+          "über"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Wanderung führt über den Berg.",
+        "prompt": "Die Wanderung führt ___ den Berg.",
+        "answer": "über",
+        "options": [
+          "ohne",
+          "um",
+          "auf",
+          "über"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 84,
+    "preposition": "südlich",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir wohnen südlich des Flusses.",
+        "prompt": "Wir wohnen ___ des Flusses.",
+        "answer": "südlich",
+        "options": [
+          "abseits",
+          "oberhalb",
+          "südlich",
+          "anhand"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Südlich des Dorfes beginnt ein Naturschutzgebiet.",
+        "prompt": "___ des Dorfes beginnt ein Naturschutzgebiet.",
+        "answer": "Südlich",
+        "options": [
+          "zugunsten",
+          "zuungunsten",
+          "Südlich",
+          "inklusive"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 85,
+    "preposition": "unter",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Als es anfing zu regnen, rannten wir schnell unter die nächste Brücke.",
+        "prompt": "Als es anfing zu regnen, rannten wir schnell ___ die nächste Brücke.",
+        "answer": "unter",
+        "options": [
+          "entlang",
+          "vor",
+          "bis auf",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bei Regen stellen wir uns unter die Brücke.",
+        "prompt": "Bei Regen stellen wir uns ___ die Brücke.",
+        "answer": "unter",
+        "options": [
+          "ohne",
+          "bis",
+          "über",
+          "unter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 86,
+    "preposition": "seitlich",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Seitlich des Wegs wachsen wilde Blumen.",
+        "prompt": "___ des Wegs wachsen wilde Blumen.",
+        "answer": "Seitlich",
+        "options": [
+          "Seitlich",
+          "mittels",
+          "vonseiten",
+          "mithilfe"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Seitlich des Weges stehen alte Bäume.",
+        "prompt": "___ des Weges stehen alte Bäume.",
+        "answer": "Seitlich",
+        "options": [
+          "Seitlich",
+          "halber",
+          "entlang",
+          "angesichts"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 87,
+    "preposition": "unter",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir stehen unter der Brücke und warten, dass der Regen aufhört.",
+        "prompt": "Wir stehen ___ der Brücke und warten, dass der Regen aufhört.",
+        "answer": "unter",
+        "options": [
+          "neben",
+          "zufolge",
+          "zwischen",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unter der Treppe steht ein alter Schrank.",
+        "prompt": "___ der Treppe steht ein alter Schrank.",
+        "answer": "Unter",
+        "options": [
+          "über",
+          "hinter",
+          "zwischen",
+          "Unter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 88,
+    "preposition": "auf",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Vogel fliegt auf das Dach.",
+        "prompt": "Der Vogel fliegt ___ das Dach.",
+        "answer": "auf",
+        "options": [
+          "bis auf",
+          "unter",
+          "hinter",
+          "auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Leg das Buch auf den Tisch.",
+        "prompt": "Leg das Buch ___ den Tisch.",
+        "answer": "auf",
+        "options": [
+          "wider",
+          "durch",
+          "entlang",
+          "auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 89,
+    "preposition": "rechts",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Rechts des Hauses steht ein alter Baum.",
+        "prompt": "___ des Hauses steht ein alter Baum.",
+        "answer": "Rechts",
+        "options": [
+          "zeit",
+          "Rechts",
+          "inklusive",
+          "seitens"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Rechts des Tores befindet sich ein Parkplatz.",
+        "prompt": "___ des Tores befindet sich ein Parkplatz.",
+        "answer": "Rechts",
+        "options": [
+          "längs",
+          "Rechts",
+          "weitab",
+          "oberhalb"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 90,
+    "preposition": "beiderseits",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Beiderseits der Straße stehen Schatten spendende Bäume.",
+        "prompt": "___ der Straße stehen Schatten spendende Bäume.",
+        "answer": "Beiderseits",
+        "options": [
+          "betreffs",
+          "Beiderseits",
+          "ungeachtet",
+          "seitlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Beiderseits des Flusses stehen hohe Bäume.",
+        "prompt": "___ des Flusses stehen hohe Bäume.",
+        "answer": "Beiderseits",
+        "options": [
+          "wegen",
+          "Beiderseits",
+          "jenseits",
+          "südlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 91,
+    "preposition": "oberhalb",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Oberhalb des Tals thront eine alte Burg.",
+        "prompt": "___ des Tals thront eine alte Burg.",
+        "answer": "Oberhalb",
+        "options": [
+          "binnen",
+          "angesichts",
+          "vonseiten",
+          "Oberhalb"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Oberhalb des Dorfes thront eine alte Burg.",
+        "prompt": "___ des Dorfes thront eine alte Burg.",
+        "answer": "Oberhalb",
+        "options": [
+          "dank",
+          "unbeschadet",
+          "anhand",
+          "Oberhalb"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 92,
+    "preposition": "nördlich",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Nördlich der Stadt gibt es einen schönen Wald.",
+        "prompt": "___ der Stadt gibt es einen schönen Wald.",
+        "answer": "Nördlich",
+        "options": [
+          "dank",
+          "abzüglich",
+          "oberhalb",
+          "Nördlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Nördlich der Küste liegt eine kleine Insel.",
+        "prompt": "___ der Küste liegt eine kleine Insel.",
+        "answer": "Nördlich",
+        "options": [
+          "zugunsten",
+          "weitab",
+          "anhand",
+          "Nördlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 93,
+    "preposition": "neben",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Er sitzt neben seinem Freund.",
+        "prompt": "Er sitzt ___ seinem Freund.",
+        "answer": "neben",
+        "options": [
+          "neben",
+          "getreu",
+          "gegenüber",
+          "samt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Neben dem Eingang steht eine Bank.",
+        "prompt": "___ dem Eingang steht eine Bank.",
+        "answer": "Neben",
+        "options": [
+          "Neben",
+          "bei",
+          "mit",
+          "zuliebe"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 94,
+    "preposition": "unterhalb",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unterhalb des Berges ist ein schöner See.",
+        "prompt": "___ des Berges ist ein schöner See.",
+        "answer": "Unterhalb",
+        "options": [
+          "jenseits",
+          "Unterhalb",
+          "oberhalb",
+          "einschließlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unterhalb des Gipfels liegt eine Berghütte.",
+        "prompt": "___ des Gipfels liegt eine Berghütte.",
+        "answer": "Unterhalb",
+        "options": [
+          "ungeachtet",
+          "Unterhalb",
+          "statt",
+          "anlässlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 95,
+    "preposition": "neben",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Er setzt sich neben seinen Freund.",
+        "prompt": "Er setzt sich ___ seinen Freund.",
+        "answer": "neben",
+        "options": [
+          "für",
+          "um",
+          "an",
+          "neben"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Stell die Vase neben das Fenster.",
+        "prompt": "Stell die Vase ___ das Fenster.",
+        "answer": "neben",
+        "options": [
+          "bis auf",
+          "wider",
+          "vor",
+          "neben"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 96,
+    "preposition": "nahe",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Nahe der Grenze gibt es einen neuen Kontrollpunkt.",
+        "prompt": "___ der Grenze gibt es einen neuen Kontrollpunkt.",
+        "answer": "Nahe",
+        "options": [
+          "seit",
+          "aus",
+          "Nahe",
+          "auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Nahe dem Bahnhof gibt es ein kleines Café.",
+        "prompt": "___ dem Bahnhof gibt es ein kleines Café.",
+        "answer": "Nahe",
+        "options": [
+          "entgegen",
+          "seit",
+          "Nahe",
+          "aus"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 97,
+    "preposition": "unweit",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unweit des Dorfes befindet sich ein Gestüt.",
+        "prompt": "___ des Dorfes befindet sich ein Gestüt.",
+        "answer": "Unweit",
+        "options": [
+          "zulasten",
+          "zugunsten",
+          "Unweit",
+          "unbeschadet"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unweit des Strandes befindet sich ein Leuchtturm.",
+        "prompt": "___ des Strandes befindet sich ein Leuchtturm.",
+        "answer": "Unweit",
+        "options": [
+          "links",
+          "unterhalb",
+          "Unweit",
+          "zuungunsten"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 98,
+    "preposition": "gegenüber",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Restaurant ist gegenüber dem Kaufhaus.",
+        "prompt": "Das Restaurant ist ___ dem Kaufhaus.",
+        "answer": "gegenüber",
+        "options": [
+          "auf",
+          "nahe",
+          "gegenüber",
+          "an"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Gegenüber dem Hotel liegt der Bahnhof.",
+        "prompt": "___ dem Hotel liegt der Bahnhof.",
+        "answer": "Gegenüber",
+        "options": [
+          "vor",
+          "zu",
+          "Gegenüber",
+          "zufolge"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 99,
+    "preposition": "gegen",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich bin gestern gegen eine Glastür gelaufen.",
+        "prompt": "Ich bin gestern ___ eine Glastür gelaufen.",
+        "answer": "gegen",
+        "options": [
+          "an",
+          "über",
+          "auf",
+          "gegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Er stieß mit dem Knie gegen die Tischkante.",
+        "prompt": "Er stieß mit dem Knie ___ die Tischkante.",
+        "answer": "gegen",
+        "options": [
+          "in Hinsicht auf",
+          "zwischen",
+          "um … herum",
+          "gegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 100,
+    "preposition": "vor",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir pflanzen Blumen vor das Haus.",
+        "prompt": "Wir pflanzen Blumen ___ das Haus.",
+        "answer": "vor",
+        "options": [
+          "entlang",
+          "vor",
+          "in Hinsicht auf",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir stellen die Fahrräder vor das Haus.",
+        "prompt": "Wir stellen die Fahrräder ___ das Haus.",
+        "answer": "vor",
+        "options": [
+          "in Hinsicht auf",
+          "vor",
+          "durch",
+          "entlang"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 101,
+    "preposition": "außerhalb",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir wohnen etwas außerhalb der Stadt.",
+        "prompt": "Wir wohnen etwas ___ der Stadt.",
+        "answer": "außerhalb",
+        "options": [
+          "abzüglich",
+          "außerhalb",
+          "statt",
+          "zulasten"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Außerhalb des Dorfes ist es nachts sehr ruhig.",
+        "prompt": "___ des Dorfes ist es nachts sehr ruhig.",
+        "answer": "Außerhalb",
+        "options": [
+          "mithilfe",
+          "Außerhalb",
+          "einschließlich",
+          "unterhalb"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 102,
+    "preposition": "zwischen",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Tisch steht zwischen zwei Stühlen.",
+        "prompt": "Der Tisch steht ___ zwei Stühlen.",
+        "answer": "zwischen",
+        "options": [
+          "über",
+          "zwischen",
+          "von",
+          "zu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zwischen den Regalen steht ein kleiner Tisch.",
+        "prompt": "___ den Regalen steht ein kleiner Tisch.",
+        "answer": "Zwischen",
+        "options": [
+          "über",
+          "Zwischen",
+          "seit",
+          "mit"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 103,
+    "preposition": "zwischen",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Lass uns den Tisch zwischen die zwei Stühle stellen.",
+        "prompt": "Lass uns den Tisch ___ die zwei Stühle stellen.",
+        "answer": "zwischen",
+        "options": [
+          "in Hinsicht auf",
+          "zwischen",
+          "durch",
+          "ohne"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Sie stellte den Sessel zwischen die beiden Sofas.",
+        "prompt": "Sie stellte den Sessel ___ die beiden Sofas.",
+        "answer": "zwischen",
+        "options": [
+          "in Bezug auf",
+          "zwischen",
+          "um",
+          "in Hinsicht auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 104,
+    "preposition": "bei",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Kinder übernachten heute bei den Großeltern.",
+        "prompt": "Die Kinder übernachten heute ___ den Großeltern.",
+        "answer": "bei",
+        "options": [
+          "bei",
+          "zwischen",
+          "gegenüber",
+          "zufolge"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bei ihren Freunden fühlt sie sich wohl.",
+        "prompt": "___ ihren Freunden fühlt sie sich wohl.",
+        "answer": "Bei",
+        "options": [
+          "Bei",
+          "auf",
+          "an",
+          "ab"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 105,
+    "preposition": "bis zu",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir joggen immer bis zum Fluss und wieder zurück.",
+        "prompt": "Wir joggen immer ___ Fluss und wieder zurück.",
+        "answer": "bis zum",
+        "options": [
+          "nahe",
+          "über",
+          "außer",
+          "bis zum"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Wanderweg führt bis zum Aussichtspunkt.",
+        "prompt": "Der Wanderweg führt ___ Aussichtspunkt.",
+        "answer": "bis zum",
+        "options": [
+          "außer",
+          "auf",
+          "ab",
+          "bis zum"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 106,
+    "preposition": "abseits",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir wohnen abseits der Hektik der Großstadt in einem kleinen Dorf.",
+        "prompt": "Wir wohnen ___ der Hektik der Großstadt in einem kleinen Dorf.",
+        "answer": "abseits",
+        "options": [
+          "um … willen",
+          "westlich",
+          "wegen",
+          "abseits"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Abseits der Hauptstraße ist das Dorf sehr ruhig.",
+        "prompt": "___ der Hauptstraße ist das Dorf sehr ruhig.",
+        "answer": "Abseits",
+        "options": [
+          "mithilfe",
+          "rechts",
+          "zeit",
+          "Abseits"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 107,
+    "preposition": "diesseits",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Diesseits der Neiße liegt die deutsche Stadt Görlitz, jenseits des Flusses liegt die polnische Stadt Zgorzelec.",
+        "prompt": "___ der Neiße liegt die deutsche Stadt Görlitz, jenseits des Flusses liegt die polnische Stadt Zgorzelec.",
+        "answer": "Diesseits",
+        "options": [
+          "wegen",
+          "abseits",
+          "aufseiten",
+          "Diesseits"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Diesseits des Flusses beginnt der Wanderweg.",
+        "prompt": "___ des Flusses beginnt der Wanderweg.",
+        "answer": "Diesseits",
+        "options": [
+          "angesichts",
+          "vonseiten",
+          "unweit",
+          "Diesseits"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 108,
+    "preposition": "durch",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Auf dem Weg zum Bahnhof gehe ich durch einen langen Tunnel.",
+        "prompt": "Auf dem Weg zum Bahnhof gehe ich ___ einen langen Tunnel.",
+        "answer": "durch",
+        "options": [
+          "auf",
+          "durch",
+          "in Hinsicht auf",
+          "an"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir spazieren durch einen schmalen Park.",
+        "prompt": "Wir spazieren ___ einen schmalen Park.",
+        "answer": "durch",
+        "options": [
+          "vor",
+          "durch",
+          "für",
+          "um … herum"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 109,
+    "preposition": "zu",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Dativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir fahren zu einem Freund.",
+        "prompt": "Wir fahren ___ einem Freund.",
+        "answer": "zu",
+        "options": [
+          "vor",
+          "von",
+          "zu",
+          "entgegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Am Samstag fahren wir zu unseren Freunden.",
+        "prompt": "Am Samstag fahren wir ___ unseren Freunden.",
+        "answer": "zu",
+        "options": [
+          "gemäß",
+          "seit",
+          "zu",
+          "entsprechend"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 110,
+    "preposition": "entlang",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Den Weg entlang gibt es mehrere Aussichtspunkte.",
+        "prompt": "Den Weg ___ gibt es mehrere Aussichtspunkte.",
+        "answer": "entlang",
+        "options": [
+          "in Bezug auf",
+          "bis",
+          "entlang",
+          "um … herum"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir gingen den Fluss entlang.",
+        "prompt": "Wir gingen den Fluss ___.",
+        "answer": "entlang",
+        "options": [
+          "um",
+          "zwischen",
+          "entlang",
+          "hinter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 111,
+    "preposition": "entlang",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Entlang des Weges gibt es mehrere Aussichtspunkte.",
+        "prompt": "___ des Weges gibt es mehrere Aussichtspunkte.",
+        "answer": "Entlang",
+        "options": [
+          "anhand",
+          "südlich",
+          "Entlang",
+          "betreffs"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Entlang des Kanals führt ein schmaler Pfad.",
+        "prompt": "___ des Kanals führt ein schmaler Pfad.",
+        "answer": "Entlang",
+        "options": [
+          "mittels",
+          "mangels",
+          "Entlang",
+          "trotz"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 112,
+    "preposition": "fern",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Fern der Heimat hatte ich oft Sehnsucht nach meiner Familie.",
+        "prompt": "___ der Heimat hatte ich oft Sehnsucht nach meiner Familie.",
+        "answer": "Fern",
+        "options": [
+          "infolge",
+          "hinsichtlich",
+          "Fern",
+          "längs"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Fern der Heimat vermisste er seine Familie.",
+        "prompt": "___ der Heimat vermisste er seine Familie.",
+        "answer": "Fern",
+        "options": [
+          "mittels",
+          "unweit",
+          "Fern",
+          "zuzüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 113,
+    "preposition": "an",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Die Gäste setzen sich an den Tisch.",
+        "prompt": "Die Gäste setzen sich ___ den Tisch.",
+        "answer": "an",
+        "options": [
+          "über",
+          "um … herum",
+          "in Bezug auf",
+          "an"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Die Besucher stellten sich an die Kasse.",
+        "prompt": "Die Besucher stellten sich ___ die Kasse.",
+        "answer": "an",
+        "options": [
+          "entlang",
+          "durch",
+          "bis",
+          "an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 114,
+    "preposition": "um",
+    "prepositionType": "lokal",
+    "grammaticalCase": "Akkusativ",
+    "level": "A1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir laufen um den See.",
+        "prompt": "Wir laufen ___ den See.",
+        "answer": "um",
+        "options": [
+          "an",
+          "in",
+          "hinter",
+          "um"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Radweg führt um den See.",
+        "prompt": "Der Radweg führt ___ den See.",
+        "answer": "um",
+        "options": [
+          "ohne",
+          "an",
+          "wider",
+          "um"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 115,
+    "preposition": "halber",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir fuhren der Umstände halber nicht in den Urlaub.",
+        "prompt": "Wir fuhren der Umstände ___ nicht in den Urlaub.",
+        "answer": "halber",
+        "options": [
+          "ungeachtet",
+          "westlich",
+          "halber",
+          "seitens"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Kürze halber fasse ich mich kurz.",
+        "prompt": "Der Kürze ___ fasse ich mich kurz.",
+        "answer": "halber",
+        "options": [
+          "angesichts",
+          "statt",
+          "halber",
+          "seitens"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 116,
+    "preposition": "ungeachtet",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ungeachtet seiner Qualifikationen wurde seine Bewerbung nicht berücksichtigt.",
+        "prompt": "___ seiner Qualifikationen wurde seine Bewerbung nicht berücksichtigt.",
+        "answer": "Ungeachtet",
+        "options": [
+          "zuungunsten",
+          "Ungeachtet",
+          "fern",
+          "zugunsten"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Ungeachtet der Warnungen setzte die Mannschaft die Reise fort.",
+        "prompt": "___ der Warnungen setzte die Mannschaft die Reise fort.",
+        "answer": "Ungeachtet",
+        "options": [
+          "unweit",
+          "Ungeachtet",
+          "binnen",
+          "zeit"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 117,
+    "preposition": "vor",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Publikum jubelte vor Begeisterung.",
+        "prompt": "Das Publikum jubelte ___ Begeisterung.",
+        "answer": "vor",
+        "options": [
+          "zuwider",
+          "getreu",
+          "vor",
+          "gemäß"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Vor Angst konnte das Kind kaum sprechen.",
+        "prompt": "___ Angst konnte das Kind kaum sprechen.",
+        "answer": "Vor",
+        "options": [
+          "mitsamt",
+          "gegenüber",
+          "Vor",
+          "entgegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 118,
+    "preposition": "vonseiten",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Es gab viel positives Feedback vonseiten der Teilnehmer.",
+        "prompt": "Es gab viel positives Feedback ___ der Teilnehmer.",
+        "answer": "vonseiten",
+        "options": [
+          "kraft",
+          "südlich",
+          "vonseiten",
+          "wegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Vonseiten der Leitung kam keine Antwort.",
+        "prompt": "___ der Leitung kam keine Antwort.",
+        "answer": "Vonseiten",
+        "options": [
+          "unterhalb",
+          "mangels",
+          "Vonseiten",
+          "kraft"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 119,
+    "preposition": "zu",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Zur Eröffnung des Geschäfts gab es für alle Kunden ein kleines Geschenk.",
+        "prompt": "___ Eröffnung des Geschäfts gab es für alle Kunden ein kleines Geschenk.",
+        "answer": "Zur",
+        "options": [
+          "entsprechend",
+          "Zur",
+          "mit",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zum Geburtstag erhielt sie viele Glückwünsche.",
+        "prompt": "___ Geburtstag erhielt sie viele Glückwünsche.",
+        "answer": "Zum",
+        "options": [
+          "unter",
+          "Zum",
+          "gegenüber",
+          "von"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 120,
+    "preposition": "von … aus",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Von mir aus können wir heute gern zuhause bleiben.",
+        "prompt": "___ mir aus können wir heute gern zuhause bleiben.",
+        "answer": "Von",
+        "options": [
+          "Von",
+          "bis zu",
+          "außer",
+          "unter"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Von meiner Seite aus spricht nichts dagegen.",
+        "prompt": "___ meiner Seite aus spricht nichts dagegen.",
+        "answer": "Von",
+        "options": [
+          "Von",
+          "mit",
+          "zwischen",
+          "neben"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 121,
+    "preposition": "zuliebe",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ihrer Arbeit zuliebe vernachlässigte sie ihren Freundeskreis.",
+        "prompt": "Ihrer Arbeit ___ vernachlässigte sie ihren Freundeskreis.",
+        "answer": "zuliebe",
+        "options": [
+          "über",
+          "unter",
+          "zuliebe",
+          "zuwider"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Der Familie zuliebe zog er zurück aufs Land.",
+        "prompt": "Der Familie ___ zog er zurück aufs Land.",
+        "answer": "zuliebe",
+        "options": [
+          "seit",
+          "gemäß",
+          "zuliebe",
+          "mitsamt"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 122,
+    "preposition": "mangels",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Mangels ausreichender Beweise wurde der Angeklagte freigesprochen.",
+        "prompt": "___ ausreichender Beweise wurde der Angeklagte freigesprochen.",
+        "answer": "Mangels",
+        "options": [
+          "oberhalb",
+          "Mangels",
+          "zeit",
+          "diesseits"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Mangels eines Ausweises durfte er das Gebäude nicht betreten.",
+        "prompt": "___ eines Ausweises durfte er das Gebäude nicht betreten.",
+        "answer": "Mangels",
+        "options": [
+          "trotz",
+          "Mangels",
+          "beiderseits",
+          "bezüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 123,
+    "preposition": "seitens",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Seitens der Geschäftsführung wurde entschieden, das Projekt zu verschieben.",
+        "prompt": "___ der Geschäftsführung wurde entschieden, das Projekt zu verschieben.",
+        "answer": "Seitens",
+        "options": [
+          "innerhalb",
+          "Seitens",
+          "entlang",
+          "zuzüglich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Seitens der Behörden gab es zunächst keine Stellungnahme.",
+        "prompt": "___ der Behörden gab es zunächst keine Stellungnahme.",
+        "answer": "Seitens",
+        "options": [
+          "zugunsten",
+          "Seitens",
+          "zwecks",
+          "mittels"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 124,
+    "preposition": "auf",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Auf meinen Wunsch bekamen wir das Zimmer mit Balkon.",
+        "prompt": "___ meinen Wunsch bekamen wir das Zimmer mit Balkon.",
+        "answer": "Auf",
+        "options": [
+          "bis auf",
+          "entlang",
+          "in Bezug auf",
+          "Auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Auf ausdrücklichen Wunsch der Gäste wurde das Menü geändert.",
+        "prompt": "___ ausdrücklichen Wunsch der Gäste wurde das Menü geändert.",
+        "answer": "Auf",
+        "options": [
+          "vor",
+          "entlang",
+          "bis auf",
+          "Auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 125,
+    "preposition": "für",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Wir sparen für eine Weltreise.",
+        "prompt": "Wir sparen ___ eine Weltreise.",
+        "answer": "für",
+        "options": [
+          "in",
+          "für",
+          "über",
+          "in Bezug auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Für die lange Reise packte sie warme Kleidung ein.",
+        "prompt": "___ die lange Reise packte sie warme Kleidung ein.",
+        "answer": "Für",
+        "options": [
+          "wider",
+          "Für",
+          "an",
+          "in"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 126,
+    "preposition": "bei",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Bei diesem scheußlichen Wetter gehe ich heute nicht einkaufen.",
+        "prompt": "___ diesem scheußlichen Wetter gehe ich heute nicht einkaufen.",
+        "answer": "Bei",
+        "options": [
+          "gemäß",
+          "über",
+          "Bei",
+          "samt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bei starkem Regen bleiben wir lieber zu Hause.",
+        "prompt": "___ starkem Regen bleiben wir lieber zu Hause.",
+        "answer": "Bei",
+        "options": [
+          "in",
+          "getreu",
+          "Bei",
+          "von … an"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 127,
+    "preposition": "aus",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Aus purem Leichtsinn ignorierte er die Warnungen vor Krokodilen und ging in dem See baden.",
+        "prompt": "___ purem Leichtsinn ignorierte er die Warnungen vor Krokodilen und ging in dem See baden.",
+        "answer": "Aus",
+        "options": [
+          "gemäß",
+          "Aus",
+          "samt",
+          "neben"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Aus Neugier öffnete er die alte Schachtel.",
+        "prompt": "___ Neugier öffnete er die alte Schachtel.",
+        "answer": "Aus",
+        "options": [
+          "bis zu",
+          "Aus",
+          "vor",
+          "gegenüber"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 128,
+    "preposition": "unter",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unter gar keinen Umständen werde ich dir das Geheimnis verraten.",
+        "prompt": "___ gar keinen Umständen werde ich dir das Geheimnis verraten.",
+        "answer": "Unter",
+        "options": [
+          "über",
+          "Unter",
+          "entsprechend",
+          "nach"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unter keinen Umständen darfst du diesen Knopf drücken.",
+        "prompt": "___ keinen Umständen darfst du diesen Knopf drücken.",
+        "answer": "Unter",
+        "options": [
+          "samt",
+          "Unter",
+          "nahe",
+          "ab"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 129,
+    "preposition": "aufseiten",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Aufseiten der Regierung wurden Maßnahmen zur Verbesserung der Wirtschaftslage getroffen.",
+        "prompt": "___ der Regierung wurden Maßnahmen zur Verbesserung der Wirtschaftslage getroffen.",
+        "answer": "Aufseiten",
+        "options": [
+          "mithilfe",
+          "Aufseiten",
+          "wegen",
+          "zuzüglich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Aufseiten der Beschäftigten gab es große Unterstützung.",
+        "prompt": "___ der Beschäftigten gab es große Unterstützung.",
+        "answer": "Aufseiten",
+        "options": [
+          "außerhalb",
+          "Aufseiten",
+          "längs",
+          "innerhalb"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 130,
+    "preposition": "zwecks",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich möchte einen Termin zwecks Wohnungsbesichtigung vereinbaren.",
+        "prompt": "Ich möchte einen Termin ___ Wohnungsbesichtigung vereinbaren.",
+        "answer": "zwecks",
+        "options": [
+          "zuzüglich",
+          "westlich",
+          "betreffs",
+          "zwecks"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Zwecks einer Beratung vereinbarte sie einen Termin.",
+        "prompt": "___ einer Beratung vereinbarte sie einen Termin.",
+        "answer": "Zwecks",
+        "options": [
+          "dank",
+          "während",
+          "zeit",
+          "Zwecks"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 131,
+    "preposition": "von",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Das Geschenk ist von mir.",
+        "prompt": "Das Geschenk ist ___ mir.",
+        "answer": "von",
+        "options": [
+          "vor",
+          "von",
+          "seit",
+          "zufolge"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Das Bild ist von einem bekannten Künstler.",
+        "prompt": "Das Bild ist ___ einem bekannten Künstler.",
+        "answer": "von",
+        "options": [
+          "laut",
+          "von",
+          "hinter",
+          "nahe"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 132,
+    "preposition": "aufgrund",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Aufgrund der Verspätung verpasste ich meinen Anschlussflug.",
+        "prompt": "___ der Verspätung verpasste ich meinen Anschlussflug.",
+        "answer": "Aufgrund",
+        "options": [
+          "zuungunsten",
+          "zugunsten",
+          "außerhalb",
+          "Aufgrund"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Aufgrund eines technischen Defekts fiel der Zug aus.",
+        "prompt": "___ eines technischen Defekts fiel der Zug aus.",
+        "answer": "Aufgrund",
+        "options": [
+          "hinsichtlich",
+          "zugunsten",
+          "weitab",
+          "Aufgrund"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 133,
+    "preposition": "anlässlich",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Anlässlich des Jubiläums plant das Unternehmen eine große Feier.",
+        "prompt": "___ des Jubiläums plant das Unternehmen eine große Feier.",
+        "answer": "Anlässlich",
+        "options": [
+          "Anlässlich",
+          "abseits",
+          "nördlich",
+          "aufgrund"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Anlässlich des Feiertags bleiben die Geschäfte geschlossen.",
+        "prompt": "___ des Feiertags bleiben die Geschäfte geschlossen.",
+        "answer": "Anlässlich",
+        "options": [
+          "Anlässlich",
+          "links",
+          "unterhalb",
+          "hinsichtlich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 134,
+    "preposition": "dank",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Dank deiner Hilfe konnten wir das Problem schnell lösen.",
+        "prompt": "___ deiner Hilfe konnten wir das Problem schnell lösen.",
+        "answer": "Dank",
+        "options": [
+          "seitlich",
+          "aufgrund",
+          "bezüglich",
+          "Dank"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Dank seiner schnellen Hilfe konnten wir den Schaden begrenzen.",
+        "prompt": "___ seiner schnellen Hilfe konnten wir den Schaden begrenzen.",
+        "answer": "Dank",
+        "options": [
+          "während",
+          "zuungunsten",
+          "hinsichtlich",
+          "Dank"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 135,
+    "preposition": "angesichts",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Angesichts des drohenden Unwetters haben wir den Ausflug verschoben.",
+        "prompt": "___ des drohenden Unwetters haben wir den Ausflug verschoben.",
+        "answer": "Angesichts",
+        "options": [
+          "statt",
+          "diesseits",
+          "ungeachtet",
+          "Angesichts"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Angesichts der hohen Nachfrage wurde das Angebot erweitert.",
+        "prompt": "___ der hohen Nachfrage wurde das Angebot erweitert.",
+        "answer": "Angesichts",
+        "options": [
+          "abzüglich",
+          "zuungunsten",
+          "aufseiten",
+          "Angesichts"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 136,
+    "preposition": "trotz",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Trotz seines großen Interesses an fremden Ländern verreiste er fast nie.",
+        "prompt": "___ seines großen Interesses an fremden Ländern verreiste er fast nie.",
+        "answer": "Trotz",
+        "options": [
+          "Trotz",
+          "zulasten",
+          "unweit",
+          "zwecks"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Trotz des starken Regens fand das Spiel statt.",
+        "prompt": "___ des starken Regens fand das Spiel statt.",
+        "answer": "Trotz",
+        "options": [
+          "Trotz",
+          "inklusive",
+          "vonseiten",
+          "mithilfe"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 137,
+    "preposition": "kraft",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Kraft ihrer Position traf sie alle wichtigen Entscheidungen.",
+        "prompt": "___ ihrer Position traf sie alle wichtigen Entscheidungen.",
+        "answer": "Kraft",
+        "options": [
+          "zwecks",
+          "ausschließlich",
+          "entlang",
+          "Kraft"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Kraft seines Amtes durfte er die Entscheidung treffen.",
+        "prompt": "___ seines Amtes durfte er die Entscheidung treffen.",
+        "answer": "Kraft",
+        "options": [
+          "mithilfe",
+          "inklusive",
+          "mittels",
+          "Kraft"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 138,
+    "preposition": "infolge",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Infolge ihrer Verletzung konnte sie nicht am Marathon teilnehmen.",
+        "prompt": "___ ihrer Verletzung konnte sie nicht am Marathon teilnehmen.",
+        "answer": "Infolge",
+        "options": [
+          "mittels",
+          "Infolge",
+          "während",
+          "anlässlich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Infolge eines Unfalls war die Straße gesperrt.",
+        "prompt": "___ eines Unfalls war die Straße gesperrt.",
+        "answer": "Infolge",
+        "options": [
+          "zuzüglich",
+          "Infolge",
+          "inklusive",
+          "mittels"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 139,
+    "preposition": "getreu",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Getreu der Tradition feiern wir dieses Fest mit der ganzen Familie.",
+        "prompt": "___ der Tradition feiern wir dieses Fest mit der ganzen Familie.",
+        "answer": "Getreu",
+        "options": [
+          "entsprechend",
+          "zuwider",
+          "auf",
+          "Getreu"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Getreu dem Motto begann die Feier mit Musik.",
+        "prompt": "___ dem Motto begann die Feier mit Musik.",
+        "answer": "Getreu",
+        "options": [
+          "mitsamt",
+          "an",
+          "hinter",
+          "Getreu"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 140,
+    "preposition": "für",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Ich entschuldige mich für mein Verhalten.",
+        "prompt": "Ich entschuldige mich ___ mein Verhalten.",
+        "answer": "für",
+        "options": [
+          "wider",
+          "vor",
+          "für",
+          "ohne"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir haben uns für einen Ausflug ans Meer entschieden.",
+        "prompt": "Wir haben uns ___ einen Ausflug ans Meer entschieden.",
+        "answer": "für",
+        "options": [
+          "bis auf",
+          "in Bezug auf",
+          "für",
+          "gegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 141,
+    "preposition": "wegen",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Bauarbeiten wegen kam es zu einem Stau.",
+        "prompt": "Der Bauarbeiten ___ kam es zu einem Stau.",
+        "answer": "wegen",
+        "options": [
+          "westlich",
+          "südlich",
+          "rechts",
+          "wegen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wegen des dichten Nebels kam der Verkehr zum Stillstand.",
+        "prompt": "___ des dichten Nebels kam der Verkehr zum Stillstand.",
+        "answer": "Wegen",
+        "options": [
+          "mangels",
+          "hinsichtlich",
+          "westlich",
+          "Wegen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 142,
+    "preposition": "um … willen",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Um der Gesundheit willen hat er das Rauchen aufgegeben.",
+        "prompt": "___ der Gesundheit willen hat er das Rauchen aufgegeben.",
+        "answer": "Um",
+        "options": [
+          "Um",
+          "links",
+          "während",
+          "kraft"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Um des Friedens willen verzichteten beide auf eine Beschwerde.",
+        "prompt": "___ des Friedens willen verzichteten beide auf eine Beschwerde.",
+        "answer": "Um",
+        "options": [
+          "Um",
+          "links",
+          "südlich",
+          "zwecks"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 143,
+    "preposition": "unbeschadet",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Genitiv",
+    "level": "C1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Unbeschadet aller Kritik verfolgte sie weiter ihr Ziel.",
+        "prompt": "___ aller Kritik verfolgte sie weiter ihr Ziel.",
+        "answer": "Unbeschadet",
+        "options": [
+          "außerhalb",
+          "zulasten",
+          "Unbeschadet",
+          "längs"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Unbeschadet der Kritik setzte sie ihren Plan fort.",
+        "prompt": "___ der Kritik setzte sie ihren Plan fort.",
+        "answer": "Unbeschadet",
+        "options": [
+          "abzüglich",
+          "einschließlich",
+          "Unbeschadet",
+          "aufgrund"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 144,
+    "preposition": "über",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Akkusativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Sie sprechen über das Thema.",
+        "prompt": "Sie sprechen ___ das Thema.",
+        "answer": "über",
+        "options": [
+          "in Hinsicht auf",
+          "über",
+          "auf",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Wir sprechen über das neue Projekt.",
+        "prompt": "Wir sprechen ___ das neue Projekt.",
+        "answer": "über",
+        "options": [
+          "bis",
+          "über",
+          "unter",
+          "hinter"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 145,
+    "preposition": "außer",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Außer dir waren alle begeistert vom Konzert.",
+        "prompt": "___ dir waren alle begeistert vom Konzert.",
+        "answer": "Außer",
+        "options": [
+          "Außer",
+          "an",
+          "unter",
+          "samt"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Außer meiner Schwester wusste niemand davon.",
+        "prompt": "___ meiner Schwester wusste niemand davon.",
+        "answer": "Außer",
+        "options": [
+          "Außer",
+          "über",
+          "seit",
+          "gegenüber"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 146,
+    "preposition": "entsprechend",
+    "prepositionType": "kausal",
+    "grammaticalCase": "Dativ",
+    "level": "B1",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Entsprechend Ihrem Wunsch haben wir das Zimmer jeden Tag gereinigt.",
+        "prompt": "___ Ihrem Wunsch haben wir das Zimmer jeden Tag gereinigt.",
+        "answer": "Entsprechend",
+        "options": [
+          "Entsprechend",
+          "vor",
+          "von",
+          "zwischen"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Entsprechend dem Plan treffen wir uns um neun.",
+        "prompt": "___ dem Plan treffen wir uns um neun.",
+        "answer": "Entsprechend",
+        "options": [
+          "Entsprechend",
+          "zu",
+          "auf",
+          "nach"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 147,
+    "preposition": "hinsichtlich",
+    "prepositionType": "referenz",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Artikel enthält interessante Informationen hinsichtlich der Entwicklung des Marktes.",
+        "prompt": "Der Artikel enthält interessante Informationen ___ der Entwicklung des Marktes.",
+        "answer": "hinsichtlich",
+        "options": [
+          "ungeachtet",
+          "jenseits",
+          "hinsichtlich",
+          "entlang"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Hinsichtlich der Kosten sollten wir noch einmal nachrechnen.",
+        "prompt": "___ der Kosten sollten wir noch einmal nachrechnen.",
+        "answer": "Hinsichtlich",
+        "options": [
+          "zuungunsten",
+          "anlässlich",
+          "Hinsichtlich",
+          "zuzüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 148,
+    "preposition": "betreffs",
+    "prepositionType": "referenz",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Betreffs der Anreise zum Seminar erhalten Sie in Kürze weitere Infos.",
+        "prompt": "___ der Anreise zum Seminar erhalten Sie in Kürze weitere Infos.",
+        "answer": "Betreffs",
+        "options": [
+          "Betreffs",
+          "kraft",
+          "nördlich",
+          "zeit"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Betreffs der Unterkunft erhalten Sie morgen weitere Informationen.",
+        "prompt": "___ der Unterkunft erhalten Sie morgen weitere Informationen.",
+        "answer": "Betreffs",
+        "options": [
+          "Betreffs",
+          "trotz",
+          "inklusive",
+          "um … willen"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 149,
+    "preposition": "in Hinsicht auf",
+    "prepositionType": "referenz",
+    "grammaticalCase": "Akkusativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "In Hinsicht auf das Wetter sollten wir einige alternative Programmpunkte für die Veranstaltung einplanen.",
+        "prompt": "___ das Wetter sollten wir einige alternative Programmpunkte für die Veranstaltung einplanen.",
+        "answer": "In Hinsicht auf",
+        "options": [
+          "entlang",
+          "vor",
+          "In Hinsicht auf",
+          "für"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "In Hinsicht auf die Sicherheit müssen wir vorsichtig sein.",
+        "prompt": "___ die Sicherheit müssen wir vorsichtig sein.",
+        "answer": "In Hinsicht auf",
+        "options": [
+          "für",
+          "bis",
+          "In Hinsicht auf",
+          "entlang"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 150,
+    "preposition": "bezüglich",
+    "prepositionType": "referenz",
+    "grammaticalCase": "Genitiv",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Bezüglich des Projekts haben wir bereits wichtige Entscheidungen getroffen.",
+        "prompt": "___ des Projekts haben wir bereits wichtige Entscheidungen getroffen.",
+        "answer": "Bezüglich",
+        "options": [
+          "beiderseits",
+          "unweit",
+          "statt",
+          "Bezüglich"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Bezüglich des Termins schicke ich dir eine Nachricht.",
+        "prompt": "___ des Termins schicke ich dir eine Nachricht.",
+        "answer": "Bezüglich",
+        "options": [
+          "um … willen",
+          "beiderseits",
+          "abzüglich",
+          "Bezüglich"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 151,
+    "preposition": "in Bezug auf",
+    "prepositionType": "referenz",
+    "grammaticalCase": "Akkusativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Es gab einige Unklarheiten in Bezug auf die neuen Regelungen.",
+        "prompt": "Es gab einige Unklarheiten ___ die neuen Regelungen.",
+        "answer": "in Bezug auf",
+        "options": [
+          "für",
+          "bis auf",
+          "an",
+          "in Bezug auf"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "In Bezug auf die Preise gibt es noch Fragen.",
+        "prompt": "___ die Preise gibt es noch Fragen.",
+        "answer": "In Bezug auf",
+        "options": [
+          "gegen",
+          "wider",
+          "vor",
+          "In Bezug auf"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 152,
+    "preposition": "gemäß",
+    "prepositionType": "quelle",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Gemäß diesem Artikel werden die Arbeitslosenzahlen in den nächsten Monaten sinken.",
+        "prompt": "___ diesem Artikel werden die Arbeitslosenzahlen in den nächsten Monaten sinken.",
+        "answer": "Gemäß",
+        "options": [
+          "Gemäß",
+          "über",
+          "unter",
+          "mit"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Gemäß dem Vertrag wird die Rechnung nächste Woche bezahlt.",
+        "prompt": "___ dem Vertrag wird die Rechnung nächste Woche bezahlt.",
+        "answer": "Gemäß",
+        "options": [
+          "Gemäß",
+          "getreu",
+          "zu",
+          "bis zu"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 153,
+    "preposition": "laut",
+    "prepositionType": "quelle",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Laut dem Lehrplan der 7.",
+        "prompt": "___ dem Lehrplan der 7.",
+        "answer": "Laut",
+        "options": [
+          "bei",
+          "Laut",
+          "aus",
+          "mit"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Laut der aktuellen Meldung bleibt die Straße gesperrt.",
+        "prompt": "___ der aktuellen Meldung bleibt die Straße gesperrt.",
+        "answer": "Laut",
+        "options": [
+          "vor",
+          "Laut",
+          "an",
+          "von … aus"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 154,
+    "preposition": "zufolge",
+    "prepositionType": "quelle",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Der Statistik zufolge sind über 50 Prozent der Deutschen übergewichtig.",
+        "prompt": "Der Statistik ___ sind über 50 Prozent der Deutschen übergewichtig.",
+        "answer": "zufolge",
+        "options": [
+          "hinter",
+          "zuwider",
+          "bei",
+          "zufolge"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Den Aussagen der Zeugen zufolge war der Wagen rot.",
+        "prompt": "Den Aussagen der Zeugen ___ war der Wagen rot.",
+        "answer": "zufolge",
+        "options": [
+          "von … aus",
+          "mitsamt",
+          "gegenüber",
+          "zufolge"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 155,
+    "preposition": "nach",
+    "prepositionType": "quelle",
+    "grammaticalCase": "Dativ",
+    "level": "B2",
+    "examples": [
+      {
+        "id": "example",
+        "sentence": "Nach dem Fahrplan wären wir vor 5 Minuten angekommen.",
+        "prompt": "___ dem Fahrplan wären wir vor 5 Minuten angekommen.",
+        "answer": "Nach",
+        "options": [
+          "laut",
+          "getreu",
+          "entgegen",
+          "Nach"
+        ]
+      },
+      {
+        "id": "similar",
+        "sentence": "Dem Bericht nach wurde der Zug umgeleitet.",
+        "prompt": "Dem Bericht ___ wurde der Zug umgeleitet.",
+        "answer": "nach",
+        "options": [
+          "bis zu",
+          "außer",
+          "unter",
+          "nach"
+        ]
+      }
+    ]
+  }
+]

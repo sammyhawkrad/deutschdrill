@@ -10,5 +10,17 @@
       "de": "Übe Verben mit festen Präpositionen und den Fällen, die sie verlangen.",
       "en": "Practice verbs with fixed prepositions and the grammatical cases they take."
     }
+  },
+  {
+    "id": "prepositions",
+    "level": "A1–C1",
+    "title": {
+      "de": "Präpositionen",
+      "en": "Prepositions"
+    },
+    "description": {
+      "de": "Übe deutsche Präpositionen nach Bedeutungstyp und grammatischem Fall.",
+      "en": "Practice German prepositions by meaning and grammatical case."
+    }
   }
 ]

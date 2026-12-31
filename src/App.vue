@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import concepts from './data/concepts.json'
 import starterQuestions from './data/questions.json'
 import generatedQuestions from './data/verbs-with-prepositions.questions.json'
+import prepositionEntries from './data/prepositions.json'
 import englishSentenceTranslations from './data/english-sentence-translations.json'
 import { translations } from './i18n'
 
@@ -11,7 +12,39 @@ const LANGUAGE_STORAGE_KEY = 'deutschdrill.language.v1'
 const THEME_STORAGE_KEY = 'deutschdrill.theme.v1'
 const MISTAKES_STORAGE_KEY = 'deutschdrill.mistakes.v1'
 const LANGUAGE_LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
-const questions = [...starterQuestions, ...generatedQuestions]
+const prepositionQuestions = prepositionEntries.flatMap((entry) =>
+  entry.examples.flatMap((example) => {
+    const id = `prepositions-${String(entry.row).padStart(3, '0')}-${example.id}`
+    const questionFields = {
+      concept: 'prepositions',
+      level: entry.level,
+      preposition: entry.preposition,
+      prepositionType: entry.prepositionType,
+      grammaticalCase: entry.grammaticalCase,
+      shortLabel: entry.preposition,
+      prompt: example.prompt,
+    }
+
+    return [
+      {
+        ...questionFields,
+        id: `${id}-fill`,
+        type: 'fill_blank',
+        instruction: 'Ergänze die passende Präposition.',
+        acceptedAnswers: [example.answer],
+      },
+      {
+        ...questionFields,
+        id: `${id}-choice`,
+        type: 'multiple_choice',
+        instruction: 'Wähle die passende Präposition.',
+        options: example.options,
+        answer: example.answer,
+      },
+    ]
+  }),
+)
+const questions = [...starterQuestions, ...generatedQuestions, ...prepositionQuestions]
 const questionIds = new Set(questions.map((question) => question.id))
 
 function loadLanguage() {
@@ -86,6 +119,7 @@ const resolvedTheme = computed(() =>
 const currentView = ref('dashboard')
 const activeConceptId = ref(null)
 const practiceMode = ref('mixed')
+const selectedPrepositionType = ref('all')
 const selectedLevel = ref('all')
 const sessionQuestionLimit = ref(10)
 const questionIndex = ref(0)
@@ -136,13 +170,24 @@ const activeConcept = computed(
 const conceptQuestions = computed(() =>
   questions.filter((item) => item.concept === activeConceptId.value),
 )
-const levelQuestions = computed(() =>
+const availablePrepositionTypes = computed(() => {
+  const types = [...new Set(conceptQuestions.value.map((item) => item.prepositionType).filter(Boolean))]
+  return [{ id: 'all', label: 'allTypes' }, ...types.map((type) => ({ id: type, label: type }))]
+})
+const typedQuestions = computed(() =>
   conceptQuestions.value.filter(
+    (item) =>
+      selectedPrepositionType.value === 'all' ||
+      item.prepositionType === selectedPrepositionType.value,
+  ),
+)
+const levelQuestions = computed(() =>
+  typedQuestions.value.filter(
     (item) => selectedLevel.value === 'all' || item.level === selectedLevel.value,
   ),
 )
 const availableLanguageLevels = computed(() => {
-  const levels = [...new Set(conceptQuestions.value.map((item) => item.level))].sort(
+  const levels = [...new Set(typedQuestions.value.map((item) => item.level))].sort(
     (left, right) => LANGUAGE_LEVEL_ORDER.indexOf(left) - LANGUAGE_LEVEL_ORDER.indexOf(right),
   )
 
@@ -217,11 +262,25 @@ const englishTranslation = computed(() => {
   const generatedSentenceId = question.value.id.match(
     /^(csv-vp-\d+)-context-(?:fill|choice)$/,
   )
-  const translationKey = generatedSentenceId?.[1] ?? question.value.id
+  const prepositionSentenceId = question.value.id.match(
+    /^(prepositions-\d{3}-(?:example|similar))-(?:fill|choice)$/,
+  )
+  const translationKey =
+    generatedSentenceId?.[1] ?? prepositionSentenceId?.[1] ?? question.value.id
   return englishSentenceTranslations[translationKey] ?? ''
 })
 function t(key) {
   return translations[language.value][key]
+}
+
+function formatOption(option) {
+  const blankStartsSentence = /^\s*(?:["'„“«(\[]\s*)*___/u.test(question.value?.prompt ?? '')
+  if (!blankStartsSentence) return option
+
+  const [firstCharacter, ...remainingCharacters] = Array.from(option)
+  return firstCharacter
+    ? `${firstCharacter.toLocaleUpperCase('de')}${remainingCharacters.join('')}`
+    : option
 }
 
 function normalize(value) {
@@ -507,6 +566,16 @@ function setLanguageLevel(level) {
   beginAttempt()
 }
 
+function setPrepositionType(type) {
+  selectedPrepositionType.value = type
+  selectedLevel.value = 'all'
+  if (!availablePracticeModes.value.some((mode) => mode.id === practiceMode.value)) {
+    practiceMode.value = 'mixed'
+  }
+  clampSessionQuestionLimit()
+  beginAttempt()
+}
+
 function clampSessionQuestionLimit() {
   sessionQuestionLimit.value = Math.min(
     sessionQuestionLimit.value,
@@ -517,6 +586,7 @@ function clampSessionQuestionLimit() {
 function startConcept(conceptId) {
   activeConceptId.value = conceptId
   practiceMode.value = 'mixed'
+  selectedPrepositionType.value = 'all'
   selectedLevel.value = 'all'
   filtersVisible.value = true
   clampSessionQuestionLimit()
@@ -641,10 +711,7 @@ function goToDashboard() {
             :aria-label="`${t('startConcept')} ${concept.title[language]}`"
             @click="startConcept(concept.id)"
           >
-            <span class="concept-card-head">
-              <span class="concept-icon" aria-hidden="true">Aa</span>
-              <span class="concept-level">{{ concept.level }} · {{ concept.questionCount }} {{ t('questionsLabel') }}</span>
-            </span>
+            <span class="concept-level">{{ concept.level }} · {{ concept.questionCount }} {{ t('questionsLabel') }}</span>
             <strong class="concept-title">{{ concept.title[language] }}</strong>
             <span class="concept-description">{{ concept.description[language] }}</span>
             <span class="concept-progress-label">
@@ -727,6 +794,26 @@ function goToDashboard() {
                   @click="setLanguageLevel(level.id)"
                 >
                   {{ level.id === 'all' ? t(level.label) : level.label }}
+                </button>
+              </div>
+            </section>
+
+            <section
+              v-if="availablePrepositionTypes.length > 1"
+              class="practice-mode-filter"
+              :aria-label="t('prepositionType')"
+            >
+              <p class="eyebrow">{{ t('prepositionType') }}</p>
+              <div class="practice-mode-options" role="group" :aria-label="t('prepositionType')">
+                <button
+                  v-for="type in availablePrepositionTypes"
+                  :key="type.id"
+                  class="mode-option"
+                  :class="{ active: selectedPrepositionType === type.id }"
+                  :aria-pressed="selectedPrepositionType === type.id"
+                  @click="setPrepositionType(type.id)"
+                >
+                  {{ t(type.label) }}
                 </button>
               </div>
             </section>
@@ -848,15 +935,20 @@ function goToDashboard() {
         <template v-else>
           <div class="practice-heading">
             <span class="question-count">{{ t('questionCount') }} {{ String(questionIndex + 1).padStart(2, '0') }}</span>
-            <span class="type-label">
-              {{
-                question.type === 'fill_blank'
-                  ? t('fillBlank')
-                  : question.type === 'multiple_choice'
-                    ? t('multipleChoice')
-                    : t('rewrite')
-              }}
-            </span>
+            <div class="question-badges">
+              <span v-if="question.grammaticalCase" class="case-label">
+                {{ t('case') }}: {{ t(question.grammaticalCase) }}
+              </span>
+              <span class="type-label">
+                {{
+                  question.type === 'fill_blank'
+                    ? t('fillBlank')
+                    : question.type === 'multiple_choice'
+                      ? t('multipleChoice')
+                      : t('rewrite')
+                }}
+              </span>
+            </div>
           </div>
 
           <h2 class="question-prompt">{{ question.instruction || 'Ergänze die passende Präposition.' }}</h2>
@@ -878,7 +970,7 @@ function goToDashboard() {
               @click="selectOption(option)"
             >
               <span class="option-radio" aria-hidden="true"></span>
-              {{ option }}
+              {{ formatOption(option) }}
             </button>
           </div>
           <label v-else class="answer-field">
@@ -1258,26 +1350,6 @@ button {
   outline-offset: 3px;
 }
 
-.concept-card-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.concept-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  place-items: center;
-  border-radius: 12px;
-  color: #286d54;
-  background: #edf4ef;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .concept-level {
   color: #75877c;
   font-size: 10px;
@@ -1287,7 +1359,7 @@ button {
 }
 
 .concept-title {
-  margin-top: 18px;
+  margin-top: 12px;
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -1532,6 +1604,23 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.question-badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.case-label {
+  padding: 7px 10px;
+  border: 1px solid #dfe8e2;
+  border-radius: 999px;
+  color: #557064;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .type-label {
@@ -1950,6 +2039,7 @@ button {
 :root[data-theme='dark'] .language-button,
 :root[data-theme='dark'] .level-pill,
 :root[data-theme='dark'] .type-label,
+:root[data-theme='dark'] .case-label,
 :root[data-theme='dark'] .back-link,
 :root[data-theme='dark'] .button.button-secondary {
   color: #a9c8b3;
@@ -1960,7 +2050,8 @@ button {
 }
 
 :root[data-theme='dark'] .level-pill,
-:root[data-theme='dark'] .type-label {
+:root[data-theme='dark'] .type-label,
+:root[data-theme='dark'] .case-label {
   border-color: #39483f;
 }
 
@@ -2004,7 +2095,6 @@ button {
   border-color: #587262;
 }
 
-:root[data-theme='dark'] .concept-icon,
 :root[data-theme='dark'] .mode-option.active {
   color: #a9d2b6;
   background: #293d30;

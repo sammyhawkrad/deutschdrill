@@ -1,6 +1,6 @@
 # deutschdrill
 
-DeutschDrill is a mobile-friendly, installable Progressive Web App built with Vue 3 and Vite. The app shell is precached for offline use. When an update is available, the app offers to refresh now or later. The home dashboard lists available grammar concepts and shows overall and per-concept progress. The interface is available in English and German; exercise prompts remain in German. Its first lesson drills verbs with prepositions using fill-in-the-blank, multiple-choice, and sentence-rewrite questions.
+DeutschDrill is a mobile-friendly, installable Progressive Web App built with Vue 3 and Vite. The app shell is precached for offline use. When an update is available, the app offers to refresh now or later. The home dashboard lists available grammar concepts and shows overall and per-concept progress. The interface is available in English and German; exercise prompts remain in German. Correctly answered sentence questions show their full English translation. Lessons include verbs with prepositions and standalone prepositions, practised with fill-in-the-blank and multiple-choice questions.
 
 ## Recommended IDE Setup
 
